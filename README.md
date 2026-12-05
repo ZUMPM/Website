@@ -9,12 +9,11 @@ A bespoke, responsive, multi-page brand and product website for CYBER, an enterp
 - `security.html` — security principles, governance and trust posture
 - `company.html` — mission, principles and company narrative
 - `contact.html` — enterprise inquiry path
-- `console.html` — interactive, synthetic security operations workspace (concept demo)
 - `404.html` — branded not-found page
 
 ## Supporting files
-- `styles.css` — shared design system, responsive layouts, product-console UI and page-specific components
-- `script.js` — mobile navigation, progressive reveal, policy simulator, agent filtering, event inspection and CSV export
+- `styles.css` — shared design system, responsive layouts and page-specific components
+- `script.js` — mobile navigation, progressive reveal
 - `favicon.svg` — original CYBER mark
 - `robots.txt` and `sitemap.xml` — crawler guidance (replace the placeholder domain before launch)
 - `DESIGN.md` — brand tokens, visual principles and component guidance
@@ -33,7 +32,6 @@ Then visit http://localhost:8000.
 4. Add approved privacy, legal and security documentation.
 5. Configure production hosting, domain, analytics and monitoring.
 6. Run browser, responsive, accessibility and link checks on target devices.
-7. Validate the Control Center against actual product capabilities before reusing its concepts as product claims.
 
 ## Trust and content discipline
 The site intentionally avoids fabricated customer logos, certifications, uptime figures, performance claims and adoption statistics. Product UI and architecture diagrams are illustrative concepts, not connected live systems. Claims should be upgraded only when supported by verified product behaviour and evidence.
