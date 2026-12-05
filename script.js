@@ -47,7 +47,7 @@ const year = document.querySelector("#year");
 if (year) year.textContent = String(new Date().getFullYear());
 
 const revealTargets = document.querySelectorAll(
-  ".surface-item, .capability-row, .trust-points > div"
+  ".surface-item, .capability-row, .trust-points > div, .feature-block, .steps-timeline article, .security-grid article, .company-values article, .contact-topics > div"
 );
 
 if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
