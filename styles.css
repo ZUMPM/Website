@@ -708,3 +708,37 @@ body{background:var(--paper);color:var(--ink);transition:background-color .24s e
 :root[data-theme="dark"] .company-caption{color:#a8b69f}
 :root[data-theme="dark"] .contact-panel .capability-tag{color:#a8c97c}
 :root[data-theme="dark"] .button-lime{color:#152011}
+
+/* Dark-surface completeness: keep every light-theme content surface legible */
+:root[data-theme="dark"] .trust-points>div,
+:root[data-theme="dark"] .manifesto,
+:root[data-theme="dark"] .company-cta>div:last-child,
+:root[data-theme="dark"] .contact-panel,
+:root[data-theme="dark"] .contact-topics>div,
+:root[data-theme="dark"] .steps-timeline article,
+:root[data-theme="dark"] .security-grid article,
+:root[data-theme="dark"] .usecase-list>div,
+:root[data-theme="dark"] .feature-block,
+:root[data-theme="dark"] .surface-item{background:var(--surface);border-color:var(--line);box-shadow:none}
+:root[data-theme="dark"] .trust-points h3,
+:root[data-theme="dark"] .manifesto p,
+:root[data-theme="dark"] .manifesto p:first-child,
+:root[data-theme="dark"] .company-cta h2,
+:root[data-theme="dark"] .company-cta p,
+:root[data-theme="dark"] .contact-panel h2,
+:root[data-theme="dark"] .contact-panel p,
+:root[data-theme="dark"] .contact-topics h3,
+:root[data-theme="dark"] .steps-timeline h3,
+:root[data-theme="dark"] .security-grid h3,
+:root[data-theme="dark"] .usecase-list h3{color:var(--ink)}
+:root[data-theme="dark"] .manifesto p{border-color:var(--line)}
+:root[data-theme="dark"] .contact-email{background:#1a291d;border-color:#3b5036;color:#edf3e9}
+:root[data-theme="dark"] .contact-email span{color:#c5e78c}
+:root[data-theme="dark"] .policy-lab-copy select{background:#111a14;border-color:#3b4d3c;color:#edf3e9}
+:root[data-theme="dark"] .steps-timeline article>span{background:#1b2b1d;border-color:#40563b;color:#c1dc94}
+:root[data-theme="dark"] .page-intro h2 em,
+:root[data-theme="dark"] .intro-grid h2 em,
+:root[data-theme="dark"] .capabilities-intro h2 em,
+:root[data-theme="dark"] .trust-grid h2 em,
+:root[data-theme="dark"] .company-cta h2 em,
+:root[data-theme="dark"] .closing-content h2 em{color:#b8d88c}
