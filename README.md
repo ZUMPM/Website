@@ -1,34 +1,37 @@
 # CYBER — Enterprise AI Security
 
-A bespoke, responsive brand website for CYBER, an enterprise AI security infrastructure concept.
+A bespoke, responsive, multi-page brand and product website for CYBER, an enterprise AI security infrastructure concept.
 
-## Project structure
+## Pages
+- `index.html` — brand overview and core positioning
+- `platform.html` — platform capabilities and product concept
+- `architecture.html` — control-plane architecture and decision flow
+- `security.html` — security principles, governance and trust posture
+- `company.html` — mission, principles and company narrative
+- `contact.html` — enterprise inquiry path
+- `404.html` — branded not-found page
 
-- `index.html` — semantic landing page and content
-- `styles.css` — responsive design system and visual styling
+## Supporting files
+- `styles.css` — shared design system, responsive layouts and page-specific components
 - `script.js` — mobile navigation, current year and progressive reveal
+- `favicon.svg` — original CYBER mark
+- `robots.txt` and `sitemap.xml` — crawler guidance (replace the placeholder domain before launch)
 - `DESIGN.md` — brand tokens, visual principles and component guidance
 
 ## Run locally
-
-This is a dependency-free static site. Open `index.html` in a browser, or serve the directory with any static file server:
-
+This is a dependency-free static site. Open `index.html` in a browser, or serve the directory:
 ```bash
 python3 -m http.server 8000
 ```
-
 Then visit http://localhost:8000.
 
 ## Before launch
+1. Replace `hello@cyber.example` with a real monitored company inbox.
+2. Replace the placeholder `cyber.example` domain in `sitemap.xml` with the production domain.
+3. Confirm product capabilities, integrations and enforcement language against the actual implementation.
+4. Add approved privacy, legal and security documentation.
+5. Configure production hosting, domain, analytics and monitoring.
+6. Run browser, responsive, accessibility and link checks on target devices.
 
-1. Replace `hello@cyber.example` with the real monitored company inbox.
-2. Confirm product capabilities and wording against the actual implementation.
-3. Add approved privacy, legal and security documentation.
-4. Configure the production domain, analytics and deployment pipeline.
-5. Run accessibility, responsive and browser testing on target devices.
-
-## Brand
-
-CYBER is positioned as the security control plane for enterprise AI: discover agents, govern identities and permissions, inspect runtime behaviour, intervene in unsafe actions, and retain decision evidence.
-
-No customer logos, certifications, uptime statistics or customer claims are fabricated in this project.
+## Trust and content discipline
+The site intentionally avoids fabricated customer logos, certifications, uptime figures, performance claims and adoption statistics. Product UI and architecture diagrams are illustrative concepts, not connected live systems. Claims should be upgraded only when supported by verified product behaviour and evidence.
