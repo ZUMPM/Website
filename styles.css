@@ -692,3 +692,19 @@ body{background:var(--paper);color:var(--ink);transition:background-color .24s e
 :root[data-theme="dark"] .company-art{background:radial-gradient(circle at 50% 50%,rgba(201,243,107,.09),transparent 38%)}
 @media(max-width:760px){.theme-toggle{width:34px;height:34px;position:relative;z-index:102;margin-left:0}.site-header>.theme-toggle{order:3}.menu-toggle{order:2;margin-left:auto}.primary-nav{order:4}.site-header>.theme-toggle{margin-right:0}}
 @media(prefers-reduced-motion:reduce){body{transition:none}}
+
+/* Final contrast and hierarchy refinements for the two appearance modes */
+.hero-copy{max-width:620px}
+.hero h1{max-width:680px;margin-top:34px;margin-bottom:29px}
+.hero-lede{max-width:535px;font-size:clamp(15px,1.25vw,17px);line-height:1.9}
+.hero-actions{margin-top:32px;gap:25px}
+.hero-visual{box-shadow:0 34px 90px rgba(18,31,15,.19),0 2px 8px rgba(18,31,15,.06)}
+:root[data-theme="dark"] .hero-lede{color:#bdc9b8}
+:root[data-theme="dark"] .headline-accent{color:#b8d88c}
+:root[data-theme="dark"] .hero-footnote{color:#a7b5a1}
+:root[data-theme="dark"] .page-hero .hero-lede{color:#bdc9b8}
+:root[data-theme="dark"] .eyebrow-index{color:#91a087}
+:root[data-theme="dark"] .announcement{color:#dce7d7}
+:root[data-theme="dark"] .company-caption{color:#a8b69f}
+:root[data-theme="dark"] .contact-panel .capability-tag{color:#a8c97c}
+:root[data-theme="dark"] .button-lime{color:#152011}
