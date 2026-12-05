@@ -327,3 +327,11 @@ html{scroll-padding-top:100px}body{background:var(--paper);color:var(--ink);font
  .console-sidebar>.console-nav:first-of-type a kbd,.console-sidebar>.console-nav:first-of-type a i{display:none}
  .console-sidebar>.console-nav:first-of-type a>span{width:auto}
 }
+
+/* Readability and keyboard polish for dense operator surfaces */
+.console-body .metric-top,.console-body .panel-kicker,.console-body .console-eyebrow,.console-body .agent-table th,.console-body .console-footnote-row,.console-body .sim-context span,.console-body .inspector-fields span{font-size:8px}
+.console-body .chart-summary span{font-size:7px}
+.console-body .agent-table td{font-size:9px}
+.console-body button:focus-visible,.console-body input:focus-visible,.console-body select:focus-visible,.console-body a:focus-visible{outline:2px solid #829f58;outline-offset:3px}
+.console-body .agent-table tbody tr:hover{background:#fafcf8}
+.console-body .agent-table tbody tr[hidden]{display:none}
