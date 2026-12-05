@@ -124,3 +124,44 @@ if (policyScenario) {
   policyScenario.addEventListener("change", renderScenario);
   renderScenario();
 }
+
+/* Persistent appearance preference */
+(() => {
+  const root = document.documentElement;
+  const toggle = document.querySelector(".theme-toggle");
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  const systemPreference = window.matchMedia("(prefers-color-scheme: dark)");
+  const readPreference = () => {
+    try {
+      const saved = localStorage.getItem("cyber-theme");
+      if (saved === "light" || saved === "dark") return saved;
+    } catch (_) {}
+    return systemPreference.matches ? "dark" : "light";
+  };
+  const applyTheme = (theme, persist = false) => {
+    const next = theme === "dark" ? "dark" : "light";
+    root.dataset.theme = next;
+    if (toggle) {
+      const dark = next === "dark";
+      toggle.setAttribute("aria-pressed", String(dark));
+      toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      toggle.title = dark ? "Switch to light mode" : "Switch to dark mode";
+    }
+    if (metaTheme) metaTheme.setAttribute("content", next === "dark" ? "#0b100d" : "#f7f8f5");
+    if (persist) {
+      try { localStorage.setItem("cyber-theme", next); } catch (_) {}
+    }
+  };
+  applyTheme(readPreference());
+  toggle?.addEventListener("click", () => {
+    applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+  });
+  systemPreference.addEventListener?.("change", (event) => {
+    let hasSavedPreference = false;
+    try { hasSavedPreference = localStorage.getItem("cyber-theme") === "light" || localStorage.getItem("cyber-theme") === "dark"; } catch (_) {}
+    if (!hasSavedPreference) applyTheme(event.matches ? "dark" : "light");
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key === "cyber-theme") applyTheme(event.newValue === "dark" ? "dark" : event.newValue === "light" ? "light" : (systemPreference.matches ? "dark" : "light"));
+  });
+})();
