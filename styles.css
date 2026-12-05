@@ -475,7 +475,7 @@ h3{font-size:1.18rem;line-height:1.25;letter-spacing:-.045em}
   .site-header,.site-header.is-scrolled{height:66px;padding-inline:var(--gutter);gap:14px}
   .menu-toggle{display:block;margin-left:auto}
   .header-actions{display:none}
-  .primary-nav{position:fixed;top:98px;right:0;left:0;z-index:99;display:none;align-items:stretch;gap:0;margin:0;padding:12px var(--gutter) 22px;border-bottom:1px solid var(--line);background:rgba(247,249,244,.99);box-shadow:0 18px 30px rgba(20,33,16,.09)}
+  .primary-nav{position:absolute;top:100%;right:0;left:0;z-index:99;display:none;align-items:stretch;gap:0;margin:0;padding:12px var(--gutter) 22px;border-bottom:1px solid var(--line);background:rgba(247,249,244,.99);box-shadow:0 18px 30px rgba(20,33,16,.09)}
   .primary-nav.is-open{display:flex;flex-direction:column}
   .primary-nav a{padding:13px 0;border-bottom:1px solid #e5ebe0;font-size:14px}
   .primary-nav a:last-child{border-bottom:0}
