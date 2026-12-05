@@ -64,3 +64,25 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
     observer.observe(target);
   });
 }
+const policyScenario = document.querySelector("#policy-scenario");
+if (policyScenario) {
+  const scenarios = {
+    read: { status: "ALLOW", title: "Within defined scope", description: "The agent identity is recognized and the requested resource is within its approved read permissions.", kind: "allow" },
+    export: { status: "REVIEW", title: "Human approval required", description: "The request involves sensitive customer information. A policy can pause execution and route the action to an authorized reviewer.", kind: "review" },
+    payment: { status: "REVIEW", title: "Step-up authorization", description: "A high-impact financial action can require stronger authorization, transaction limits and a separate approval path.", kind: "review" },
+    unknown: { status: "DENY", title: "Outside the approved boundary", description: "The requested external tool is not registered to this agent identity. The action should be blocked and recorded for investigation.", kind: "deny" }
+  };
+  const status = document.querySelector("#policy-result-status");
+  const title = document.querySelector("#policy-result-title");
+  const description = document.querySelector("#policy-result-description");
+  const panel = document.querySelector(".policy-result");
+  const renderScenario = () => {
+    const result = scenarios[policyScenario.value] || scenarios.read;
+    status.textContent = result.status;
+    title.textContent = result.title;
+    description.textContent = result.description;
+    panel.dataset.decision = result.kind;
+  };
+  policyScenario.addEventListener("change", renderScenario);
+  renderScenario();
+}
