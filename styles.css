@@ -279,3 +279,9 @@ h2 em { color: #8eaa57; font-style: normal; }
 @media (prefers-reduced-motion: reduce) {
   .primary-nav a[aria-current="page"]::after { transition: none; }
 }
+
+.contact-email { display: inline-flex; align-items: center; gap: 12px; margin-top: 12px; padding-bottom: 6px; border-bottom: 1px solid #aeb5a9; color: var(--ink); font-size: 14px; font-weight: 700; }
+.contact-email span { color: #8ba454; }
+.error-page { min-height: 100vh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-top: 60px; padding-bottom: 60px; }
+.error-page h1 { margin: 28px 0 18px; font-size: clamp(58px,9vw,108px); line-height: .95; letter-spacing: -.09em; }
+.error-page .hero-lede { margin-bottom: 28px; }
