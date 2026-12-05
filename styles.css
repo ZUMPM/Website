@@ -468,6 +468,14 @@ h3{font-size:1.18rem;line-height:1.25;letter-spacing:-.045em}
   .trust-grid{gap:48px}
   .footer-main{grid-template-columns:1.2fr .8fr .8fr 1fr;gap:22px}
 }
+@media(max-width:900px){
+  .hero{min-height:0;grid-template-columns:1fr;gap:34px;padding-top:62px;padding-bottom:62px}
+  .hero-copy{max-width:690px}
+  .hero h1{max-width:760px;font-size:clamp(3.8rem,8vw,5.8rem)}
+  .hero-visual{width:100%;max-width:740px}
+  .hero-footnote{margin-top:28px}
+  .hero-side-note{display:none}
+}
 @media(max-width:760px){
   html{scroll-padding-top:78px}
   .announcement{min-height:32px;padding-inline:12px;font-size:7px;letter-spacing:.07em}
