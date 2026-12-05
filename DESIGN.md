@@ -87,17 +87,6 @@ Do not add additional brand accents. Semantic colors may appear only inside prod
 
 Use short, restrained transitions (180–650ms), subtle opacity/translation reveals and low-amplitude status pulses. Respect prefers-reduced-motion. Never make essential information dependent on animation.
 
-## Product workspace extension (visual system 2.0)
-
-The Control Center concept introduces a denser operator interface while preserving the same CYBER visual language. It uses a deep-ink navigation rail, warm neutral workspace canvas, white data surfaces, restrained semantic state colors, compact metadata typography and crisp 4–7px radii. The workspace is explicitly labelled as a synthetic demonstration. Metrics, agent identities, event records, policy outcomes and charts are fictional sample data, not product telemetry or evidence of deployed capabilities.
-
-Operator UX principles:
-- Lead with operational hierarchy: posture summary, activity trend, priority queue, then identity-level detail.
-- Keep filters, search and table context adjacent to the data they affect.
-- Make every selected event inspectable through identity, action, resource, policy version, outcome and rationale.
-- Use state labels and text alongside semantic color; color is never the only signal.
-- Keep demo controls local and deterministic; never imply a real enforcement engine, connected workspace or live telemetry.
-- On small screens, prioritize readable summaries and horizontally scrollable data tables over shrinking dense columns.
 
 ## Components
 
