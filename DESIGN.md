@@ -2,17 +2,17 @@
 name: CYBER
 description: Original enterprise AI security infrastructure identity. A precise, restrained system built around warm technical neutrals, deep ink and a signal-lime accent.
 colors:
-  canvas: "#F7F8F5"
+  canvas: "#F3F5EF"
   surface: "#FFFFFF"
-  ink: "#10120F"
-  ink-secondary: "#262A25"
-  muted: "#6C726A"
-  quiet: "#92988E"
-  hairline: "#E2E6DE"
-  night: "#10130F"
+  ink: "#10170F"
+  ink-secondary: "#222D20"
+  muted: "#667260"
+  quiet: "#8B9684"
+  hairline: "#DCE3D6"
+  night: "#0C130D"
   night-raised: "#1A2114"
   accent: "#C9F36B"
-  accent-deep: "#8AAB4C"
+  accent-deep: "#9BBD58"
   accent-muted: "#DCE9C6"
 typography:
   display: "Manrope"
@@ -72,32 +72,36 @@ Manrope is the display and body face. Headlines use weight 600, tight tracking a
 
 ## Color use
 
-- Canvas: #F7F8F5
+- Canvas: #F3F5EF
 - Surface: #FFFFFF
-- Primary ink: #10120F
-- Secondary ink: #262A25
-- Muted text: #6C726A
-- Hairline: #E2E6DE
-- Dark surface: #10130F
+- Primary ink: #10170F
+- Secondary ink: #222D20
+- Muted text: #667260
+- Hairline: #DCE3D6
+- Dark surface: #0C130D
 - Signal lime: #C9F36B
+- Deep accent: #9BBD58
 
-Do not add additional brand accents. Semantic colors may appear only inside product demonstrations when required and must not become marketing colors.
+Use warm technical neutrals as the base. The lime accent is a signal, not a fill color: reserve it for active states, small emphasis, and the primary light-surface accent. Dark surfaces use layered forest-ink tones, quiet grid lines and restrained green light. Avoid generic blue-purple gradients, glassmorphism, and glowing decorative objects.
 
 ## Motion
 
-Use short, restrained transitions (180–650ms), subtle opacity/translation reveals and low-amplitude status pulses. Respect prefers-reduced-motion. Never make essential information dependent on animation.
-
+Use short, precise transitions (160–280ms) for controls and hover states. Use restrained 500–700ms reveals only where they help establish reading order. Respect prefers-reduced-motion. Never make essential information dependent on animation.
 
 ## Components
 
-- **Primary CTA:** near-black rectangular button, white label, small arrow, 48px minimum height.
-- **Secondary link:** text-only with fine underline and directional arrow.
-- **Eyebrow:** uppercase DM Mono, 8–9px, letter spacing 0.1em, muted tone and optional lime rule.
-- **Hairline section divider:** 1px neutral border.
-- **Technical panel:** near-black surface, low-contrast structural lines, lime used only for active state.
+- **Primary CTA:** 52px minimum height, compact 5px radius, deep-ink surface, subtle inset highlight and soft directional arrow capsule. Hover lifts by 2px; active returns to baseline.
+- **Secondary action:** editorial text link with a circular arrow affordance; hover increases the gap and moves the arrow slightly.
+- **Navigation:** translucent warm canvas, fine bottom rule, active underline, strong mobile sheet with full-width link targets.
+- **Eyebrow:** uppercase DM Mono, 7–8px, generous tracking, muted tone and short signal rule.
+- **Bento surface:** crisp 7px radius, fine border, layered neutral fill and one differentiated dark or tinted surface. Use cards to create hierarchy, not as a default wrapper for every paragraph.
+- **Policy result:** semantic state text, status marker, concise rationale and metadata. Color must never be the only signal.
+- **Technical panel:** layered near-black/forest surface, low-contrast grid, precise separators and a single lime signal.
 - **Architecture node:** compact rectangular block with monogram, title and descriptive sublabel.
-- **Capability row:** index, narrative, compact product visualization and directional affordance; no heavy card framing.
-- **Footer:** dark surface, restrained columns, compact utility links and a concise brand principle.
+- **Capability row:** index, narrative, compact product visualization and directional affordance; hover adds a subtle surface lift.
+- **Footer:** dark forest-ink surface, restrained columns, compact utility links and a concise brand principle.
+
+The site is intentionally static HTML/CSS/JS. Shadcn patterns are adapted to the existing architecture rather than introducing an unnecessary React toolchain or duplicate component system.
 
 ## Content and trust rules
 
