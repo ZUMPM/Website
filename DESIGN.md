@@ -135,7 +135,17 @@ The stylesheet has been consolidated into one component system. These are the im
 - Hover motion is limited to small lifts and border/surface changes. No information is hidden behind hover.
 - Mobile navigation is positioned relative to the sticky header and remains keyboard-operable.
 
-### Maintenance
+### Homepage hero standard
+
+The homepage opening is the primary product explanation and should be treated as a composed product experience, not a decorative banner.
+
+- Keep the headline memorable and the supporting sentence explicit about the control plane's role between enterprise AI and the systems it can reach.
+- The first-screen hierarchy is: positioning label, headline, concise explanation, one primary action, one secondary exploration action, then the product decision visual.
+- The product visual must show a comprehensible sequence: identified agent, requested action and resource, policy decision, and trace/evidence. Keep concept-model language visible until a real product is connected.
+- Use a quiet technical grid and restrained environmental light to frame the product panel; avoid ornamental effects that compete with the policy decision.
+- At tablet widths, stack the copy and product visual before the two-column composition becomes cramped. Keep the product panel readable rather than shrinking its interface indefinitely.
+
+## Maintenance
 - Keep one authoritative rule for each component. Edit the relevant component rule in place instead of appending another global refinement layer.
 - Test all six existing marketing pages at desktop and mobile widths before considering the design complete.
 - Preserve the current page count. Do not create new pages as a substitute for improving the existing experience.
