@@ -24,9 +24,9 @@ typography:
 rounded:
   none: "0px"
   micro: "1px"
-  small: "3px"
-  medium: "6px"
-  large: "10px"
+  small: "5px"
+  medium: "9px"
+  large: "12px"
   pill: "999px"
 spacing:
   base: "4px"
