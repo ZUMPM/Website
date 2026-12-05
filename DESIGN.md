@@ -110,3 +110,32 @@ Use precise language: agent identity, delegated permissions, tool execution, mod
 ## Responsive and accessibility requirements
 
 Maintain semantic heading order, visible focus states, keyboard-operable navigation, descriptive link labels, sufficient contrast, responsive layouts and reduced-motion support. Never communicate a status using color alone.
+
+## Unified implementation standard (current)
+
+The stylesheet has been consolidated into one component system. These are the implementation rules for future edits; do not append another override layer.
+
+### Action hierarchy
+- **Primary button:** solid forest-ink fill, 54px control height, 5px radius, strong readable label and one integrated trailing arrow area separated by a fine rule.
+- **Compact primary button:** same construction at 42px for the global header.
+- **Secondary action:** plain editorial link with a small outlined arrow circle. Do not style it like a second primary button.
+- Do not add pseudo-element arrows, duplicate arrow circles, shimmer sweeps or additional decorative button layers.
+
+### Reading and content surfaces
+- Primary narrative copy is 14–17px with comfortable 1.7–1.85 line-height.
+- Dense technical metadata may use DM Mono at 7–9px, but metadata must remain subordinate to readable content.
+- Introductory explanations, capability descriptions, process steps, security principles, trust points, contact topics and company values each sit in intentional bordered surfaces.
+- Use a tinted callout for important implementation notes and conceptual-model disclaimers.
+- Do not put every paragraph in a card. A surface must represent a meaningful content group.
+
+### Component consistency
+- Shared inner-page introductions use the same heading-and-explanation composition.
+- Feature, capability, process, security, trust and contact blocks use a consistent border, radius, spacing and type hierarchy.
+- Product panels use deep forest surfaces, subtle separators and explicit concept/illustrative labels where the UI is not connected to a live system.
+- Hover motion is limited to small lifts and border/surface changes. No information is hidden behind hover.
+- Mobile navigation is positioned relative to the sticky header and remains keyboard-operable.
+
+### Maintenance
+- Keep one authoritative rule for each component. Edit the relevant component rule in place instead of appending another global refinement layer.
+- Test all six existing marketing pages at desktop and mobile widths before considering the design complete.
+- Preserve the current page count. Do not create new pages as a substitute for improving the existing experience.
