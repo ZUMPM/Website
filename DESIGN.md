@@ -149,3 +149,15 @@ The homepage opening is the primary product explanation and should be treated as
 - Keep one authoritative rule for each component. Edit the relevant component rule in place instead of appending another global refinement layer.
 - Test all six existing marketing pages at desktop and mobile widths before considering the design complete.
 - Preserve the current page count. Do not create new pages as a substitute for improving the existing experience.
+
+
+## Appearance system (December 2026)
+
+- Every marketing page exposes the same compact icon-only appearance control in the primary header.
+- The control toggles light and dark themes, exposes its current state through `aria-pressed`, and updates its accessible label to describe the next action.
+- An early head bootstrap applies the saved preference before the stylesheet paints, avoiding a light-to-dark flash during navigation.
+- An explicit user choice is stored as `cyber-theme`; when no choice exists, the operating-system preference is used. System changes are respected until the visitor makes an explicit choice.
+- The selected theme is synchronized across open tabs and retained across all six marketing pages.
+- Dark mode is a full surface and typography treatment, not a global inversion: content surfaces, diagrams, policy panels, controls, borders, and muted text each use intentional contrast.
+- The 404 page respects the same saved/system appearance preference.
+- Keep the control small, keyboard-operable, visible at mobile widths, and consistent in placement. Do not add a second theme control elsewhere.
