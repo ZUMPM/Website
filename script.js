@@ -17,6 +17,22 @@ if (menuButton && primaryNav) {
     });
   });
 
+  document.addEventListener("click", (event) => {
+    if (!primaryNav.contains(event.target) && !menuButton.contains(event.target)) {
+      primaryNav.classList.remove("is-open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation");
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 760) {
+      primaryNav.classList.remove("is-open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation");
+    }
+  });
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && primaryNav.classList.contains("is-open")) {
       primaryNav.classList.remove("is-open");
