@@ -5,18 +5,16 @@ CYBER is positioned as a bespoke enterprise AI security engagement. The website 
 ## Stack
 
 - React 19 + Vite
-- TanStack Charts 1.5 for interactive funnel, gauge, network, globe, density and hexbin visualizations
-- Radix Accordion primitives using the ReUI/shadcn composition pattern
 - LogoForge's published 1,032-entry logo catalogue and SVG endpoints
 - Netlify Forms for enterprise enquiries
 
 ## Pages
 
 The application is a responsive single-page React site with routes for:
-- / — positioning, product workspace preview, ecosystem directory, risk signals and architecture overview
-- /platform — capability model, funnel and gauge
-- /architecture — control architecture, network graph and globe
-- /security — failure modes, density and hexbin views, incident disclosures
+- / — positioning, ecosystem directory, real-world risk research and conceptual architecture
+- /platform — editorial capability overview and conceptual control visual
+- /architecture — static conceptual architecture and control principles
+- /security — ARTEX case study, independent threat research, failure modes and incident disclosures
 - /company — principles and positioning
 - /contact — private enterprise briefing form
 - /thanks — enquiry confirmation
@@ -48,8 +46,8 @@ Before accepting live enquiries:
 
 See DESIGN.md, COMPONENTS.md and THIRD_PARTY_NOTICES.md.
 
-The site labels product UI and chart datasets as illustrative. LogoForge entries are a technology reference catalogue, not proof of CYBER integrations, partnerships, certifications or endorsements. The actual integration and enforcement coverage must be validated per deployment.
+The site uses conceptual visuals and editorial research rather than simulated software interfaces or product demos. LogoForge entries are a technology reference catalogue, not proof of CYBER integrations, partnerships, certifications or endorsements. The actual integration and enforcement coverage must be validated per deployment.
 
 ## Trust and content discipline
 
-The site avoids fabricated customers, certifications, performance statistics and absolute guarantees. CYBER is not represented as a truth engine or a guarantee against hallucination or misalignment. Its positioning is about governing identity, access, actions and evidence, subject to verified product capabilities.
+The site avoids fabricated customers, certifications, performance statistics, software demos and absolute guarantees. Visuals communicate the security model and threat landscape; they are not presented as live product interfaces. CYBER is not represented as a truth engine or a guarantee against hallucination or misalignment. Its positioning is about governing identity, access, actions and evidence, subject to verified product capabilities.
