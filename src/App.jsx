@@ -53,6 +53,7 @@ function Header() {
       <button className="mobile-menu" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
       <nav className={"main-nav " + (menuOpen ? "is-open" : "")} aria-label="Main navigation">
         {navItems.map(([to,label]) => <NavLink key={to} to={to} className={({isActive}) => isActive ? "active" : ""}>{label}</NavLink>)}
+        <ButtonLink to="/contact" variant="dark" className="mobile-nav-cta">Request a briefing</ButtonLink>
       </nav>
       <div className="header-actions"><ButtonLink to="/contact" variant="dark">Request a briefing</ButtonLink></div>
     </div>
