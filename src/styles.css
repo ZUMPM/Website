@@ -1084,7 +1084,7 @@ h1 em,h2 em,.hero h1 em{color:#008f79}
 .incident-heatmap{overflow:visible}
 .incident-heatmap-cell{transition:none!important;transform:none!important;outline:none!important}
 .incident-heatmap-cell:not(:disabled):hover,.incident-heatmap-cell:focus-visible{transform:none!important;outline:1px solid #173c42!important;outline-offset:2px}
-.incident-heatmap-popup{position:fixed;z-index:1200;width:min(360px,calc(100vw - 28px));max-height:min(360px,65vh);overflow:auto;padding:11px 12px;border:1px solid #dce8e7;border-radius:9px;background:#fff;box-shadow:0 12px 36px rgba(17,48,54,.17);transform:translate(-50%,-50%);pointer-events:none;animation:none}
+.incident-heatmap-popup{position:fixed;z-index:1200;width:min(360px,calc(100vw - 28px));max-height:min(360px,65vh);overflow:auto;padding:11px 12px;border:1px solid #dce8e7;border-radius:9px;background:#fff;box-shadow:0 12px 36px rgba(17,48,54,.17);transform:translate(-50%,0);pointer-events:auto;animation:none}
 .incident-heatmap-popup-head{padding:0 0 7px;border-bottom:1px solid #edf1f1}
 .incident-heatmap-popup-head strong{font-size:10px}
 .incident-heatmap-popup-head span{font-size:8px}
@@ -1104,3 +1104,6 @@ h1 em,h2 em,.hero h1 em{color:#008f79}
 .incident-heatmap-popup li a svg{margin-top:1px;color:#087d70}
 @media(max-width:700px){.incident-heatmap-popup{width:min(320px,calc(100vw - 24px));max-height:55vh}}
 @media(prefers-reduced-motion:reduce){.incident-heatmap-cell,.incident-heatmap-popup{transition:none!important;animation:none!important}}
+
+.incident-heatmap-popup.is-above{transform:translate(-50%,-100%)}
+.incident-heatmap-popup.is-below{transform:translate(-50%,0)}
