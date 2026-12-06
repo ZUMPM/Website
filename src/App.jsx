@@ -148,7 +148,8 @@ function HeroControlVisual() {
   </div>;
 }
 function Hero() {
-  return <DotPattern className="hero-dot-background" fade="bottom" color="rgba(8,127,112,.24)" glowColor="rgba(0,168,137,.92)" gap={24} size={2} glow={8} radius={150}>\n  <section className="hero container">
+  return <DotPattern className="hero-dot-background" fade="bottom" color="rgba(8,127,112,.24)" glowColor="rgba(0,168,137,.92)" gap={24} size={2} glow={8} radius={150}>
+  <section className="hero container">
     <div className="hero-copy">
       <Eyebrow right="ENTERPRISE AI SECURITY">THE CONTROL LAYER FOR AI</Eyebrow>
       <h1>AI can act.<br/><em>Your business owns the outcome.</em></h1>
