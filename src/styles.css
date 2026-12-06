@@ -1061,3 +1061,6 @@ h1 em,h2 em,.hero h1 em{color:#008f79}
  .incident-heatmap-footnote{font-size:6px}
 }
 @media(prefers-reduced-motion:reduce){.incident-heatmap-cell{transition:none}}
+
+/* Keep month labels aligned with the week grid after the weekday gutter. */
+.incident-heatmap-months{padding-left:29px}
