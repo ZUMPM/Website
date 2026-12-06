@@ -97,6 +97,11 @@ function HeroDashboard() {
     policies: { label:"Policy evaluation", sub:"A request is checked against the active policy set.", event:"customer-data.export", resource:"DATA-EGRESS / v3", decision:"Policy condition matched", reason:"Data classification · purpose · delegated authority" },
     identity: { label:"Agent identity", sub:"The action is linked to a specific identity and authority.", event:"finance-assistant", resource:"delegated: finance-ops", decision:"Identity resolved", reason:"Principal · session · granted scopes · expiry" }
   }[tab];
+  const trace = {
+    activity:[["Request","Received"],["Policy","Matched"],["Review","Pending"]],
+    policies:[["Context","Resolved"],["Rules","Evaluated"],["Decision","Recorded"]],
+    identity:[["Principal","Resolved"],["Scopes","Checked"],["Session","Verified"]]
+  }[tab];
   return <div className="hero-dashboard">
     <div className="dash-top"><div className="dash-brand"><span className="dash-mark"><ShieldCheck size={17}/></span><span>Control workspace</span></div><div className="dash-top-meta"><span className="dash-status"><i/> Example environment</span><span className="dash-avatar">CY</span></div></div>
     <div className="dash-tabs" role="tablist" aria-label="Control workspace views">
@@ -117,12 +122,10 @@ function HeroDashboard() {
         <p>{content.reason}</p>
         <div className="decision-progress"><span/></div>
       </div>
-      <div className="dash-trace" aria-label="Illustrative execution trace">
-        <div className="dash-trace-head"><span>EXECUTION TRACE</span><span>3 EVENTS</span></div>
+      <div className="dash-trace" aria-label={"Illustrative "+tab+" execution trace"}>
+        <div className="dash-trace-head"><span>{tab==="activity"?"EXECUTION TRACE":tab==="policies"?"POLICY TRACE":"IDENTITY TRACE"}</span><span>{trace.length} EVENTS</span></div>
         <div className="dash-trace-steps">
-          <div className="trace-complete"><i/><b>Request</b><small>Received</small></div>
-          <div className="trace-complete"><i/><b>Policy</b><small>Matched</small></div>
-          <div className="trace-current"><i/><b>Review</b><small>Pending</small></div>
+          {trace.map(([label,status],index)=><div key={label} className={index===2?"trace-current":"trace-complete"}><i/><b>{label}</b><small>{status}</small></div>)}
         </div>
       </div>
       <button className="dash-detail-toggle" type="button" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?"Hide evidence details":"View evidence details"}{expanded?<Minus size={15}/>:<Plus size={15}/>}</button>
@@ -410,7 +413,7 @@ function NotFoundPage() {
 function Shell() {
   const location=useLocation();
   useEffect(()=>{window.scrollTo({top:0,behavior:"auto"});},[location.pathname]);
-  return <><Header/><main><Routes>
+  return <><Header/><main><div className="route-stage" key={location.pathname}><Routes>
     <Route path="/" element={<HomePage/>}/>
     <Route path="/platform" element={<PlatformPage/>}/>
     <Route path="/architecture" element={<ArchitecturePage/>}/>
@@ -419,7 +422,7 @@ function Shell() {
     <Route path="/contact" element={<ContactPage/>}/>
     <Route path="/thanks" element={<ThanksPage/>}/>
     <Route path="*" element={<NotFoundPage/>}/>
-  </Routes></main><Footer/></>;
+  </Routes></div></main><Footer/></>;
 }
 
 export default function App() {
