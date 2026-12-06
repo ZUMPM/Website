@@ -183,3 +183,19 @@ These are adapted principles, not copies of another company's visual identity:
 - **Stable geometry matters.** Avoid fixed heights for text-led cards where content may wrap; prefer intrinsic sizing and min-height only when a visual composition truly needs a baseline.
 - **Design all states.** Theme, focus, hover, active, mobile navigation, long text, and reduced-motion states must remain legible and avoid layout shifts.
 - **Reference reading:** [Vercel Web Interface Guidelines](https://vercel.com/design/guidelines), [Apple Layout HIG](https://developer.apple.com/design/human-interface-guidelines/layout), [Apple Typography HIG](https://developer.apple.com/design/human-interface-guidelines/typography), [Google responsive design guidance](https://web.dev/articles/accessible-responsive-design), [UAE Design System spacing guidance](https://designsystem.gov.ae/guidelines/layout-and-spacing), and [shadcn.io layout guides](https://www.shadcn.io/ui/guides). CYBER borrows the principles of clear grid lines, consistent spacing, accessible hierarchy, and intentional composition—not external brand styling.
+
+
+## Current layout refinement — inset and composition standard
+
+The December 2026 composition pass applies these decisions to the existing homepage and five subpages. It intentionally does not change the established CTA button geometry or arrow treatment.
+
+- The homepage hero now uses a slightly shorter vertical composition and a restrained heading scale; the product visual has a larger outer inset and more breathing room between its identity, request, decision, and evidence rows.
+- Nested product UI surfaces use their own internal padding rather than placing labels directly against panel edges. Border lines should frame a content group, not intersect its visual rhythm.
+- The policy explorer uses balanced flexible columns, an adaptive outer inset, and a generously padded decision panel. On mobile it stacks with clear separation and fluid padding instead of forcing a cramped two-column arrangement.
+- Editorial cards, architecture nodes, feature blocks, timeline items, security panels, trust points, and contact panels use consistent responsive inset ranges. Text-led cards should prefer intrinsic height over arbitrary minimum heights.
+- Dark theme needs explicit treatment for every white/off-white surface, metadata, body text, and technical visualization. Theme state must preserve the same layout and visual hierarchy—not merely recolor the page background.
+- Mobile header retains the small theme control beside the navigation affordance; it should remain reachable and not disappear with the desktop-only action group.
+- Check long labels, dense technical data, narrow widths, and theme changes for overflow and wrapping. A good design remains stable when text reflows.
+- CTA controls are a protected design element: do not change button shape, integrated arrow, hover shimmer, or interaction treatment as collateral to spacing edits. Only change them when the user explicitly asks.
+
+The current source-level audit checks CSS braces, JavaScript parsing, repeated IDs, local hash targets, and common page structure. Browser-rendered visual review remains a separate required quality gate; source checks cannot prove visual perfection.
