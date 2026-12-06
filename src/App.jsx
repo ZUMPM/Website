@@ -93,9 +93,9 @@ function HeroDashboard() {
   const [tab, setTab] = useState("activity");
   const [expanded, setExpanded] = useState(false);
   const content = {
-    activity: { label:"Runtime decision", sub:"A requested action is evaluated before execution.", event:"export.customer_records", resource:"customer-data", decision:"Approval required", reason:"Sensitive data · elevated scope · human review required" },
-    policies: { label:"Policy evaluation", sub:"A request is checked against the active policy set.", event:"customer-data.export", resource:"DATA-EGRESS / v3", decision:"Policy condition matched", reason:"Data classification · purpose · delegated authority" },
-    identity: { label:"Agent identity", sub:"The action is linked to a specific identity and authority.", event:"finance-assistant", resource:"delegated: finance-ops", decision:"Identity resolved", reason:"Principal · session · granted scopes · expiry" }
+    activity: { label:"Runtime decision", sub:"A requested action is evaluated before execution.", event:"export.customer_records", resource:"customer-data", decision:"Approval required", status:"REVIEW", reason:"Sensitive data · elevated scope · human review required" },
+    policies: { label:"Policy evaluation", sub:"A request is checked against the active policy set.", event:"customer-data.export", resource:"DATA-EGRESS / v3", decision:"Policy condition matched", status:"MATCHED", reason:"Data classification · purpose · delegated authority" },
+    identity: { label:"Agent identity", sub:"The action is linked to a specific identity and authority.", event:"finance-assistant", resource:"delegated: finance-ops", decision:"Identity resolved", status:"VERIFIED", reason:"Principal · session · granted scopes · expiry" }
   }[tab];
   const trace = {
     activity:[["Request","Received"],["Policy","Matched"],["Review","Pending"]],
@@ -118,7 +118,7 @@ function HeroDashboard() {
         <div><small>{tab==="identity"?"PRINCIPAL":"REQUESTED ACTION"}</small><b>{content.event}</b></div><ArrowRight size={16}/><div><small>{tab==="identity"?"AUTHORITY":"RESOURCE"}</small><b>{content.resource}</b></div>
       </div>
       <div className="dash-decision">
-        <div className="decision-top"><span className="decision-icon"><ShieldCheck size={16}/></span><div><small>POLICY OUTCOME</small><b>{content.decision}</b></div><span className="decision-tag">REVIEW</span></div>
+        <div className="decision-top"><span className="decision-icon"><ShieldCheck size={16}/></span><div><small>POLICY OUTCOME</small><b>{content.decision}</b></div><span className={"decision-tag decision-tag-"+tab}>{content.status}</span></div>
         <p>{content.reason}</p>
         <div className="decision-progress"><span/></div>
       </div>
@@ -141,6 +141,7 @@ function Hero() {
       <Eyebrow right="ENTERPRISE AI SECURITY">THE CONTROL LAYER FOR AI</Eyebrow>
       <h1>AI can act.<br/><em>Your business owns the outcome.</em></h1>
       <p className="hero-lede">As agents gain access to tools, sensitive data and critical workflows, a wrong instruction can become a real business action. CYBER brings identity, policy and evidence closer to the point of execution.</p>
+      <div className="hero-principles" aria-label="Three control priorities"><div><span>01 / IDENTITY</span><b>Know what acts</b></div><div><span>02 / AUTHORITY</span><b>Bound what it can do</b></div><div><span>03 / EVIDENCE</span><b>Prove what happened</b></div></div>
       <div className="hero-actions"><ButtonLink to="/contact">Request a private briefing</ButtonLink><Link className="text-link" to="/platform">Explore the platform <ArrowRight size={16}/></Link></div>
       <div className="hero-proof"><span><ShieldCheck size={15}/> Model-agnostic architecture</span><span><LockKeyhole size={15}/> Enterprise control</span></div>
     </div>
