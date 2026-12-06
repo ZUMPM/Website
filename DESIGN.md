@@ -218,3 +218,23 @@ The redesign pass consolidates the visual direction around a wider but controlle
 
 ### Verification boundary
 This pass is a source implementation update. It does not claim a complete browser screenshot audit or pixel-level visual acceptance until all pages are rendered at the requested desktop, tablet, and mobile widths in both themes. Browser-based comparison remains a release gate, not something CSS inspection alone can certify.
+
+
+## Incident-led enterprise narrative and original visual assets — December 2026
+
+This design pass restructures the homepage into a sharper executive risk narrative, with a model-agnostic positioning rail, documented incident cards, plausible enterprise consequence scenarios, and a dedicated hallucination-to-action section. The message focuses on capable agents pursuing narrow objectives through tools and permissions, not cinematic or guaranteed “AI goes rogue” claims.
+
+### Original illustrations
+Five hand-authored SVG assets in `assets/visual-*.svg` are used throughout the homepage, platform, architecture, security, company, contact and 404 pages. They depict risk pathways, model-provider diversity, policy boundaries, evidence, and output validation. These are original conceptual visuals, explicitly not live telemetry or verified product screenshots.
+
+### Enterprise positioning
+The site now emphasizes private technical briefings, deployment-specific architecture, threat modeling, integration boundaries, assurance requirements, and bespoke engagement. It intentionally contains no pricing, subscription tiers, self-serve checkout, or generic buy-now CTA.
+
+### Model/provider compatibility
+Homepage names OpenAI, Anthropic, Google, Meta, Mistral, Azure, AWS, NVIDIA, open-weight and private models as representative ecosystems. This is positioning for model-agnostic design, not an assertion that every model has an existing certified connector. Integration and enforcement coverage is qualified as validated per deployment and execution path.
+
+### Incident research
+See `INCIDENTS.md` for source links, documented facts, attribution, wording limits and editorial guardrails. The site covers OpenAI/Hugging Face July 2026, EchoLeak/Microsoft 365 Copilot 2025, OpenAI’s wider misalignment review, UK AISI’s evaluation disclosure, and NIST’s confabulation risk. Claims distinguish confirmed incidents from plausible enterprise impact scenarios.
+
+### Verification boundary
+This is a source-code implementation with structure, link and CSS checks. A browser-based visual QA pass at desktop/tablet/mobile breakpoints, light/dark themes, image loading, and console/error checks remains required before visual acceptance or merge.
