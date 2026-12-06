@@ -86,6 +86,102 @@ function SectionHeading({ eyebrow, title, children, align = "left" }) {
   return <div className={"section-heading align-" + align}><Eyebrow>{eyebrow}</Eyebrow><h2>{title}</h2>{children && <p>{children}</p>}</div>;
 }
 
+
+function ParticleField() {
+  const canvasRef = useRef(null);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const host = canvas?.parentElement;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !host || !ctx) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const palette = ["#087f70", "#0b9d83", "#4aa996", "#72b9a5", "#1d6d66"];
+    let width = 0, height = 0, frame = 0, raf = 0, pointer = { x: -1000, y: -1000, active: false };
+    const dots = Array.from({ length: 190 }, (_, index) => {
+      const layer = index < 95 ? 0 : index < 162 ? 1 : index < 181 ? 2 : 3;
+      const depth = [0.16, 0.46, 0.82, 1.08][layer];
+      return {
+        x: Math.random(), y: Math.random(),
+        vx: (Math.random() - 0.5) * (0.000035 + depth * 0.00012),
+        vy: (Math.random() - 0.5) * (0.000035 + depth * 0.00012),
+        r: (0.55 + Math.random() * 1.15) * (0.45 + depth * 1.2),
+        alpha: (0.16 + Math.random() * 0.3) * (0.65 + depth * 0.55),
+        blur: layer === 0 ? 2.8 : layer === 1 ? 1.5 : layer === 3 ? 5 : 0.35,
+        color: Math.random() < 0.34 ? palette[Math.floor(Math.random() * palette.length)] : "#648b83",
+        phase: Math.random() * Math.PI * 2,
+        layer
+      };
+    });
+    const resize = () => {
+      const rect = host.getBoundingClientRect();
+      width = Math.max(1, rect.width);
+      height = Math.max(1, rect.height);
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.7);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      draw(false);
+    };
+    const draw = (move = true) => {
+      ctx.clearRect(0, 0, width, height);
+      frame += move ? 0.012 : 0;
+      for (const dot of dots) {
+        if (move) {
+          dot.x += dot.vx;
+          dot.y += dot.vy + Math.sin(frame + dot.phase) * 0.000018;
+          if (dot.x < -0.02) dot.x = 1.02;
+          if (dot.x > 1.02) dot.x = -0.02;
+          if (dot.y < -0.02) dot.y = 1.02;
+          if (dot.y > 1.02) dot.y = -0.02;
+        }
+        let x = dot.x * width, y = dot.y * height;
+        if (pointer.active && !reduceMotion.matches) {
+          const dx = x - pointer.x, dy = y - pointer.y, distance = Math.hypot(dx, dy);
+          if (distance < 115 && distance > 0.1) {
+            const push = (1 - distance / 115) * (3 + dot.layer * 5);
+            x += dx / distance * push;
+            y += dy / distance * push;
+          }
+        }
+        const twinkle = 0.88 + Math.sin(frame * 0.7 + dot.phase) * 0.12;
+        ctx.globalAlpha = dot.alpha * twinkle;
+        ctx.fillStyle = dot.color;
+        ctx.shadowColor = dot.color;
+        ctx.shadowBlur = dot.blur;
+        ctx.beginPath();
+        ctx.arc(x, y, dot.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+    };
+    const tick = () => {
+      draw(true);
+      raf = window.requestAnimationFrame(tick);
+    };
+    const onPointer = (event) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer = { x: event.clientX - rect.left, y: event.clientY - rect.top, active: true };
+    };
+    const leave = () => { pointer.active = false; };
+    const observer = new ResizeObserver(resize);
+    observer.observe(host);
+    host.addEventListener("pointermove", onPointer, { passive: true });
+    host.addEventListener("pointerleave", leave);
+    resize();
+    if (!reduceMotion.matches) raf = window.requestAnimationFrame(tick);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      observer.disconnect();
+      host.removeEventListener("pointermove", onPointer);
+      host.removeEventListener("pointerleave", leave);
+    };
+  }, []);
+  return <canvas ref={canvasRef} className="hero-particle-canvas" aria-hidden="true"/>;
+}
+
 function HeroControlVisual() {
   const nodes=[
     {className:"node-identity",label:"IDENTITY",detail:"Who is acting?",icon:Fingerprint},
@@ -94,6 +190,7 @@ function HeroControlVisual() {
     {className:"node-evidence",label:"EVIDENCE",detail:"What can be proven?",icon:FileCheck2}
   ];
   return <div className="hero-control-visual" role="img" aria-label="Conceptual CYBER control layer connecting identity, policy, inspection and evidence between AI systems and enterprise resources">
+    <ParticleField/>
     <div className="hero-visual-top"><span>CYBER / CONTROL ARCHITECTURE</span><span>01 — 04</span></div>
     <div className="hero-visual-stage">
       <div className="hero-orbit hero-orbit-outer"/><div className="hero-orbit hero-orbit-inner"/>
