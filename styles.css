@@ -469,11 +469,11 @@ h3{font-size:1.08rem;line-height:1.3;letter-spacing:-.035em}
   .footer-main{grid-template-columns:1.2fr .8fr .8fr 1fr;gap:22px}
 }
 @media(max-width:900px){
-  .hero{min-height:0;grid-template-columns:1fr;gap:34px;padding-top:62px;padding-bottom:62px}
+   .hero{min-height:0;grid-template-columns:1fr;gap:28px;padding-block:48px}
   .hero-copy{max-width:690px}
-  .hero h1{max-width:760px;font-size:clamp(3.8rem,8vw,5.8rem)}
+   .hero h1{max-width:720px;font-size:clamp(3.2rem,7vw,5rem)}
   .hero-visual{width:100%;max-width:740px}
-  .hero-footnote{margin-top:28px}
+   .hero-footnote{margin-top:24px}
   .hero-side-note{display:none}
 }
 @media(max-width:760px){
@@ -488,30 +488,30 @@ h3{font-size:1.08rem;line-height:1.3;letter-spacing:-.035em}
   .primary-nav a{padding:13px 0;border-bottom:1px solid #e5ebe0;font-size:14px}
   .primary-nav a:last-child{border-bottom:0}
   .primary-nav a[aria-current=page]:after{right:auto;bottom:5px;width:24px}
-  .hero{min-height:0;grid-template-columns:1fr;gap:38px;padding-top:62px;padding-bottom:62px}
-  .hero h1{max-width:720px;font-size:clamp(3.3rem,11.5vw,5.6rem);line-height:.98}
-  .hero-lede{font-size:15px}
-  .hero-footnote{margin-top:30px;font-size:8px}
+   .hero{min-height:0;grid-template-columns:1fr;gap:28px;padding-block:44px}
+   .hero h1{max-width:720px;font-size:clamp(2.85rem,8.8vw,4.55rem);line-height:1.02}
+   .hero-lede{font-size:14px;line-height:1.72}
+   .hero-footnote{margin-top:23px;font-size:8px}
   .hero-visual{max-width:680px}
-  .hero-product-window{min-height:350px}
-  .proof-inner{min-height:0;grid-template-columns:1fr;gap:13px;padding-block:22px}
+   .hero-product-window{min-height:320px}
+   .proof-inner{min-height:0;grid-template-columns:1fr;gap:12px;padding-block:20px}
   .proof-items{justify-content:flex-start;flex-wrap:wrap;gap:14px 26px}
   .proof-note{text-align:left}
-  .intro-section,.capabilities-section,.trust-section{padding-block:76px}
+   .intro-section,.capabilities-section,.trust-section{padding-block:62px}
   .section-kicker{font-size:7px}
-  .intro-grid{grid-template-columns:1fr;gap:22px;padding:36px 0 28px}
-  .intro-grid h2{font-size:clamp(2.6rem,10vw,4rem)}
+   .intro-grid{grid-template-columns:1fr;gap:20px;padding:30px 0 26px}
+   .intro-grid h2{font-size:clamp(2.2rem,8.5vw,3.6rem)}
   .intro-content{padding:20px}
   .large-copy{font-size:18px}
   .body-copy{font-size:14px}
   .surface-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-  .surface-item{min-height:225px;padding:17px}
+   .surface-item{min-height:0;padding:17px}
   .surface-glyph{margin:19px 0 15px}
-  .architecture-section{padding:76px 0 65px}
-  .architecture-heading{grid-template-columns:1fr;gap:20px;padding:40px 0}
-  .architecture-heading h2{font-size:clamp(2.7rem,10vw,4.2rem)}
+   .architecture-section{padding:62px 0 54px}
+   .architecture-heading{grid-template-columns:1fr;gap:18px;padding:30px 0}
+   .architecture-heading h2{font-size:clamp(2.3rem,8.5vw,3.8rem)}
   .architecture-heading p{font-size:14px}
-  .architecture-diagram{padding:17px}
+   .architecture-diagram{padding:15px}
   .diagram-sources,.diagram-destinations{grid-template-columns:repeat(2,1fr)}
   .source-node{min-height:88px}
   .control-plane{padding:15px}
@@ -519,66 +519,66 @@ h3{font-size:1.08rem;line-height:1.3;letter-spacing:-.035em}
   .control-modules>div{padding-left:10px}
   .control-plane-foot{flex-wrap:wrap;font-size:6px}
   .architecture-caption{font-size:7px}
-  .capabilities-intro{grid-template-columns:1fr;gap:18px;padding:40px 0 28px}
-  .capabilities-intro h2{font-size:clamp(2.8rem,10vw,4.2rem)}
+   .capabilities-intro{grid-template-columns:1fr;gap:16px;padding:30px 0 24px}
+   .capabilities-intro h2{font-size:clamp(2.35rem,8.5vw,3.8rem)}
   .capabilities-intro p{font-size:14px;padding:18px}
   .capability-row{grid-template-columns:28px 1fr 22px;gap:12px;padding:18px;min-height:0}
   .capability-main h3{font-size:19px}
   .capability-main p{font-size:12px}
   .capability-detail{grid-column:2/4;margin-top:8px}
   .capability-arrow{grid-column:3;grid-row:1}
-  .dark-statement{padding:75px 0 65px}
-  .statement-line{margin:48px 0 42px;font-size:clamp(3.2rem,12vw,5.7rem)}
+   .dark-statement{padding:60px 0 52px}
+   .statement-line{margin:34px 0 30px;font-size:clamp(2.7rem,9.5vw,4.7rem)}
   .statement-bottom{align-items:flex-start;flex-direction:column;gap:13px}
-  .trust-grid{grid-template-columns:1fr;gap:27px;padding-top:38px}
-  .trust-grid h2{font-size:clamp(2.7rem,10vw,4.2rem)}
+   .trust-grid{grid-template-columns:1fr;gap:22px;padding-top:30px}
+   .trust-grid h2{font-size:clamp(2.3rem,8.5vw,3.8rem)}
   .trust-points{grid-template-columns:1fr 1fr}
   .closing-inner{min-height:390px;padding-block:65px}
   .closing-orbit{right:-120px;width:280px;height:280px;opacity:.4}
-  .closing-content h2{font-size:clamp(3.3rem,11vw,5rem)}
+   .closing-content h2{font-size:clamp(2.8rem,9vw,4.5rem)}
   .closing-index{right:0;bottom:15px}
-  .page-hero{padding-top:62px;padding-bottom:60px}
-  .page-hero h1{font-size:clamp(3.2rem,11vw,5.5rem)}
-  .page-hero-grid{grid-template-columns:1fr;gap:32px;margin-top:18px}
-  .page-visual{min-height:300px;padding:18px}
-  .page-section{padding-block:68px}
-  .page-intro{grid-template-columns:1fr;gap:18px;margin:36px 0 27px}
+   .page-hero{padding-block:44px}
+   .page-hero h1{font-size:clamp(2.8rem,8.8vw,4.6rem)}
+   .page-hero-grid{grid-template-columns:1fr;gap:24px;margin-top:18px}
+   .page-visual{min-height:270px;padding:17px}
+   .page-section{padding-block:58px}
+   .page-intro{grid-template-columns:1fr;gap:16px;margin:28px 0 23px}
   .page-intro>p{padding:18px;font-size:14px}
   .feature-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-  .feature-block{min-height:290px;padding:18px}
+   .feature-block{min-height:0;padding:18px}
   .feature-glyph{margin:26px 0 18px}
-  .dark-band{padding-block:68px}
-  .dark-band-inner>h2{margin:36px 0 20px;font-size:clamp(2.7rem,10vw,4.2rem)}
+   .dark-band{padding-block:58px}
+   .dark-band-inner>h2{margin:28px 0 18px;font-size:clamp(2.4rem,8.5vw,3.8rem)}
   .dark-band-inner>p{font-size:14px}
   .usecase-list{grid-template-columns:1fr;gap:10px;margin-top:27px}
   .usecase-list>div{min-height:0;padding:20px}
   .usecase-list h3{margin:15px 0 8px}
-  .steps-timeline{grid-template-columns:1fr;gap:10px;margin-top:28px}
+   .steps-timeline{grid-template-columns:1fr;gap:10px;margin-top:24px}
   .steps-timeline article{min-height:0;padding:19px}
-  .principle-grid,.company-values{grid-template-columns:1fr;gap:10px;margin-top:28px}
+   .principle-grid,.company-values{grid-template-columns:1fr;gap:10px;margin-top:24px}
   .principle-grid>div{min-height:0;padding:19px}
   .principle-grid strong,.company-values strong{margin:10px 0 7px}
   .architecture-note{grid-template-columns:1fr;gap:9px;padding:18px}
-  .security-grid{grid-template-columns:1fr;gap:10px;margin-top:28px}
+   .security-grid{grid-template-columns:1fr;gap:10px;margin-top:24px}
   .security-grid article{min-height:0;padding:20px}
   .security-grid h3{margin:12px 0 8px}
-  .company-art{min-height:290px}
-  .manifesto{margin-top:28px;padding:20px}
+   .company-art{min-height:260px}
+   .manifesto{margin-top:24px;padding:19px}
   .manifesto p{padding:16px 0;font-size:15px}
   .manifesto p:first-child{font-size:20px}
-  .company-cta{grid-template-columns:1fr;gap:25px}
+   .company-cta{grid-template-columns:1fr;gap:20px}
   .company-cta>div:last-child{padding:21px}
-  .contact-hero{padding-top:62px;padding-bottom:65px}
-  .contact-layout{grid-template-columns:1fr;gap:27px;margin-top:20px}
+   .contact-hero{padding-block:44px}
+   .contact-layout{grid-template-columns:1fr;gap:22px;margin-top:18px}
   .contact-panel{padding:24px}
-  .contact-topics{grid-template-columns:1fr;gap:10px;margin-top:28px}
+   .contact-topics{grid-template-columns:1fr;gap:10px;margin-top:24px}
   .contact-topics>div{min-height:0;padding:20px}
   .contact-topics h3{margin:14px 0 7px}
   .policy-lab-wrap{padding-bottom:20px}
   .policy-lab{grid-template-columns:1fr;gap:22px;padding:20px}
   .policy-result{min-height:0;padding:20px}
   .policy-result-status{margin-top:24px}
-  .footer-main{grid-template-columns:1fr 1fr;gap:30px 20px;padding-block:42px}
+   .footer-main{grid-template-columns:1fr 1fr;gap:24px 18px;padding-block:34px}
   .footer-brand-block{grid-column:1/-1}
   .footer-bottom{flex-wrap:wrap;justify-content:flex-start;padding-block:16px;font-size:7px}
   .footer-bottom>span:nth-child(2){display:none}
