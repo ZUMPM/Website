@@ -277,7 +277,39 @@ h1 em,h2 em{font-style:normal;color:#5c7958}
 .text-panel h2{margin:15px 0 0}
 .text-panel>p{font-size:13px;line-height:1.8;color:#6b776c;margin:0}
 .architecture-flow-section{padding-top:55px;padding-bottom:60px}
-.architecture-flow{max-width:780px;margin:0 auto;display:flex;flex-direction:column;align-items:stretch}
+.architecture-explorer{padding:28px;border:1px solid #e3eae1;border-radius:16px;background:linear-gradient(145deg,#fbfcfa,#f5f8f3);box-shadow:0 18px 48px rgba(31,49,33,.045)}
+.architecture-explorer-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.architecture-explorer-head h2{font-size:clamp(27px,3.4vw,38px);letter-spacing:-.055em;line-height:1.13;margin:15px 0 8px}
+.architecture-explorer-head h2 em{color:#71896c;font-style:normal}
+.architecture-explorer-head p{font-size:12px;line-height:1.7;color:#778277;margin:0;max-width:470px}
+.architecture-live-label{display:inline-flex;align-items:center;gap:7px;flex:none;padding:7px 9px;border:1px solid #e0e8dc;border-radius:5px;background:#fff;color:#7d8b7b;font:8px var(--mono);letter-spacing:.07em}
+.architecture-live-label i{width:6px;height:6px;border-radius:50%;background:#91a987;box-shadow:0 0 0 3px #edf3ea}
+.architecture-explorer-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:17px;align-items:stretch}
+.architecture-flow-interactive{max-width:none;margin:0}
+.flow-stage-button{width:100%;font:inherit;color:inherit;cursor:pointer;text-align:center;transition:border-color .2s,box-shadow .2s,background .2s,transform .2s}
+.flow-stage-button:hover{border-color:#b9cbb3;transform:translateY(-1px)}
+.flow-stage-button.is-active{border-color:#9fb596;background:#f1f6ef;box-shadow:0 0 0 3px rgba(130,157,120,.11),0 8px 22px rgba(39,63,40,.045)}
+.flow-stage-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.flow-select-indicator{font:8px var(--mono);letter-spacing:.06em;color:#9aa69a}
+.flow-stage-button.is-active .flow-select-indicator{color:#587451}
+.architecture-inspector{min-width:0;padding:20px;border:1px solid #e1e9de;border-radius:11px;background:#fff;display:flex;flex-direction:column;animation:inspector-in .22s ease both}
+@keyframes inspector-in{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.inspector-top{display:flex;align-items:center;justify-content:space-between;color:#9aa59a;font:8px var(--mono);letter-spacing:.09em}
+.inspector-icon{display:grid;place-items:center;width:40px;height:40px;margin:22px 0 14px;border:1px solid #e2eadf;border-radius:10px;background:#f1f6ef;color:#587653}
+.inspector-eyebrow{font:8px var(--mono);letter-spacing:.09em;color:#82917f}
+.architecture-inspector h3{font-size:21px;line-height:1.22;letter-spacing:-.035em;margin:8px 0 9px}
+.inspector-description{font-size:11px;line-height:1.65;color:#647164;margin:0 0 13px}
+.inspector-detail{font-size:10px;line-height:1.7;color:#879187;margin:0;padding-top:12px;border-top:1px solid #edf1ec}
+.inspector-signals{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.inspector-signals>b{font:8px var(--mono);letter-spacing:.1em;color:#9aa59a;margin-bottom:2px}
+.inspector-signals>span{display:flex;align-items:flex-start;gap:8px;color:#586a58;font-size:10px;line-height:1.45}
+.inspector-signals svg{flex:none;color:#80977a}
+.inspector-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:18px}
+.inspector-controls button{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:5px 0;color:#557150;font-size:9px;font-weight:700;cursor:pointer}
+.inspector-controls button:hover{color:#283f2a}
+.inspector-previous{transform:rotate(180deg)}
+.architecture-explorer-note{margin:16px 0 0;text-align:right;color:#9aa49a;font:8px var(--mono);line-height:1.6}
+
 .flow-stage{padding:19px 22px;border:1px solid var(--line);border-radius:11px;background:#fff;text-align:center;box-shadow:0 5px 18px rgba(30,48,32,.03)}
 .flow-step{font:9px var(--mono);letter-spacing:.09em;color:#899689}
 .flow-logo-row{display:flex;align-items:center;justify-content:center;gap:17px;margin:16px 0}
@@ -428,6 +460,13 @@ h1 em,h2 em{font-style:normal;color:#5c7958}
   .incident-card{padding:17px}
   .incident-card h3{font-size:17px}
   .architecture-preview{padding:16px}
+  .architecture-explorer{padding:16px}
+  .architecture-explorer-head{align-items:flex-start;flex-direction:column;gap:12px}
+  .architecture-explorer-grid{grid-template-columns:1fr}
+  .architecture-inspector{min-height:0}
+  .architecture-inspector .inspector-icon{margin-top:15px}
+  .architecture-explorer-note{text-align:left}
+  .flow-stage-top{align-items:flex-start;flex-direction:column}
   .preview-control{align-items:flex-start;flex-direction:column}
   .preview-check{padding-left:3px}
   .closing-band{padding:48px 0}
