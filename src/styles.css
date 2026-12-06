@@ -1078,3 +1078,32 @@ h1 em,h2 em,.hero h1 em{color:#008f79}
  .incident-heatmap-cell{width:clamp(6px,1.45vw,9px);height:clamp(6px,1.45vw,9px)}
  .incident-heatmap-popup{max-height:55vh}
 }
+
+
+/* Heatmap hover-only incident preview: static cells, compact brand-led details. */
+.incident-heatmap{overflow:visible}
+.incident-heatmap-cell{transition:none!important;transform:none!important;outline:none!important}
+.incident-heatmap-cell:not(:disabled):hover,.incident-heatmap-cell:focus-visible{transform:none!important;outline:1px solid #173c42!important;outline-offset:2px}
+.incident-heatmap-popup{position:fixed;z-index:1200;width:min(360px,calc(100vw - 28px));max-height:min(360px,65vh);overflow:auto;padding:11px 12px;border:1px solid #dce8e7;border-radius:9px;background:#fff;box-shadow:0 12px 36px rgba(17,48,54,.17);transform:translate(-50%,0);pointer-events:auto;animation:none}
+.incident-heatmap-popup-head{padding:0 0 7px;border-bottom:1px solid #edf1f1}
+.incident-heatmap-popup-head strong{font-size:10px}
+.incident-heatmap-popup-head span{font-size:8px}
+.incident-heatmap-popup ul{gap:0;margin-top:3px}
+.incident-heatmap-popup li{padding:7px 0;border-bottom:1px solid #f0f3f3}
+.incident-heatmap-popup li:last-child{border-bottom:0}
+.incident-heatmap-popup-brand{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.incident-heatmap-popup-brand .logo-group{gap:0}
+.incident-heatmap-popup-brand .logo-group-item{width:22px;height:22px}
+.incident-heatmap-popup-brand .logo-mark{width:18px!important;height:18px!important}
+.incident-heatmap-popup-brand>span{color:#71838a;font-size:8px;font-weight:650}
+.incident-heatmap-popup-tags{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 4px}
+.incident-heatmap-popup-tags span,.incident-heatmap-popup-tags b{display:inline-flex;align-items:center;max-width:100%;padding:3px 5px;border-radius:3px;font:650 7px/1.2 var(--mono);white-space:normal}
+.incident-heatmap-popup-tags span{background:#f0f5f5;color:#71838a}
+.incident-heatmap-popup-tags b{background:#eaf7f2;color:#087d70}
+.incident-heatmap-popup li a{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:0;color:#233c43;font-size:9px;line-height:1.4;font-weight:650}
+.incident-heatmap-popup li a svg{margin-top:1px;color:#087d70}
+@media(max-width:700px){.incident-heatmap-popup{width:min(320px,calc(100vw - 24px));max-height:55vh}}
+@media(prefers-reduced-motion:reduce){.incident-heatmap-cell,.incident-heatmap-popup{transition:none!important;animation:none!important}}
+
+.incident-heatmap-popup.is-above{transform:translate(-50%,-100%)}
+.incident-heatmap-popup.is-below{transform:translate(-50%,0)}
