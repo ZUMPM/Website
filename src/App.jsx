@@ -87,46 +87,27 @@ function SectionHeading({ eyebrow, title, children, align = "left" }) {
 }
 
 
-function DotPattern({ children, className = "", color, fade = "none", gap = 22, glow = 6, glowColor, interactive = true, radius = 140, seed = 0, size = 2, speed = 1 }) {
-  const spot = useRef(null);
-  const total = Math.max(0, Math.min(Math.round(glow), 16));
-  const lights = Array.from({ length: total }, (_, key) => ({
-    key,
-    phase: ((0.04 + (key * (total + 1)) / (3 * total)) % 1).toFixed(4),
-    u: ((0.5 + (key + seed * 16 + 1) * 0.7548776662) % 1) * 100,
-    v: ((0.5 + (key + seed * 16 + 1) * 0.569840291) % 1) * 100
-  }));
-  const pointerMove = (event) => {
-    if (!interactive || event.pointerType === "touch" || !spot.current) return;
-    const root = event.currentTarget;
-    const rect = root.getBoundingClientRect();
-    root.style.setProperty("--dot-pattern-x", (event.clientX - rect.left) + "px");
-    root.style.setProperty("--dot-pattern-y", (event.clientY - rect.top) + "px");
-    root.dataset.pointer = "active";
-  };
-  const pointerLeave = (event) => event.currentTarget.removeAttribute("data-pointer");
-  return <div className={"dot-pattern-root " + className} data-fade={fade} onPointerMove={pointerMove} onPointerLeave={pointerLeave}>
-    <div className="dot-pattern-layer" aria-hidden="true" style={{
-      "--dot-pattern-color": color || "rgba(8,127,112,.25)",
-      "--dot-pattern-glow": glowColor || "rgba(0,168,137,.9)",
-      "--dot-pattern-gap": gap + "px",
-      "--dot-pattern-size": size + "px",
-      "--dot-pattern-radius": radius + "px",
-      "--dot-pattern-speed": speed
-    }}>
-      <div className="dot-pattern-dots"/>
-      <div className="dot-pattern-lit">
-        {lights.map(light => <div className="dot-pattern-light" key={light.key} style={{
-          "--dot-pattern-phase": light.phase,
-          "--dot-pattern-u": light.u + "%",
-          "--dot-pattern-v": light.v + "%"
-        }}/>)}
-        {interactive && <div className="dot-pattern-glow" ref={spot}/>}
-      </div>
-    </div>
-    <div className="dot-pattern-content">{children}</div>
-  </div>;
+function Particles({children,className="",accentColor="#00a889",color="rgba(8,105,92,.72)",count=300,depth=.85,direction=40,drift=1,intensity=1,repel=1,size=2.2,softness=.45,twinkle=.48,variety=.5,wander=1}) {
+ const rootRef=useRef(null),canvasRef=useRef(null),pointerRef=useRef({x:0,y:0,active:false});
+ const pointerMove=event=>{if(event.pointerType==="touch")return;const rect=event.currentTarget.getBoundingClientRect();pointerRef.current={x:event.clientX-rect.left,y:event.clientY-rect.top,active:true};};
+ const pointerLeave=()=>{pointerRef.current.active=false;};
+ useEffect(()=>{
+  const root=rootRef.current,canvas=canvasRef.current,ctx=canvas?.getContext("2d",{alpha:true});
+  if(!root||!canvas||!ctx)return;
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+  let width=0,height=0,dpr=1,frame=0,last=0,elapsed=0,particles=[];
+  const angle=direction*Math.PI/180;
+  const createParticles=()=>{const total=Math.max(90,Math.min(460,Math.round(count*width*height/(1280*720))));particles=Array.from({length:total},()=>{const z=Math.random()*(depth>0?1.4:1);return{x:Math.random()*width,y:Math.random()*height,z,radius:size*(.48+z*1.05)*(.7+Math.random()*.65),speed:(.08+Math.random()*.34)*(.45+z*1.5)*drift,phase:Math.random()*Math.PI*2,twinkleSpeed:.35+Math.random()*.9,tint:Math.random()<Math.max(0,Math.min(1,.23+variety*.2)),alpha:(.16+Math.random()*.34)*intensity,driftSeed:Math.random()*Math.PI*2};});};
+  const draw=delta=>{ctx.clearRect(0,0,width,height);elapsed+=delta;const pointer=pointerRef.current;for(const p of particles){if(!reduced.matches&&delta>0){p.x+=Math.cos(angle)*p.speed*delta*.045+Math.sin(elapsed*.00035+p.driftSeed)*wander*.12;p.y-=Math.sin(angle)*p.speed*delta*.045+Math.cos(elapsed*.00031+p.driftSeed)*wander*.12;if(p.x<-8)p.x=width+8;if(p.x>width+8)p.x=-8;if(p.y<-8)p.y=height+8;if(p.y>height+8)p.y=-8;}let x=p.x,y=p.y;if(pointer.active&&repel>0){const dx=x-pointer.x,dy=y-pointer.y,dist=Math.hypot(dx,dy),reach=180;if(dist>1&&dist<reach){const push=(1-dist/reach)*repel*22*(.45+p.z*.55);x+=dx/dist*push;y+=dy/dist*push;}}const pulse=reduced.matches?1:1-twinkle*.34*(.5+.5*Math.sin(elapsed*.001*p.twinkleSpeed+p.phase));const alpha=Math.max(0,Math.min(1,p.alpha*pulse*(.45+p.z*.95))),r=Math.max(.7,p.radius),fill=p.tint?accentColor:color;if(p.tint&&softness>0){const halo=ctx.createRadialGradient(x,y,r*.15,x,y,r*(2.4+softness*2.8));halo.addColorStop(0,accentColor+"99");halo.addColorStop(1,"rgba(0,168,137,0)");ctx.globalAlpha=alpha*.22;ctx.fillStyle=halo;ctx.beginPath();ctx.arc(x,y,r*(2.4+softness*2.8),0,Math.PI*2);ctx.fill();}ctx.globalAlpha=alpha;ctx.fillStyle=fill;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;};
+  const tick=now=>{if(!last)last=now;const delta=Math.min(40,now-last);last=now;draw(delta);if(!reduced.matches)frame=requestAnimationFrame(tick);};
+  const resize=()=>{const rect=root.getBoundingClientRect();width=Math.max(1,rect.width);height=Math.max(1,rect.height);dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+"px";canvas.style.height=height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);createParticles();draw(0);};
+  const observer=new ResizeObserver(resize),onMotionChange=()=>{cancelAnimationFrame(frame);last=0;if(reduced.matches)draw(0);else frame=requestAnimationFrame(tick);};
+  observer.observe(root);reduced.addEventListener?.("change",onMotionChange);resize();if(!reduced.matches)frame=requestAnimationFrame(tick);
+  return()=>{cancelAnimationFrame(frame);observer.disconnect();reduced.removeEventListener?.("change",onMotionChange);};
+ },[accentColor,color,count,depth,direction,drift,intensity,repel,size,softness,twinkle,variety,wander]);
+ return <div ref={rootRef} className={"particles-root "+className} onPointerMove={pointerMove} onPointerLeave={pointerLeave}><canvas ref={canvasRef} className="particles-canvas" aria-hidden="true"/><div className="particles-content">{children}</div></div>;
 }
+
 
 function HeroControlVisual() {
   const nodes=[
@@ -149,7 +130,7 @@ function HeroControlVisual() {
   </div>;
 }
 function Hero() {
-  return <DotPattern className="hero-dot-background" fade="bottom" color="rgba(8,127,112,.24)" glowColor="rgba(0,168,137,.92)" gap={24} size={2} glow={8} radius={150}>
+  return <Particles className="hero-particles-background" color="rgba(8,105,92,.72)" accentColor="#00a889" count={340} depth={.9} direction={40} drift={1.15} intensity={1.35} repel={1.5} size={2.1} softness={.55} twinkle={.6} wander={1.15}>
   <section className="hero container">
     <div className="hero-copy">
       <Eyebrow right="ENTERPRISE AI SECURITY">THE CONTROL LAYER FOR AI</Eyebrow>
@@ -160,7 +141,7 @@ function Hero() {
       <div className="hero-proof"><span><ShieldCheck size={15}/> Model-agnostic architecture</span><span><LockKeyhole size={15}/> Enterprise control</span></div>
     </div>
     <div className="hero-visual"><HeroControlVisual/></div>
-  </section>\n  </DotPattern>;
+  </section>\n  </Particles>;
 }
 
 const groups = [
@@ -280,7 +261,7 @@ const incidentPublishedDates = {
  binance:"2026-12-01",workos:"2026-11-02",echoleak:"2025-06-11",huggingface:"2026-08-26",
  apify:"2026-11-13",checkpoint:"2026-11-23",digicert:"2026-11-05",entra:"2026-11-21",
  refrigeration:"2026-11-02",storm3168:"2026-09-25",teampcp:"2026-09-08",
- "six-hour-harvest":"2026-09-08","first-ai-espionage":"2025-11-13",
+ "six-hour-harvest":"2026-09-08","first-ai-espionage":"2025-11-13",aisi:"2026-07-28",gtg20006:"2026-09-10",gtg50014:"2026-09-10",
  "agentic-frameworks":"2026-10-30",barracuda:"2026-11-11","agent-framework":"2026-11-18",
  cyberstrikeai:"2026-11-13","sap-github":"2026-11-27","canada-gov":"2026-12-02",
  "ms365-phishing":"2026-11-16"
@@ -301,51 +282,26 @@ function IncidentCard({report,index}) {
 function IncidentHeatmap({reports}) {
  const [selectedDate,setSelectedDate]=useState(null);
  const datedReports=useMemo(()=>reports.filter(report=>incidentPublishedDates[report.id]),[reports]);
- const counts=useMemo(()=>datedReports.reduce((map,report)=>{
-  const key=incidentPublishedDates[report.id];map[key]=(map[key]||0)+1;return map;
- },{}),[datedReports]);
+ const counts=useMemo(()=>datedReports.reduce((map,report)=>{const key=incidentPublishedDates[report.id];map[key]=(map[key]||0)+1;return map;},{}),[datedReports]);
  if(!datedReports.length)return null;
- const dateValues=datedReports.map(report=>new Date(incidentPublishedDates[report.id]+"T00:00:00Z"));
- const startDate=new Date(Math.min(...dateValues.map(date=>date.getTime())));
- const endDate=new Date(Math.max(...dateValues.map(date=>date.getTime())));
- const latestDate=datedReports.reduce((latest,report)=>incidentPublishedDates[report.id]>latest?incidentPublishedDates[report.id]:latest,incidentPublishedDates[datedReports[0].id]);
+ const dates=datedReports.map(report=>new Date(incidentPublishedDates[report.id]+"T00:00:00Z"));
+ const startDate=new Date(Math.min(...dates.map(date=>date.getTime()))),endDate=new Date(Math.max(...dates.map(date=>date.getTime())));
  const gridStart=new Date(Date.UTC(startDate.getUTCFullYear(),startDate.getUTCMonth(),startDate.getUTCDate()-startDate.getUTCDay()));
  const gridEnd=new Date(Date.UTC(endDate.getUTCFullYear(),endDate.getUTCMonth(),endDate.getUTCDate()+(6-endDate.getUTCDay())));
- const days=[];
- for(let cursor=new Date(gridStart);cursor<=gridEnd;cursor.setUTCDate(cursor.getUTCDate()+1)){
-  const date=new Date(cursor),key=date.toISOString().slice(0,10),inRange=date>=startDate&&date<=endDate;
-  days.push({date,key,inRange,count:inRange?(counts[key]||0):0});
- }
+ const days=[];for(let cursor=new Date(gridStart);cursor<=gridEnd;cursor.setUTCDate(cursor.getUTCDate()+1)){const date=new Date(cursor),key=date.toISOString().slice(0,10),inRange=date>=startDate&&date<=endDate;days.push({date,key,inRange,count:inRange?(counts[key]||0):0});}
  const weekCount=days.length/7,monthLabels=[];let previousMonth=-1;
- for(let week=0;week<weekCount;week++){
-  const first=days.slice(week*7,week*7+7).find(day=>day.inRange);
-  if(first&&first.date.getUTCMonth()!==previousMonth){
-   monthLabels.push({week,label:first.date.toLocaleDateString("en-US",{month:"short",year:"2-digit",timeZone:"UTC"})});
-   previousMonth=first.date.getUTCMonth();
-  }
- }
- const activeDays=Object.keys(counts).length,peakCount=Math.max(...Object.values(counts));
- const selectedReports=selectedDate?datedReports.filter(report=>incidentPublishedDates[report.id]===selectedDate):[];
+ for(let week=0;week<weekCount;week++){const first=days.slice(week*7,week*7+7).find(day=>day.inRange);if(first&&first.date.getUTCMonth()!==previousMonth){monthLabels.push({week,label:first.date.toLocaleDateString("en-US",{month:"short",year:"numeric",timeZone:"UTC"})});previousMonth=first.date.getUTCMonth();}}
  const formatDate=value=>new Date(value+"T00:00:00Z").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
- const undatedCount=reports.length-datedReports.length;
+ const selectedReports=selectedDate?datedReports.filter(report=>incidentPublishedDates[report.id]===selectedDate):[];
  return <section className="incident-heatmap" aria-labelledby="incident-heatmap-title">
-  <div className="incident-heatmap-heading"><div><span className="incident-heatmap-kicker">PUBLICATION ACTIVITY</span><h3 id="incident-heatmap-title">When the threat picture accelerated.</h3><p>Each square is one day. Brighter days mean more reports were published.</p></div><div className="incident-heatmap-total"><strong>{datedReports.length}</strong><span>dated reports</span></div></div>
-  <div className="incident-heatmap-panel">
-   <div className="incident-heatmap-summary"><span><b>{activeDays}</b> active publication days</span><span><b>{peakCount}</b> reports on the busiest day</span><span>Through {formatDate(latestDate)}</span></div>
-   <div className="incident-heatmap-scroll" role="region" aria-label="Daily report publication heatmap, scroll horizontally to explore dates" tabIndex="0">
-    <div className="incident-heatmap-months" style={{gridTemplateColumns:`repeat(${weekCount},11px)`}}>{monthLabels.map(month=><span key={month.week} style={{gridColumn:`${month.week+1} / span 5`}}>{month.label}</span>)}</div>
-    <div className="incident-heatmap-body"><div className="incident-heatmap-weekdays" aria-hidden="true"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
-     <div className="incident-heatmap-grid" style={{gridTemplateColumns:`repeat(${weekCount},11px)`}}>
-      {days.map((day,index)=>{const level=day.count===0?0:Math.min(4,day.count);const label=day.inRange?`${formatDate(day.key)}: ${day.count} ${day.count===1?"report":"reports"} published`:"Outside report date range";
-       return <button key={day.key} type="button" className={`incident-heatmap-cell level-${level} ${selectedDate===day.key?"is-selected":""}`} style={{gridColumn:Math.floor(index/7)+1,gridRow:day.date.getUTCDay()+1}} disabled={!day.inRange} aria-label={label} aria-pressed={selectedDate===day.key} title={label} data-tooltip={label} onClick={()=>setSelectedDate(day.key)}/>;
-      })}
-     </div>
-    </div>
+  <div className="incident-heatmap-heading"><div><h3 id="incident-heatmap-title">Reports over time</h3><p>{datedReports.length} reports · {formatDate(startDate.toISOString().slice(0,10))} – {formatDate(endDate.toISOString().slice(0,10))}</p></div><div className="incident-heatmap-legend"><span>Less</span><i className="level-0"/><i className="level-1"/><i className="level-2"/><i className="level-3"/><i className="level-4"/><span>More</span></div></div>
+  <div className="incident-heatmap-scroll" role="region" aria-label="Daily report publication chart; scroll horizontally to explore dates" tabIndex="0">
+   <div className="incident-heatmap-months" style={{gridTemplateColumns:`repeat(${weekCount},13px)`}}>{monthLabels.map(month=><span key={month.week} style={{gridColumn:`${month.week+1} / span 5`}}>{month.label}</span>)}</div>
+   <div className="incident-heatmap-body"><div className="incident-heatmap-weekdays" aria-hidden="true"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
+    <div className="incident-heatmap-grid" style={{gridTemplateColumns:`repeat(${weekCount},13px)`}}>{days.map((day,index)=>{const level=day.count===0?0:day.count===1?1:day.count===2?2:day.count===3?3:4;const label=day.inRange?`${formatDate(day.key)} · ${day.count} ${day.count===1?"report":"reports"}`:"Outside date range";return <button key={day.key} type="button" className={`incident-heatmap-cell level-${level} ${selectedDate===day.key?"is-selected":""}`} style={{gridColumn:Math.floor(index/7)+1,gridRow:day.date.getUTCDay()+1}} disabled={!day.inRange} aria-label={label} aria-pressed={selectedDate===day.key} title={label} onClick={()=>setSelectedDate(selectedDate===day.key?null:day.key)}/>;})}</div>
    </div>
-   <div className="incident-heatmap-footer"><span>Less</span><div className="incident-heatmap-legend" aria-label="Less to more reports per day"><i className="level-0"/><i className="level-1"/><i className="level-2"/><i className="level-3"/><i className="level-4"/></div><span>More</span><span className="incident-heatmap-footnote">One cell per day · Sunday first</span></div>
-   <div className="incident-heatmap-selection" aria-live="polite">{selectedDate?<><div><strong>{formatDate(selectedDate)}</strong><span>{selectedReports.length} {selectedReports.length===1?"report":"reports"} published</span></div>{selectedReports.length?<ul>{selectedReports.map(report=><li key={report.id}><a href={report.href} target="_blank" rel="noreferrer">{report.title}<ArrowUpRight size={13}/></a></li>)}</ul>:<p>No reports were published on this date.</p>}</>:<p>Select any day to inspect its reports.</p>}</div>
   </div>
-  {undatedCount>0&&<p className="incident-heatmap-note">{undatedCount} month-only source dates are not plotted; they are left out rather than assigning an unverified day.</p>}
+  {selectedDate&&<div className="incident-heatmap-selection" aria-live="polite"><div><strong>{formatDate(selectedDate)}</strong><span>{selectedReports.length} {selectedReports.length===1?"report":"reports"}</span></div>{selectedReports.length?<ul>{selectedReports.map(report=><li key={report.id}><a href={report.href} target="_blank" rel="noreferrer">{report.title}<ArrowUpRight size={13}/></a></li>)}</ul>:<p>No reports published.</p>}</div>}
  </section>;
 }
 
@@ -363,7 +319,7 @@ function IncidentSection() {
   <div className="incident-heading"><h2>Incidents worth<br/><em>paying attention to.</em></h2><p>A source-linked record of serious AI attacks, security failures and real-world disruption. Ranked by impact—not hype.</p></div>
   <div className="incident-library-toolbar"><div className="incident-library-count"><strong>{filtered.length}</strong><span>matching reports</span><i>·</i><span>{incidentReports.length} tracked</span></div><div className="incident-library-controls"><label className="incident-search"><Search size={15}/><input value={query} onChange={event=>{setQuery(event.target.value);setLimit(8);if(trackRef.current)trackRef.current.scrollTo({left:0,behavior:"smooth"});}} placeholder="Search incidents" aria-label="Search incident reports"/></label><label className="incident-filter"><span>FILTER</span><select value={category} onChange={event=>{setCategory(event.target.value);setLimit(8);if(trackRef.current)trackRef.current.scrollTo({left:0,behavior:"smooth"});}} aria-label="Filter incident reports by category">{categories.map(item=><option key={item}>{item}</option>)}</select><ChevronRight size={14}/></label></div></div>
   {visible.length>0?<><div className="incident-track-heading"><span>SCROLL TO EXPLORE</span><div className="incident-track-controls"><button type="button" onClick={()=>scrollTrack(-1)} aria-label="Scroll reports left"><ArrowRight className="incident-arrow-back" size={16}/></button><button type="button" onClick={()=>scrollTrack(1)} aria-label="Scroll reports right"><ArrowRight size={16}/></button></div></div><div className="incident-track" ref={trackRef} role="region" aria-label="Swipe through incident reports" tabIndex="0">{visible.map((report,index)=><IncidentCard key={report.id} report={report} index={index}/>)}</div></>:<div className="incident-empty">No reports match that search. Try a different term or category.</div>}
-  <div className="incident-pagination">{visible.length<filtered.length?<button type="button" className="incident-load-more" onClick={()=>setLimit(value=>Math.min(value+8,filtered.length))}>Load more <ArrowDown size={15}/><small>{filtered.length-visible.length} remaining</small></button>:filtered.length>8?<button type="button" className="incident-load-more" onClick={()=>{setLimit(8);if(trackRef.current)trackRef.current.scrollTo({left:0,behavior:"smooth"});}}>Show fewer <ArrowUp size={15}/></button>:null}<span>Showing {visible.length} of {filtered.length}</span></div>
+  <div className="incident-pagination">{visible.length<filtered.length?<button type="button" className="incident-load-more" onClick={()=>setLimit(value=>Math.min(value+8,filtered.length))}>Load 8 more reports <ArrowDown size={14}/></button>:<span>All {filtered.length} reports shown</span>}</div>
   <IncidentHeatmap reports={incidentReports}/>
   <p className="incident-note">Each card links to its underlying research or disclosure. AI involvement ranges from direct agent execution to AI-assisted operations; conventional incidents are included where the real-world impact is significant. Controlled evaluations, confirmed compromises and reported claims are distinguished in the source.</p>
  </div></section>;
