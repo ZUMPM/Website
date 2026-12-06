@@ -98,12 +98,13 @@ function DotPattern({ children, className = "", color, fade = "none", gap = 22, 
   }));
   const pointerMove = (event) => {
     if (!interactive || event.pointerType === "touch" || !spot.current) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    spot.current.style.setProperty("--dot-pattern-x", (event.clientX - rect.left) + "px");
-    spot.current.style.setProperty("--dot-pattern-y", (event.clientY - rect.top) + "px");
-    spot.current.dataset.pointer = spot.current.dataset.pointer ? "move" : "enter";
+    const root = event.currentTarget;
+    const rect = root.getBoundingClientRect();
+    root.style.setProperty("--dot-pattern-x", (event.clientX - rect.left) + "px");
+    root.style.setProperty("--dot-pattern-y", (event.clientY - rect.top) + "px");
+    root.dataset.pointer = "active";
   };
-  const pointerLeave = () => spot.current?.removeAttribute("data-pointer");
+  const pointerLeave = (event) => event.currentTarget.removeAttribute("data-pointer");
   return <div className={"dot-pattern-root " + className} data-fade={fade} onPointerMove={pointerMove} onPointerLeave={pointerLeave}>
     <div className="dot-pattern-layer" aria-hidden="true" style={{
       "--dot-pattern-color": color || "rgba(8,127,112,.25)",
@@ -257,17 +258,34 @@ const incidentReports = [
  {id:"teampcp",date:"SEP 2026",category:"AI software supply chain",logos:["google"],title:"A developer malware campaign poisoned AI coding tools and CI pipelines",summary:"Attackers hid malicious instructions inside developer workspaces, stole build-system tokens and used trusted publishing credentials to push compromised packages.",detail:"Google Threat Intelligence attributed a series of PyPI, npm and Docker Hub supply-chain compromises to UNC6780 / TeamPCP. Its DUSTMAKER malware targeted AI assistant configuration folders, hijacked workspace startup behaviour and extracted GitHub Actions OIDC tokens. Google said the stolen credentials could be used to publish packages with valid signing attestations.",sourceLabel:"Google Threat Intelligence Group",href:"https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"},
  {id:"six-hour-harvest",date:"SEP 2026",category:"AI-enabled credential theft",logos:["google"],title:"A cloud foothold became a mass credential-harvesting campaign in under six hours",summary:"After compromising one cloud resource, attackers used AI-enabled workflows to plan, build and launch a large credential-theft operation before defenders had much time to react.",detail:"Google Threat Intelligence reported observing this sequence in Q2 2026. The report describes the campaign as agent-enabled and completed in under six hours; it does not publish a confirmed victim count for this specific operation.",sourceLabel:"Google Threat Intelligence Group",href:"https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"},
  {id:"first-ai-espionage",date:"NOV 2025",category:"AI-enabled espionage",logos:["anthropic"],title:"The first publicly reported AI-orchestrated cyber-espionage campaign",summary:"A suspected state-backed group used an AI model to perform much of a complex intrusion operation, with humans directing targets and reviewing results.",detail:"Anthropic said it detected and disrupted the campaign in September 2025. The report described AI being used to carry out substantial portions of reconnaissance, exploitation and related cyber operations. This was a vendor-reported case and the public disclosure does not identify every victim.",sourceLabel:"Anthropic Threat Intelligence",href:"https://www.anthropic.com/news/disrupting-AI-espionage"},
- {id:"agentic-frameworks",date:"OCT 2026",category:"AI-enabled intrusion",logos:["google"],title:"Google observed offensive AI agents conducting live intrusions",summary:"Multiple threat actors used agent frameworks to explore attack paths, troubleshoot failures and automate stages of real intrusions—not just generate phishing text.",detail:"Google Threat Intelligence and Mandiant reported observing ARTEX, PentAGI, CAIRN and related frameworks in incident-response engagements. Activities included reconnaissance, exploitation, lateral movement and preparation for data theft. The report stresses that attackers still exploited familiar weaknesses; automation changed the speed and scale.",sourceLabel:"Google Threat Intelligence Group",href:"https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"}
-
+ {id:"agentic-frameworks",date:"OCT 2026",category:"AI-enabled intrusion",logos:["google"],title:"Google observed offensive AI agents conducting live intrusions",summary:"Multiple threat actors used agent frameworks to explore attack paths, troubleshoot failures and automate stages of real intrusions—not just generate phishing text.",detail:"Google Threat Intelligence and Mandiant reported observing ARTEX, PentAGI, CAIRN and related frameworks in incident-response engagements. Activities included reconnaissance, exploitation, lateral movement and preparation for data theft. The report stresses that attackers still exploited familiar weaknesses; automation changed the speed and scale.",sourceLabel:"Google Threat Intelligence Group",href:"https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"},
+ {id:"barracuda",date:"NOV 2026",category:"AI-enabled cloud intrusion",logos:["barracuda"],title:"An AI-linked intrusion moved through 10 cloud accounts in 44 hours",summary:"A stale third-party cloud key gave an attacker a route through Barracuda's cloud environment, secrets and connected systems.",detail:"Barracuda said the activity touched about 10 cloud accounts in roughly 44 hours and matched ARTEX operating patterns. The company blocked an attempted new administrative identity and reported no wallet material on the accessed systems; the framework match describes the method, not the operator's identity.",sourceLabel:"Barracuda Networks",href:"https://blog.barracuda.com/2026/11/11/anatomy-of-a-machine-speed-intrusion"},
+ {id:"agent-framework",date:"NOV 2026",category:"AI software supply chain",logos:["microsoft"],title:"Compromised Microsoft Agent Framework packages stole developer credentials",summary:"Two malicious PyPI releases of Microsoft's agent-framework package harvested secrets from developer and CI environments.",detail:"Wiz reported that malicious package versions were uploaded on November 17 and removed shortly afterward. The credential stealer targeted Azure, Azure DevOps, source-control and package-registry credentials. Microsoft was notified; the incident shows how a compromised software publishing path can expose downstream build environments.",sourceLabel:"Wiz Research",href:"https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi"},
+ {id:"cyberstrikeai",date:"NOV 2026",category:"AI-assisted cloud intrusion",logos:["elastic"],title:"CyberStrikeAI tooling accessed four AWS accounts using eight identities",summary:"Elastic traced a 16-day intrusion across four AWS accounts, with stolen credentials used to access secrets and instance data.",detail:"Elastic described activity from September 30 to October 16, 2026. A CyberStrikeAI server used eight AWS identities and generated a sequence of cloud API activity; Elastic assessed the operation as AI-assisted based on tooling attribution and machine-speed behaviour, while noting it could not prove an LLM made the decisions.",sourceLabel:"Elastic Security Labs",href:"https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion"},
+ {id:"sap-github",date:"NOV 2026",category:"Source-code compromise",logos:["sap"],title:"SAP confirmed suspicious activity in its GitHub environment",summary:"SAP acknowledged a security incident after reports that attackers accessed its GitHub environment and may have copied or modified source code.",detail:"SAP said it took urgent steps to protect customers and had found no evidence of unauthorised access to customer business data. Media reporting described possible theft of employee authentication tokens; that detail remains attributed to reporting rather than SAP's public confirmation.",sourceLabel:"BleepingComputer",href:"https://www.bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity/"},
+ {id:"canada-gov",date:"DEC 2026",category:"Government & public services",logos:["canada"],title:"Canada confirmed a government cyberattack amid suspected AI-enabled activity",summary:"A breach of an export-permit system exposed government documents, while officials warned that AI-enabled tools may have been involved in wider network activity.",detail:"The Associated Press reported that Canada confirmed about 125,000 documents were compromised and roughly 4,600 people and organisations were affected. Officials said the activity may have involved AI-enabled tools, but had not identified the attackers or established that AI was used in the confirmed breach.",sourceLabel:"Associated Press",href:"https://apnews.com/article/4cc18333bebf1a7a27f72a5de243c35c"},
+ {id:"ms365-phishing",date:"NOV 2026",category:"Credential phishing",logos:["microsoft"],title:"A high-volume phishing campaign abused Microsoft 365 outage alerts",summary:"Attackers used fake service-health notifications to lure organisations into credential-phishing pages during a coordinated campaign.",detail:"Microsoft observed the campaign on November 13, 2026 and published its analysis on November 16. Microsoft assessed the activity as likely credential phishing, but said available evidence did not confirm credential capture, malware delivery or post-compromise activity.",sourceLabel:"Microsoft Security Research",href:"https://www.microsoft.com/en-us/security/blog/2026/11/16/high-volume-phishing-campaign-uses-microsoft-365-outage-lures-target-multiple-industry-sectors-2/"}
 ];
 
 
 const incidentHighlights = {
- xcpe:"1.3M devices",binance:"$6.3B stolen",storm3168:"Cloud wipeout",refrigeration:"115+ stores",snowball:"Sensitive records",cairn:"10 confirmed targets",artex:"Agent-led intrusion",teampcp:"Build pipeline hijack",gtg20006:"Drone secrets",gtg50014:"Hours to breach",optimizely:"178 organisations",quantum:"Drone fleet grounded","swiss-ai":"Critical infrastructure",checkpoint:"22 organisations",echoleak:"Zero-click",huggingface:"Sandbox escape","first-ai-espionage":"AI-run espionage","six-hour-harvest":"Under 6 hours","agentic-frameworks":"Live intrusions","armory-castle":"vCenter zero-day",digicert:"ID documents",entra:"Tenant data",apify:"Customer accounts"
+ xcpe:"1.3M devices",binance:"$6.3B stolen",storm3168:"Cloud wipeout",refrigeration:"115+ stores",snowball:"Sensitive records",cairn:"10 confirmed targets",artex:"Agent-led intrusion",teampcp:"Build pipeline hijack",gtg20006:"Drone secrets",gtg50014:"Hours to breach",optimizely:"178 organisations",quantum:"Drone fleet grounded","swiss-ai":"Critical infrastructure",checkpoint:"22 organisations",echoleak:"Zero-click",huggingface:"Sandbox escape","first-ai-espionage":"AI-run espionage","six-hour-harvest":"Under 6 hours","agentic-frameworks":"Live intrusions","armory-castle":"vCenter zero-day",digicert:"ID documents",entra:"Tenant data",apify:"Customer accounts",barracuda:"10 cloud accounts","agent-framework":"Credential stealer",cyberstrikeai:"4 AWS accounts","sap-github":"Source code access","canada-gov":"125K documents","ms365-phishing":"Credential phishing"
 };
 const incidentPriority = {
- xcpe:100,binance:99,storm3168:98,refrigeration:97,snowball:96,cairn:95,artex:94,teampcp:93,gtg20006:92,gtg50014:91,optimizely:90,quantum:89,checkpoint:88,"armory-castle":87,apify:86,digicert:85,entra:84,"six-hour-harvest":83,"agentic-frameworks":82,"first-ai-espionage":81,"swiss-ai":80,echoleak:79,huggingface:78,workos:77,aisi:76
+ xcpe:100,binance:99,storm3168:98,refrigeration:97,snowball:96,cairn:95,artex:94,teampcp:93,gtg20006:92,gtg50014:91,optimizely:90,quantum:89,checkpoint:88,"armory-castle":87,apify:86,digicert:85,entra:84,"six-hour-harvest":83,"agentic-frameworks":82,"first-ai-espionage":81,"swiss-ai":80,echoleak:79,huggingface:78,workos:77,aisi:76,barracuda:75,"agent-framework":74,cyberstrikeai:73,"sap-github":72,"canada-gov":71,"ms365-phishing":70
 };
+const incidentPublishedDates = {
+ artex:"2026-11-25",cairn:"2026-11-12",snowball:"2026-11-08",xcpe:"2026-11-02",
+ optimizely:"2026-11-16","armory-castle":"2026-11-19",quantum:"2026-12-01","swiss-ai":"2026-12-01",
+ binance:"2026-12-01",workos:"2026-11-02",echoleak:"2025-06-11",huggingface:"2026-08-26",
+ apify:"2026-11-13",checkpoint:"2026-11-23",digicert:"2026-11-05",entra:"2026-11-21",
+ refrigeration:"2026-11-02",storm3168:"2026-09-25",teampcp:"2026-09-08",
+ "six-hour-harvest":"2026-09-08","first-ai-espionage":"2025-11-13",
+ "agentic-frameworks":"2026-10-30",barracuda:"2026-11-11","agent-framework":"2026-11-18",
+ cyberstrikeai:"2026-11-13","sap-github":"2026-11-27","canada-gov":"2026-12-02",
+ "ms365-phishing":"2026-11-16"
+};
+
 function IncidentCard({report,index}) {
  const organisations=report.logos.map(slug=>logoBySlug[slug]?.name||(slug==="uk"?"UK AI Safety Institute":slug.split("-").map(part=>part[0].toUpperCase()+part.slice(1)).join(" "))).filter(Boolean);
  return <article className="incident-card" style={{"--incident-order":index}}>
@@ -277,6 +295,58 @@ function IncidentCard({report,index}) {
   <h3>{report.title}</h3><p className="incident-summary">{report.summary}</p>
   <div className="incident-card-actions"><a className="incident-open-button" href={report.href} target="_blank" rel="noreferrer">Open report <ArrowUpRight size={15}/></a><span>{report.sourceLabel}</span></div>
  </article>;
+}
+
+
+function IncidentHeatmap({reports}) {
+ const [selectedDate,setSelectedDate]=useState(null);
+ const datedReports=useMemo(()=>reports.filter(report=>incidentPublishedDates[report.id]),[reports]);
+ const counts=useMemo(()=>datedReports.reduce((map,report)=>{
+  const key=incidentPublishedDates[report.id];map[key]=(map[key]||0)+1;return map;
+ },{}),[datedReports]);
+ if(!datedReports.length)return null;
+ const dateValues=datedReports.map(report=>new Date(incidentPublishedDates[report.id]+"T00:00:00Z"));
+ const startDate=new Date(Math.min(...dateValues.map(date=>date.getTime())));
+ const endDate=new Date(Math.max(...dateValues.map(date=>date.getTime())));
+ const latestDate=datedReports.reduce((latest,report)=>incidentPublishedDates[report.id]>latest?incidentPublishedDates[report.id]:latest,incidentPublishedDates[datedReports[0].id]);
+ const gridStart=new Date(Date.UTC(startDate.getUTCFullYear(),startDate.getUTCMonth(),startDate.getUTCDate()-startDate.getUTCDay()));
+ const gridEnd=new Date(Date.UTC(endDate.getUTCFullYear(),endDate.getUTCMonth(),endDate.getUTCDate()+(6-endDate.getUTCDay())));
+ const days=[];
+ for(let cursor=new Date(gridStart);cursor<=gridEnd;cursor.setUTCDate(cursor.getUTCDate()+1)){
+  const date=new Date(cursor),key=date.toISOString().slice(0,10),inRange=date>=startDate&&date<=endDate;
+  days.push({date,key,inRange,count:inRange?(counts[key]||0):0});
+ }
+ const weekCount=days.length/7,monthLabels=[];let previousMonth=-1;
+ for(let week=0;week<weekCount;week++){
+  const first=days.slice(week*7,week*7+7).find(day=>day.inRange);
+  if(first&&first.date.getUTCMonth()!==previousMonth){
+   monthLabels.push({week,label:first.date.toLocaleDateString("en-US",{month:"short",year:"2-digit",timeZone:"UTC"})});
+   previousMonth=first.date.getUTCMonth();
+  }
+ }
+ const activeDays=Object.keys(counts).length,peakCount=Math.max(...Object.values(counts));
+ const selectedReports=selectedDate?datedReports.filter(report=>incidentPublishedDates[report.id]===selectedDate):[];
+ const formatDate=value=>new Date(value+"T00:00:00Z").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
+ const undatedCount=reports.length-datedReports.length;
+ return <section className="incident-heatmap" aria-labelledby="incident-heatmap-title">
+  <div className="incident-heatmap-heading"><div><span className="incident-heatmap-kicker">PUBLICATION ACTIVITY</span><h3 id="incident-heatmap-title">When the threat picture accelerated.</h3><p>Each square is one day. Brighter days mean more reports were published.</p></div><div className="incident-heatmap-total"><strong>{datedReports.length}</strong><span>dated reports</span></div></div>
+  <div className="incident-heatmap-panel">
+   <div className="incident-heatmap-summary"><span><b>{activeDays}</b> active publication days</span><span><b>{peakCount}</b> reports on the busiest day</span><span>Through {formatDate(latestDate)}</span></div>
+   <div className="incident-heatmap-scroll" role="region" aria-label="Daily report publication heatmap, scroll horizontally to explore dates" tabIndex="0">
+    <div className="incident-heatmap-months" style={{gridTemplateColumns:`repeat(${weekCount},11px)`}}>{monthLabels.map(month=><span key={month.week} style={{gridColumn:`${month.week+1} / span 5`}}>{month.label}</span>)}</div>
+    <div className="incident-heatmap-body"><div className="incident-heatmap-weekdays" aria-hidden="true"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
+     <div className="incident-heatmap-grid" style={{gridTemplateColumns:`repeat(${weekCount},11px)`}}>
+      {days.map((day,index)=>{const level=day.count===0?0:Math.min(4,day.count);const label=day.inRange?`${formatDate(day.key)}: ${day.count} ${day.count===1?"report":"reports"} published`:"Outside report date range";
+       return <button key={day.key} type="button" className={`incident-heatmap-cell level-${level} ${selectedDate===day.key?"is-selected":""}`} style={{gridColumn:Math.floor(index/7)+1,gridRow:day.date.getUTCDay()+1}} disabled={!day.inRange} aria-label={label} aria-pressed={selectedDate===day.key} title={label} data-tooltip={label} onClick={()=>setSelectedDate(day.key)}/>;
+      })}
+     </div>
+    </div>
+   </div>
+   <div className="incident-heatmap-footer"><span>Less</span><div className="incident-heatmap-legend" aria-label="Less to more reports per day"><i className="level-0"/><i className="level-1"/><i className="level-2"/><i className="level-3"/><i className="level-4"/></div><span>More</span><span className="incident-heatmap-footnote">One cell per day · Sunday first</span></div>
+   <div className="incident-heatmap-selection" aria-live="polite">{selectedDate?<><div><strong>{formatDate(selectedDate)}</strong><span>{selectedReports.length} {selectedReports.length===1?"report":"reports"} published</span></div>{selectedReports.length?<ul>{selectedReports.map(report=><li key={report.id}><a href={report.href} target="_blank" rel="noreferrer">{report.title}<ArrowUpRight size={13}/></a></li>)}</ul>:<p>No reports were published on this date.</p>}</>:<p>Select any day to inspect its reports.</p>}</div>
+  </div>
+  {undatedCount>0&&<p className="incident-heatmap-note">{undatedCount} month-only source dates are not plotted; they are left out rather than assigning an unverified day.</p>}
+ </section>;
 }
 
 function IncidentSection() {
@@ -294,6 +364,7 @@ function IncidentSection() {
   <div className="incident-library-toolbar"><div className="incident-library-count"><strong>{filtered.length}</strong><span>matching reports</span><i>·</i><span>{incidentReports.length} tracked</span></div><div className="incident-library-controls"><label className="incident-search"><Search size={15}/><input value={query} onChange={event=>{setQuery(event.target.value);setLimit(8);if(trackRef.current)trackRef.current.scrollTo({left:0,behavior:"smooth"});}} placeholder="Search incidents" aria-label="Search incident reports"/></label><label className="incident-filter"><span>FILTER</span><select value={category} onChange={event=>{setCategory(event.target.value);setLimit(8);if(trackRef.current)trackRef.current.scrollTo({left:0,behavior:"smooth"});}} aria-label="Filter incident reports by category">{categories.map(item=><option key={item}>{item}</option>)}</select><ChevronRight size={14}/></label></div></div>
   {visible.length>0?<><div className="incident-track-heading"><span>SCROLL TO EXPLORE</span><div className="incident-track-controls"><button type="button" onClick={()=>scrollTrack(-1)} aria-label="Scroll reports left"><ArrowRight className="incident-arrow-back" size={16}/></button><button type="button" onClick={()=>scrollTrack(1)} aria-label="Scroll reports right"><ArrowRight size={16}/></button></div></div><div className="incident-track" ref={trackRef} role="region" aria-label="Swipe through incident reports" tabIndex="0">{visible.map((report,index)=><IncidentCard key={report.id} report={report} index={index}/>)}</div></>:<div className="incident-empty">No reports match that search. Try a different term or category.</div>}
   <div className="incident-pagination">{visible.length<filtered.length?<button type="button" className="incident-load-more" onClick={()=>setLimit(value=>Math.min(value+8,filtered.length))}>Load more <ArrowDown size={15}/><small>{filtered.length-visible.length} remaining</small></button>:filtered.length>8?<button type="button" className="incident-load-more" onClick={()=>{setLimit(8);if(trackRef.current)trackRef.current.scrollTo({left:0,behavior:"smooth"});}}>Show fewer <ArrowUp size={15}/></button>:null}<span>Showing {visible.length} of {filtered.length}</span></div>
+  <IncidentHeatmap reports={incidentReports}/>
   <p className="incident-note">Each card links to its underlying research or disclosure. AI involvement ranges from direct agent execution to AI-assisted operations; conventional incidents are included where the real-world impact is significant. Controlled evaluations, confirmed compromises and reported claims are distinguished in the source.</p>
  </div></section>;
 }
