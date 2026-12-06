@@ -13,7 +13,7 @@ A bespoke, responsive, multi-page brand and product website for CYBER, an enterp
 
 ## Supporting files
 - `styles.css` — shared design system, responsive layouts and page-specific components
-- `script.js` — mobile navigation, progressive reveal
+- `script.js` — mobile navigation, sticky header state, policy scenario explorer, and persistent light/dark appearance preference
 - `favicon.svg` — original CYBER mark
 - `robots.txt` and `sitemap.xml` — crawler guidance (replace the placeholder domain before launch)
 - `DESIGN.md` — brand tokens, visual principles and component guidance
