@@ -331,7 +331,7 @@ function IncidentHeatmap({reports}) {
     <div className="incident-heatmap-grid" style={{gridTemplateColumns:`repeat(${weekCount},minmax(0,1fr))`}}>{days.map((day,index)=>{
      const level=day.count===0?0:day.count===1?1:day.count===2?2:day.count===3?3:4;
      const label=day.inYear?`${formatDate(day.key)} · ${day.count} ${day.count===1?"incident":"incidents"}`:"";
-     return <button key={day.key} type="button" className={`incident-heatmap-cell level-${level}`} style={{gridColumn:Math.floor(index/7)+1,gridRow:day.date.getUTCDay()+1}} disabled={!day.inYear||day.count===0} aria-label={label||"Outside year"} title={label} onMouseEnter={event=>day.count&&showDay(event,day.key)} onFocus={event=>day.count&&showDay(event,day.key)} onBlur={()=>{setHoveredDate(null);setPopupPosition(null);}}/>;
+     return <button key={day.key} type="button" className={`incident-heatmap-cell level-${level}`} style={{gridColumn:Math.floor(index/7)+1,gridRow:day.date.getUTCDay()+1}} disabled={!day.inYear} aria-label={label||"Outside year"} title={label} onMouseEnter={event=>day.count&&showDay(event,day.key)} onFocus={event=>day.count&&showDay(event,day.key)} onBlur={()=>{setHoveredDate(null);setPopupPosition(null);}}/>;
     })}</div>
    </div>;
   })}
