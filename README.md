@@ -15,7 +15,7 @@ A bespoke, responsive, multi-page brand and product website for CYBER, an enterp
 - `styles.css` — shared design system, responsive layouts and page-specific components
 - `script.js` — mobile navigation, sticky header state, policy scenario explorer, and persistent light/dark appearance preference
 - `favicon.svg` — original CYBER mark
-- `robots.txt` and `sitemap.xml` — crawler guidance (replace the placeholder domain before launch)
+- `robots.txt` and `sitemap.xml` — crawler guidance for the current Netlify production URL
 - `DESIGN.md` — brand tokens, visual principles and component guidance
 
 ## Run locally
@@ -26,12 +26,12 @@ python3 -m http.server 8000
 Then visit http://localhost:8000.
 
 ## Before launch
-1. Replace `hello@cyber.example` with a real monitored company inbox.
-2. Replace the placeholder `cyber.example` domain in `sitemap.xml` with the production domain.
+1. Configure Netlify Forms notifications, access controls and retention before accepting live inquiries.
+2. Publish an approved privacy notice and legal disclosures for the operating entity and jurisdictions served.
 3. Confirm product capabilities, integrations and enforcement language against the actual implementation.
-4. Add approved privacy, legal and security documentation.
-5. Configure production hosting, domain, analytics and monitoring.
-6. Run browser, responsive, accessibility and link checks on target devices.
+4. Confirm the canonical domain and update `robots.txt`, `sitemap.xml` and canonical tags if a custom domain is introduced.
+5. Configure production monitoring and any approved analytics with appropriate consent and privacy controls.
+6. Run browser-rendered visual, responsive, accessibility and form-submission tests on target devices.
 
 ## Trust and content discipline
 The site intentionally avoids fabricated customer logos, certifications, uptime figures, performance claims and adoption statistics. Product UI and architecture diagrams are illustrative concepts, not connected live systems. Claims should be upgraded only when supported by verified product behaviour and evidence.
