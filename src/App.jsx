@@ -159,10 +159,24 @@ const groups = [
   {id:"tools",label:"Developer tools & platforms",categories:["devtools","editors","testing","build","ui","design","languages","browsers","learning","media","social","gaming","web3","african-brands"],description:"The wider developer and technology ecosystem."}
 ];
 
-function LogoTile({logo}) {
-  return <a className="logo-tile" href={"https://logoforge.terravidhal.me/logos/" + logo.slug} target="_blank" rel="noreferrer" title={logo.name + " · LogoForge directory"}>
-    <LogoMark slug={logo.slug} name={logo.name} size={29}/><span>{logo.name}</span><ArrowUpRight size={12} className="logo-open"/>
-  </a>;
+function LogoTile({logo,onSelect,selected}) {
+  return <button type="button" className={"logo-tile "+(selected?"is-selected":"")} onClick={()=>onSelect(logo)} aria-pressed={selected} title={"Inspect "+logo.name}>
+    <LogoMark slug={logo.slug} name={logo.name} size={29}/><span>{logo.name}</span><Plus size={13} className="logo-open"/>
+  </button>;
+}
+
+function ProviderInspector({logo,onClose}) {
+  if(!logo)return null;
+  const categoryNames=logo.categories.map(category=>groups.find(group=>group.categories.includes(category))?.label || category.replaceAll("-"," "));
+  return <section className="provider-inspector" aria-live="polite" aria-label={logo.name+" provider details"}>
+    <div className="provider-inspector-main">
+      <div className="provider-inspector-brand"><LogoMark slug={logo.slug} name={logo.name} size={48}/><div><span className="provider-inspector-kicker">TECHNOLOGY PROFILE</span><h3>{logo.name}</h3><span className="provider-inspector-slug">{logo.slug}</span></div></div>
+      <button type="button" className="provider-inspector-close" onClick={onClose} aria-label="Close provider details"><X size={17}/></button>
+    </div>
+    <p className="provider-inspector-description">A technology entry in the LogoForge reference catalogue. Its inclusion identifies an ecosystem technology; it does not indicate a verified CYBER integration, partnership or certification.</p>
+    <div className="provider-inspector-meta"><div><span>CATEGORY</span><div className="provider-inspector-tags">{categoryNames.map(name=><span key={name}>{name}</span>)}</div></div><div><span>AVAILABLE MARKS</span><b>{logo.variants.length} logo variants</b></div></div>
+    <div className="provider-inspector-actions"><a href={"https://logoforge.terravidhal.me/logos/"+logo.slug} target="_blank" rel="noreferrer">View catalogue entry <ArrowUpRight size={14}/></a>{logo.url && <a href={logo.url} target="_blank" rel="noreferrer">Official website <ExternalLink size={13}/></a>}</div>
+  </section>;
 }
 
 function ProviderDirectory() {
@@ -170,6 +184,7 @@ function ProviderDirectory() {
   const [query,setQuery] = useState("");
   const [active,setActive] = useState("ai");
   const [limit,setLimit] = useState(72);
+  const [selectedLogo,setSelectedLogo] = useState(null);
   const activeGroup = groups.find(g=>g.id===active);
   const filtered = useMemo(()=>{
     const normalized=query.trim().toLowerCase();
@@ -185,13 +200,14 @@ function ProviderDirectory() {
     <div className="featured-logo-row">{featuredLogos.map(logo=><a key={logo.slug} href={"https://logoforge.terravidhal.me/logos/" + logo.slug} target="_blank" rel="noreferrer" className="featured-logo" title={logo.name}><LogoMark slug={logo.slug} name={logo.name} size={27}/><span>{logo.name}</span></a>)}</div>
     <div className="directory-toggle-row"><span><b>{logoIndex.count.toLocaleString("en-US")}</b> logos in the LogoForge reference catalogue</span><button type="button" className="text-button" aria-expanded={open} aria-controls="provider-directory" onClick={()=>{setOpen(!open);setLimit(72);}}>{open?"Close ecosystem directory":"Browse all providers & technologies"}{open?<Minus size={16}/>:<ArrowRight size={16}/>}</button></div>
     {open && <div className="directory-panel" id="provider-directory">
-      <div className="directory-controls"><div className="directory-search"><Search size={17}/><input value={query} onChange={e=>{setQuery(e.target.value);setLimit(72);}} placeholder="Search 1,032 logos, tools and providers" aria-label="Search technology logos"/></div><span className="directory-count" aria-live="polite">Showing {visible.length.toLocaleString("en-US")} of {filtered.length.toLocaleString("en-US")} results</span></div>
+      <div className="directory-controls"><div className="directory-search"><Search size={17}/><input value={query} onChange={e=>{setQuery(e.target.value);setLimit(72);setSelectedLogo(null);}} placeholder="Search 1,032 logos, tools and providers" aria-label="Search technology logos"/></div><span className="directory-count" aria-live="polite">Showing {visible.length.toLocaleString("en-US")} of {filtered.length.toLocaleString("en-US")} results</span></div>
       <div className="directory-categories" role="tablist" aria-label="Technology categories">
-        <button type="button" role="tab" aria-selected={active==="all"} className={active==="all"?"active":""} onClick={()=>{setActive("all");setLimit(72);}}>All <small>{logoIndex.count.toLocaleString("en-US")}</small></button>
-        {groups.map(group=><button type="button" role="tab" key={group.id} aria-selected={active===group.id} className={active===group.id?"active":""} onClick={()=>{setActive(group.id);setLimit(72);}}>{group.label}<small>{logoIndex.logos.filter(l=>l.categories.some(c=>group.categories.includes(c))).length}</small></button>)}
+        <button type="button" role="tab" aria-selected={active==="all"} className={active==="all"?"active":""} onClick={()=>{setActive("all");setLimit(72);setSelectedLogo(null);}}>All <small>{logoIndex.count.toLocaleString("en-US")}</small></button>
+        {groups.map(group=><button type="button" role="tab" key={group.id} aria-selected={active===group.id} className={active===group.id?"active":""} onClick={()=>{setActive(group.id);setLimit(72);setSelectedLogo(null);}}>{group.label}<small>{logoIndex.logos.filter(l=>l.categories.some(c=>group.categories.includes(c))).length}</small></button>)}
       </div>
       {active!=="all" && activeGroup && <p className="directory-description">{activeGroup.description}</p>}
-      {visible.length ? <div className="logo-grid">{visible.map(logo=><LogoTile key={logo.slug} logo={logo}/>)}</div> : <div className="directory-empty">No matching brands. Try another search.</div>}
+      {visible.length ? <div className="logo-grid">{visible.map(logo=><LogoTile key={logo.slug} logo={logo} selected={selectedLogo?.slug===logo.slug} onSelect={setSelectedLogo}/>)}</div> : <div className="directory-empty">No matching brands. Try another search.</div>}
+      <ProviderInspector logo={selectedLogo} onClose={()=>setSelectedLogo(null)}/>
       {filtered.length>72 && <div className="directory-more directory-more-actions">{visible.length<filtered.length && <button type="button" className="button button-outline" onClick={()=>setLimit(v=>Math.min(v+120,filtered.length))}>Show next {Math.min(120,filtered.length-visible.length)} <ArrowRight size={15}/></button>}{visible.length<filtered.length && <button type="button" className="directory-show-all" onClick={()=>setLimit(filtered.length)}>Show all {filtered.length.toLocaleString("en-US")} results <ArrowRight size={15}/></button>}{visible.length===filtered.length && <button type="button" className="directory-show-all" onClick={()=>setLimit(72)}>Show fewer <Minus size={15}/></button>}</div>}
       <p className="directory-disclaimer">LogoForge is an independent open-source logo catalogue. These names and marks identify technologies in the broader ecosystem; their presence does not imply a CYBER integration, certification, partnership or endorsement. Confirm coverage for each deployment.</p>
     </div>}
