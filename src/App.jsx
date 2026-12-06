@@ -283,16 +283,59 @@ function PlatformPage() {
   </>;
 }
 
+const architectureStages = [
+  {id:"environment",number:"01",eyebrow:"AI ENVIRONMENT",title:"Agents, models & workflows",description:"Requests originate across model providers, agent frameworks, orchestrators and tool-enabled workflows.",detail:"Establish the complete execution context: the requesting agent, model, user, session, tool chain and intended task. Provider diversity should not create gaps in visibility.",signals:["Agent and model identity","Session and request context","Tool and workflow inventory"],icon:Network},
+  {id:"control",number:"02",eyebrow:"CYBER CONTROL LAYER",title:"Identity, policy & evidence",description:"A control boundary evaluates who is acting, what they are asking to do and which rules apply.",detail:"Resolve delegated authority, inspect the requested action and target resource, evaluate policy and preserve the decision record. Enforcement depends on integration at the actual execution boundary.",signals:["Principal and delegated scope","Context-aware policy decision","Inspection and decision evidence"],icon:ShieldCheck},
+  {id:"resources",number:"03",eyebrow:"ENTERPRISE SYSTEMS",title:"Data, applications & infrastructure",description:"Approved actions reach business systems through explicitly mapped connectors and resource boundaries.",detail:"Map the downstream systems and sensitive resources reachable from each workflow. Validate every connector and path; a conceptual diagram is not proof of integration coverage.",signals:["Data and application boundaries","API and infrastructure access","Tested path and connector coverage"],icon:Database}
+];
+
+function ArchitectureExplorer() {
+  const [active,setActive]=useState("control");
+  const selected=architectureStages.find(stage=>stage.id===active) || architectureStages[1];
+  const Icon=selected.icon;
+  return <section className="container architecture-flow-section">
+    <div className="architecture-explorer">
+      <div className="architecture-explorer-head">
+        <div><Eyebrow>INTERACTIVE SYSTEM MAP</Eyebrow><h2>Follow the <em>execution path.</em></h2><p>Select a layer to inspect its responsibility, key signals and control boundary.</p></div>
+        <span className="architecture-live-label"><i/> CONCEPTUAL MODEL</span>
+      </div>
+      <div className="architecture-explorer-grid">
+        <div className="architecture-flow architecture-flow-interactive" aria-label="Interactive AI control architecture">
+          {architectureStages.map((stage,index)=>{
+            const StageIcon=stage.icon;
+            return <React.Fragment key={stage.id}>
+              <button type="button" className={"flow-stage flow-stage-button "+(active===stage.id?"is-active":"")} aria-pressed={active===stage.id} onClick={()=>setActive(stage.id)}>
+                <span className="flow-stage-top"><span className="flow-step">{stage.number} · {stage.eyebrow}</span><span className="flow-select-indicator">{active===stage.id?"SELECTED":"INSPECT LAYER"}</span></span>
+                {stage.id==="environment" && <div className="flow-logo-row"><LogoMark slug="openai" size={27}/><LogoMark slug="anthropic" size={27}/><LogoMark slug="google-gemini" size={27}/><LogoMark slug="meta" size={27}/><LogoMark slug="mistral" size={27}/></div>}
+                {stage.id==="control" && <div className="flow-cyber-title"><span className="brand-symbol"><i/><i/><i/><b/></span><b>CYBER</b></div>}
+                {stage.id==="control" ? <div className="flow-controls"><span>Identity</span><span>Policy</span><span>Inspection</span><span>Evidence</span></div> : stage.id==="resources" ? <div className="flow-resources"><span><Database size={16}/> Data</span><span><Building2 size={16}/> Applications</span><span><TerminalSquare size={16}/> APIs</span><span><Layers3 size={16}/> Infrastructure</span></div> : null}
+                <b>{stage.id==="environment"?"Agents · Models · Workflows · Tools":stage.id==="control"?"Context-aware control and decision record":"Business systems and sensitive resources"}</b>
+                <small>{stage.id==="environment"?"Multiple providers and deployment patterns":stage.id==="control"?"Deployment-specific evaluation and enforcement":"Explicitly mapped downstream paths"}</small>
+              </button>
+              {index<2 && <div className="flow-down"><span/><ArrowRight size={16}/><span/></div>}
+            </React.Fragment>;
+          })}
+        </div>
+        <aside className="architecture-inspector" aria-live="polite">
+          <div className="inspector-top"><span>01 / LAYER INSPECTOR</span><span>{selected.number}</span></div>
+          <div className="inspector-icon"><Icon size={21}/></div>
+          <span className="inspector-eyebrow">{selected.eyebrow}</span>
+          <h3>{selected.title}</h3>
+          <p className="inspector-description">{selected.description}</p>
+          <p className="inspector-detail">{selected.detail}</p>
+          <div className="inspector-signals"><b>KEY SIGNALS</b>{selected.signals.map(signal=><span key={signal}><CheckCircle2 size={14}/>{signal}</span>)}</div>
+          <div className="inspector-controls"><button type="button" onClick={()=>setActive(architectureStages[(architectureStages.findIndex(s=>s.id===active)+2)%3].id)}><ChevronRight className="inspector-previous" size={15}/> Previous layer</button><button type="button" onClick={()=>setActive(architectureStages[(architectureStages.findIndex(s=>s.id===active)+1)%3].id)}>Next layer <ArrowRight size={15}/></button></div>
+        </aside>
+      </div>
+      <p className="architecture-explorer-note">Conceptual architecture · deployment boundaries, integrations and enforcement points must be validated for each environment.</p>
+    </div>
+  </section>;
+}
+
 function ArchitecturePage() {
   return <><PageMeta title="Architecture" description="How CYBER's conceptual AI control layer connects agents, models, tools and enterprise resources."/>
     <PageIntro eyebrow="ARCHITECTURE" title={<>One control layer.<br/><em>Where AI acts.</em></>} text="A model-agnostic control architecture designed to sit between AI systems and the enterprise resources they can reach."/>
-    <section className="container architecture-flow-section"><div className="architecture-flow">
-      <div className="flow-stage"><span className="flow-step">01 · AI ENVIRONMENT</span><div className="flow-logo-row"><LogoMark slug="openai" size={27}/><LogoMark slug="anthropic" size={27}/><LogoMark slug="google-gemini" size={27}/><LogoMark slug="meta" size={27}/><LogoMark slug="mistral" size={27}/></div><b>Agents · Models · Workflows · Tools</b><small>Multiple providers and deployment patterns</small></div>
-      <div className="flow-down"><span/><ArrowRight size={16}/><span/></div>
-      <div className="flow-stage flow-cyber"><span className="flow-step">02 · CONTROL LAYER</span><div className="flow-cyber-title"><span className="brand-symbol"><i/><i/><i/><b/></span><b>CYBER</b></div><div className="flow-controls"><span>Identity</span><span>Policy</span><span>Inspection</span><span>Evidence</span></div><small>Context-aware evaluation · deployment-specific enforcement</small></div>
-      <div className="flow-down"><span/><ArrowRight size={16}/><span/></div>
-      <div className="flow-stage"><span className="flow-step">03 · ENTERPRISE SYSTEMS</span><div className="flow-resources"><span><Database size={16}/> Data</span><span><Building2 size={16}/> Applications</span><span><TerminalSquare size={16}/> APIs</span><span><Layers3 size={16}/> Infrastructure</span></div><b>Business systems and sensitive resources</b></div>
-    </div></section>
+    <ArchitectureExplorer/>
     <section className="container chart-section"><SectionHeading eyebrow="SYSTEM TOPOLOGY" title={<>Understand the relationships<br/><em>before they become blind spots.</em></>} >A representative dependency graph makes the relationships between agents, models, tools, data and services easier to inspect.</SectionHeading><div className="chart-grid two"><ChartCard eyebrow="NETWORK" title="Connected agents, tools and resources." description="Move through a sample dependency graph. Node placement is illustrative."><NetworkChart/></ChartCard><ChartCard eyebrow="GLOBAL FOOTPRINT" title="A distributed estate." description="A geographic visualization of example deployment regions—not live customer infrastructure."><GlobeChart/></ChartCard></div></section>
     <section className="container text-panel"><div><Eyebrow>DEPLOYMENT PRINCIPLE</Eyebrow><h2>Enforcement is only real<br/><em>where the path is covered.</em></h2></div><p>Every model gateway, orchestration layer, tool connector, identity boundary and data path must be mapped and tested. A logo, protocol or architecture diagram is not evidence that a particular integration is supported.</p></section>
   </>;
