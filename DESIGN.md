@@ -37,7 +37,7 @@ spacing:
   xl: "32px"
   2xl: "48px"
   3xl: "64px"
-  section: "112px"
+  section: "80px responsive"
 ---
 
 # CYBER — Design language
@@ -59,13 +59,13 @@ The visual identity should communicate infrastructure-grade reliability, operati
 
 ## Typography
 
-Manrope is the display and body face. Headlines use weight 600, tight tracking and compact leading. Body copy is calm, readable and typically 11–14px for dense technical presentation, 14–17px for primary narrative. DM Mono is used for metadata, section indices, system labels, event identifiers and architecture annotations.
+Manrope is the display and body face. Headlines use weight 600, tight tracking and compact leading. Body copy is calm, readable and typically 12–14px for dense technical presentation, 14–16px for primary narrative. Use 1.65–1.8 line-height and keep paragraph widths comfortably short. DM Mono is used for metadata, section indices, system labels, event identifiers and architecture annotations.
 
 ## Layout
 
-- Center content in a maximum-width 1240px container.
-- Desktop page gutters are approximately 48px; mobile gutters 20px.
-- Use 8–12 column editorial grids, generous section separation and hairline rules.
+- Center content in a maximum-width 1180px container.
+- Responsive page gutters use a fluid 20–64px range, narrowing to 20px on small mobile screens.
+- Use a restrained 12-column editorial grid, 72–92px desktop section rhythm, 58–62px mobile rhythm, and hairline rules.
 - Keep product diagrams legible and purposeful. Prefer a single clear architecture illustration to multiple decorative cards.
 - Break down complex ideas with indexed sections and consistent metadata labels.
 - Mobile layouts collapse to one column; architecture diagrams reflow into stacked source, policy and destination groups.
@@ -113,7 +113,7 @@ Maintain semantic heading order, visible focus states, keyboard-operable navigat
 
 ## Unified implementation standard (current)
 
-The stylesheet has been consolidated into one component system. These are the implementation rules for future edits; do not append another override layer.
+The stylesheet is organized as a shared component system with base rules and explicit responsive/theme sections. Edit the component's authoritative rule in place; never append another override layer. Keep spacing and typography compact enough to support scanning.
 
 ### Action hierarchy
 - **Primary button:** solid forest-ink fill, 54px control height, 5px radius, strong readable label and one integrated trailing arrow area separated by a fine rule.
@@ -169,4 +169,17 @@ The homepage opening is the primary product explanation and should be treated as
 - Keep display typography confident but controlled. Headline sizing must respond to available width and avoid forcing excess vertical height, especially on mobile.
 - Buttons use a clean inline arrow at the end of the label—not a segmented side-tab arrow. Hover feedback is a restrained, short shimmer plus a slight arrow movement; avoid persistent glow or large lift effects.
 - The theme system and grid must not cause layout shifts or vertical jumps when toggled. Theme changes affect color and surface tokens only; honor reduced-motion preferences.
-- Maintain one authored CSS source for core layout and one clearly marked appearance layer. Remove abandoned override tails when consolidating rather than continuing to append patches.
+- Maintain one authoritative component rule in the CSS source. Theme and responsive rules belong in clearly marked sections; remove abandoned override tails when consolidating rather than continuing to append patches.
+
+
+## Research-informed layout discipline (December 2026)
+
+These are adapted principles, not copies of another company's visual identity:
+
+- **Alignment is a relationship.** Align headlines, supporting copy, diagrams, section labels, and card edges to shared rails or baselines. Use intentional optical corrections only after the grid is consistent.
+- **Whitespace groups content.** Keep related title + explanation + content close enough to read as a unit; use larger gaps and fine rules to separate different topics. Avoid both over-cardifying prose and letting meaningful copy float without a clear group.
+- **Responsive is a layout behavior, not shrinkage.** Change column count, text measure, and section rhythm when the available width changes. Validate narrow, intermediate, laptop, and wide desktop widths.
+- **Typography earns its scale.** Reserve very large display type for the hero and a small number of statement moments. Use restrained section headings, readable body copy, short line lengths, and enough leading for technical language.
+- **Stable geometry matters.** Avoid fixed heights for text-led cards where content may wrap; prefer intrinsic sizing and min-height only when a visual composition truly needs a baseline.
+- **Design all states.** Theme, focus, hover, active, mobile navigation, long text, and reduced-motion states must remain legible and avoid layout shifts.
+- **Reference reading:** [Vercel Web Interface Guidelines](https://vercel.com/design/guidelines), [Apple Layout HIG](https://developer.apple.com/design/human-interface-guidelines/layout), [Apple Typography HIG](https://developer.apple.com/design/human-interface-guidelines/typography), [Google responsive design guidance](https://web.dev/articles/accessible-responsive-design), [UAE Design System spacing guidance](https://designsystem.gov.ae/guidelines/layout-and-spacing), and [shadcn.io layout guides](https://www.shadcn.io/ui/guides). CYBER borrows the principles of clear grid lines, consistent spacing, accessible hierarchy, and intentional composition—not external brand styling.
