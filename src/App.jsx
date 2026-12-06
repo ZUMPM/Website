@@ -4,7 +4,7 @@ import {
   ArrowRight, ArrowUpRight, Menu, X, ShieldCheck, Network, LockKeyhole,
   Fingerprint, FileCheck2, ChevronRight, Search, Plus, Minus,
   CheckCircle2, Database, Workflow, Eye, Layers3, ExternalLink,
-  Building2, TerminalSquare
+  Building2, TerminalSquare, ClipboardList
 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./components/accordion.jsx";
 import { FunnelChart, GaugeChart, NetworkChart, GlobeChart, DensityChart, HexbinChart } from "./components/charts.jsx";
@@ -90,51 +90,59 @@ function SectionHeading({ eyebrow, title, children, align = "left" }) {
 }
 
 function HeroDashboard() {
-  const [tab, setTab] = useState("activity");
-  const [expanded, setExpanded] = useState(false);
-  const content = {
-    activity: { label:"Runtime decision", sub:"A requested action is evaluated before execution.", event:"export.customer_records", resource:"customer-data", decision:"Approval required", status:"REVIEW", reason:"Sensitive data · elevated scope · human review required" },
-    policies: { label:"Policy evaluation", sub:"A request is checked against the active policy set.", event:"customer-data.export", resource:"DATA-EGRESS / v3", decision:"Policy condition matched", status:"MATCHED", reason:"Data classification · purpose · delegated authority" },
-    identity: { label:"Agent identity", sub:"The action is linked to a specific identity and authority.", event:"finance-assistant", resource:"delegated: finance-ops", decision:"Identity resolved", status:"VERIFIED", reason:"Principal · session · granted scopes · expiry" }
+  const [tab,setTab]=useState("activity");
+  const [expanded,setExpanded]=useState(false);
+  const [activeTrace,setActiveTrace]=useState(2);
+  const content={
+    activity:{label:"Runtime decision",sub:"A requested action is evaluated before execution.",event:"export.customer_records",resource:"customer-data",decision:"Approval required",status:"REVIEW",reason:"Sensitive data · elevated scope · human review required"},
+    policies:{label:"Policy evaluation",sub:"A request is checked against the active policy set.",event:"customer-data.export",resource:"DATA-EGRESS / v3",decision:"Policy condition matched",status:"MATCHED",reason:"Data classification · purpose · delegated authority"},
+    identity:{label:"Agent identity",sub:"The action is linked to a specific identity and authority.",event:"finance-assistant",resource:"delegated: finance-ops",decision:"Identity resolved",status:"VERIFIED",reason:"Principal · session · granted scopes · expiry"}
   }[tab];
-  const trace = {
+  const trace={
     activity:[["Request","Received"],["Policy","Matched"],["Review","Pending"]],
     policies:[["Context","Resolved"],["Rules","Evaluated"],["Decision","Recorded"]],
     identity:[["Principal","Resolved"],["Scopes","Checked"],["Session","Verified"]]
   }[tab];
+  const traceDetails={
+    activity:[
+      ["Request received","The workflow requested an export of customer records.","request_id · workflow · requested action"],
+      ["Policy matched","The sample policy identified sensitive data and elevated delegated scope.","data-egress / v3 · classification · scope"],
+      ["Human review pending","The illustrative policy pauses the action for an authorised reviewer.","review queue · reviewer identity · approval state"]
+    ],
+    policies:[
+      ["Context resolved","The evaluator assembled principal, resource and purpose attributes.","principal · resource · purpose"],
+      ["Rules evaluated","The request was compared with the sample data-egress conditions.","policy version · rule identifiers · match result"],
+      ["Decision recorded","The example outcome and decision rationale were preserved.","decision id · outcome · evaluation timestamp"]
+    ],
+    identity:[
+      ["Principal resolved","The workflow was associated with a named agent identity.","principal id · owner · issuer"],
+      ["Scopes checked","Delegated permissions were compared with the requested action.","granted scopes · requested scope · resource"],
+      ["Session verified","The example session context and expiry were evaluated.","session id · issued at · expiry"]
+    ]
+  }[tab];
+  const detail=traceDetails[activeTrace];
+  function changeTab(id){setTab(id);setActiveTrace(2);setExpanded(false);}
   return <div className="hero-dashboard">
     <div className="dash-top"><div className="dash-brand"><span className="dash-mark"><ShieldCheck size={17}/></span><span>Control workspace</span></div><div className="dash-top-meta"><span className="dash-status"><i/> Example environment</span><span className="dash-avatar">CY</span></div></div>
     <div className="dash-tabs" role="tablist" aria-label="Control workspace views">
-      {[["activity","Activity"],["policies","Policies"],["identity","Identity"]].map(([id,label])=><button key={id} type="button" role="tab" aria-selected={tab===id} className={tab===id?"selected":""} onClick={()=>{setTab(id);setExpanded(false);}}>{label}</button>)}
+      {[["activity","Activity"],["policies","Policies"],["identity","Identity"]].map(([id,label])=><button key={id} type="button" role="tab" aria-selected={tab===id} className={tab===id?"selected":""} onClick={()=>changeTab(id)}>{label}</button>)}
     </div>
     <div className="dash-body">
       <div className="dash-heading"><div><span className="dash-kicker">CONTROL PLANE / EXAMPLE VIEW</span><h3>{content.label}</h3><p>{content.sub}</p></div><span className="dash-event-id">EVT-2048</span></div>
-      <div className="dash-identity-row">
-        <LogoMark slug={tab==="identity"?"openai":"anthropic"} size={36}/>
-        <div><b>{tab==="identity"?"finance-assistant":"Research workflow"}</b><span>{tab==="identity"?"Agent identity · delegated access":"Model request · tool-enabled session"}</span></div>
-        <span className="dash-verified"><CheckCircle2 size={13}/> IDENTIFIED</span>
-      </div>
-      <div className="dash-path">
-        <div><small>{tab==="identity"?"PRINCIPAL":"REQUESTED ACTION"}</small><b>{content.event}</b></div><ArrowRight size={16}/><div><small>{tab==="identity"?"AUTHORITY":"RESOURCE"}</small><b>{content.resource}</b></div>
-      </div>
-      <div className="dash-decision">
-        <div className="decision-top"><span className="decision-icon"><ShieldCheck size={16}/></span><div><small>POLICY OUTCOME</small><b>{content.decision}</b></div><span className={"decision-tag decision-tag-"+tab}>{content.status}</span></div>
-        <p>{content.reason}</p>
-        <div className="decision-progress"><span/></div>
-      </div>
+      <div className="dash-identity-row"><LogoMark slug={tab==="identity"?"openai":"anthropic"} size={36}/><div><b>{tab==="identity"?"finance-assistant":"Research workflow"}</b><span>{tab==="identity"?"Agent identity · delegated access":"Model request · tool-enabled session"}</span></div><span className="dash-verified"><CheckCircle2 size={13}/> IDENTIFIED</span></div>
+      <div className="dash-path"><div><small>{tab==="identity"?"PRINCIPAL":"REQUESTED ACTION"}</small><b>{content.event}</b></div><ArrowRight size={16}/><div><small>{tab==="identity"?"AUTHORITY":"RESOURCE"}</small><b>{content.resource}</b></div></div>
+      <div className="dash-decision"><div className="decision-top"><span className="decision-icon"><ShieldCheck size={16}/></span><div><small>POLICY OUTCOME</small><b>{content.decision}</b></div><span className={"decision-tag decision-tag-"+tab}>{content.status}</span></div><p>{content.reason}</p><div className="decision-progress"><span/></div></div>
       <div className="dash-trace" aria-label={"Illustrative "+tab+" execution trace"}>
         <div className="dash-trace-head"><span>{tab==="activity"?"EXECUTION TRACE":tab==="policies"?"POLICY TRACE":"IDENTITY TRACE"}</span><span>{trace.length} EVENTS</span></div>
-        <div className="dash-trace-steps">
-          {trace.map(([label,status],index)=><div key={label} className={index===2?"trace-current":"trace-complete"}><i/><b>{label}</b><small>{status}</small></div>)}
-        </div>
+        <div className="dash-trace-steps">{trace.map(([label,status],index)=><button key={label} type="button" aria-pressed={activeTrace===index} className={(index===2?"trace-current ":"")+(activeTrace===index?"trace-selected":"")} onClick={()=>{setActiveTrace(index);setExpanded(false);}}><i/><b>{label}</b><small>{status}</small></button>)}</div>
+        <div className="dash-trace-inspector" aria-live="polite"><div><span>STEP 0{activeTrace+1} / {tab.toUpperCase()}</span><b>{detail[0]}</b></div><p>{detail[1]}</p><small>{detail[2]}</small></div>
       </div>
-      <button className="dash-detail-toggle" type="button" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?"Hide evidence details":"View evidence details"}{expanded?<Minus size={15}/>:<Plus size={15}/>}</button>
-      {expanded && <div className="dash-evidence"><div><small>POLICY</small><b>data-egress / v3</b></div><div><small>IDENTITY</small><b>finance-assistant / 8f2a…</b></div><div><small>TRACE</small><b>Decision record captured</b></div></div>}
+      <button className="dash-detail-toggle" type="button" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?"Hide evidence details":"Inspect decision evidence"}{expanded?<Minus size={15}/>:<Plus size={15}/>}</button>
+      {expanded&&<div className="dash-evidence"><div><small>POLICY VERSION</small><b>{tab==="policies"?"DATA-EGRESS / v3":"data-egress / v3"}</b></div><div><small>IDENTITY CONTEXT</small><b>{tab==="identity"?"finance-assistant / 8f2a…":"finance-assistant / 8f2a…"}</b></div><div><small>SELECTED TRACE</small><b>{detail[2]}</b></div></div>}
     </div>
     <div className="dash-footer"><span><i/> Illustrative interface</span><span>Identity · Policy · Evidence</span></div>
   </div>;
 }
-
 function Hero() {
   return <section className="hero container">
     <div className="hero-copy">
@@ -296,32 +304,46 @@ function PolicyPlayground() {
   const [action,setAction]=useState("read");
   const [resource,setResource]=useState("internal");
   const [authority,setAuthority]=useState("scoped");
-  const needsReview=action==="admin" || (resource==="restricted" && action!=="read") || (authority==="elevated" && action!=="read");
-  const decision=authority==="expired"?"deny":needsReview?"review":"allow";
-  const reason=decision==="deny"?"The delegated authority is expired. The request should not proceed until a valid identity and permission scope are established.":decision==="review"?"The request crosses an elevated-operation, sensitive-resource or expanded-authority boundary. Route it through the organisation's defined approval and verification process.":"The sample request falls within the illustrative scoped-access rules. A real deployment must still validate identity, resource policy and the execution path.";
+  const [enforceExpiry,setEnforceExpiry]=useState(true);
+  const [reviewSensitive,setReviewSensitive]=useState(true);
+  const [blockAdmin,setBlockAdmin]=useState(true);
+  const expired=authority==="expired";
+  const adminBlocked=action==="admin"&&blockAdmin;
+  const exportRestricted=action==="export"&&resource==="restricted";
+  const sensitiveWrite=resource==="restricted"&&action!=="read";
+  const elevatedWrite=authority==="elevated"&&action!=="read";
+  const requiresReview=sensitiveWrite||elevatedWrite||action==="admin"||expired;
+  const decision=expired?(enforceExpiry?"deny":"review"):action==="admin"?(blockAdmin?"deny":"review"):exportRestricted?"review":requiresReview&&reviewSensitive?"review":"allow";
+  const reason=decision==="deny"?(expired&&enforceExpiry?"The session is expired and the configured session rule blocks further action.": "Administrative actions are blocked by the current sample ruleset."):decision==="review"?(expired?"The session is expired. The request is paused for identity revalidation.":exportRestricted?"The request exports restricted data and requires an additional approval boundary.":"The request crosses a sensitive-resource, elevated-authority or administrative boundary. Route it through the defined review process."):"The request passes the currently enabled example rules. A real deployment must still validate identity, resource policy and execution-path coverage.";
   const decisionLabels={allow:"Within sample policy",review:"Human review required",deny:"Request blocked"};
-  const decisionDescriptions={allow:"The example rules permit the request to continue.",review:"The example rules pause the request for an additional control.",deny:"The example rules reject the request before execution."};
+  const decisionDescriptions={allow:"The current example rules permit the request to continue.",review:"The current example rules pause the request for an additional control.",deny:"The current example rules reject the request before execution."};
+  const matchedRules=[expired?"SESSION / EXPIRED":"SESSION / VALID",resource==="restricted"?"RESOURCE / RESTRICTED":"RESOURCE / "+resource.toUpperCase(),action==="admin"?"ACTION / ADMINISTRATIVE": "ACTION / "+action.toUpperCase(),authority==="elevated"?"AUTHORITY / ELEVATED":"AUTHORITY / "+authority.toUpperCase()];
   return <section className="container policy-playground-section">
     <div className="policy-playground">
-      <div className="policy-playground-intro"><Eyebrow>INTERACTIVE POLICY WALKTHROUGH</Eyebrow><h2>Change the request.<br/><em>See the decision change.</em></h2><p>Adjust a few sample attributes to explore how identity authority, action type and resource sensitivity can influence a runtime policy outcome.</p><span className="policy-demo-label">ILLUSTRATIVE RULESET · NOT A LIVE POLICY ENGINE</span></div>
+      <div className="policy-playground-intro"><Eyebrow>INTERACTIVE POLICY WALKTHROUGH</Eyebrow><h2>Shape the rules.<br/><em>Inspect the outcome.</em></h2><p>Change the request context and the sample policy configuration. The result updates immediately, including the reason and matched attributes.</p><span className="policy-demo-label">LOCAL DEMONSTRATION · NO LIVE ENFORCEMENT</span></div>
       <div className="policy-playground-main">
         <div className="policy-inputs">
           <label>REQUESTED ACTION<select value={action} onChange={e=>setAction(e.target.value)}><option value="read">Read records</option><option value="write">Modify records</option><option value="export">Export records</option><option value="admin">Administrative change</option></select></label>
           <label>RESOURCE SENSITIVITY<select value={resource} onChange={e=>setResource(e.target.value)}><option value="public">Public</option><option value="internal">Internal</option><option value="restricted">Restricted</option></select></label>
           <label>DELEGATED AUTHORITY<select value={authority} onChange={e=>setAuthority(e.target.value)}><option value="scoped">Valid · task-scoped</option><option value="elevated">Elevated permission</option><option value="expired">Expired session</option></select></label>
         </div>
+        <div className="policy-rule-editor"><div className="policy-rule-editor-head"><b>POLICY CONFIGURATION</b><span>EDITABLE SAMPLE RULES</span></div>
+          <label className="policy-rule-toggle"><input type="checkbox" checked={enforceExpiry} onChange={e=>setEnforceExpiry(e.target.checked)}/><span><b>Enforce session expiry</b><small>Block requests made with an expired delegated session.</small></span></label>
+          <label className="policy-rule-toggle"><input type="checkbox" checked={reviewSensitive} onChange={e=>setReviewSensitive(e.target.checked)}/><span><b>Require review for sensitive actions</b><small>Pause restricted writes, elevated actions and administrative requests.</small></span></label>
+          <label className="policy-rule-toggle"><input type="checkbox" checked={blockAdmin} onChange={e=>setBlockAdmin(e.target.checked)}/><span><b>Block administrative actions</b><small>Reject administrative changes in this example environment.</small></span></label>
+        </div>
         <div className={"policy-result policy-result-"+decision} aria-live="polite">
           <div className="policy-result-top"><span>POLICY OUTCOME</span><span>EXAMPLE / 01</span></div>
           <div className="policy-result-state"><span className="policy-result-icon">{decision==="allow"?<CheckCircle2 size={21}/>:decision==="review"?<Eye size={21}/>:<LockKeyhole size={21}/>}</span><div><b>{decisionLabels[decision]}</b><small>{decisionDescriptions[decision]}</small></div></div>
           <p>{reason}</p>
+          <div className="policy-matched-rules"><span>MATCHED CONTEXT</span><div>{matchedRules.map(rule=><i key={rule}>{rule}</i>)}</div></div>
           <div className="policy-result-trace"><span><i/> Identity context</span><span><i/> Action and resource</span><span><i/> Policy outcome</span></div>
         </div>
       </div>
-      <p className="policy-playground-foot">This simplified demonstration is not a security assessment or a representation of deployed CYBER enforcement. Production decisions require explicit policies, verified integrations and environment-specific testing.</p>
+      <p className="policy-playground-foot">This is a local, illustrative ruleset—not a live policy engine, security assessment or representation of deployed CYBER enforcement. Production decisions require verified identity, explicit policies, integration coverage and environment-specific testing.</p>
     </div>
   </section>;
 }
-
 function PlatformPage() {
   return <><PageMeta title="Platform" description="Explore CYBER's model-agnostic approach to AI identity, runtime policy, inspection and evidence."/>
     <PageIntro eyebrow="PLATFORM" title={<>Control that follows<br/><em>every AI action.</em></>} text="A coordinated approach to discovery, identity, policy, runtime inspection and evidence—designed for enterprise environments where AI can affect real systems."/>
@@ -337,7 +359,8 @@ function PlatformPage() {
 const architectureStages = [
   {id:"environment",number:"01",eyebrow:"AI ENVIRONMENT",title:"Agents, models & workflows",description:"Requests originate across model providers, agent frameworks, orchestrators and tool-enabled workflows.",detail:"Establish the complete execution context: the requesting agent, model, user, session, tool chain and intended task. Provider diversity should not create gaps in visibility.",signals:["Agent and model identity","Session and request context","Tool and workflow inventory"],icon:Network},
   {id:"control",number:"02",eyebrow:"CYBER CONTROL LAYER",title:"Identity, policy & evidence",description:"A control boundary evaluates who is acting, what they are asking to do and which rules apply.",detail:"Resolve delegated authority, inspect the requested action and target resource, evaluate policy and preserve the decision record. Enforcement depends on integration at the actual execution boundary.",signals:["Principal and delegated scope","Context-aware policy decision","Inspection and decision evidence"],icon:ShieldCheck},
-  {id:"resources",number:"03",eyebrow:"ENTERPRISE SYSTEMS",title:"Data, applications & infrastructure",description:"Approved actions reach business systems through explicitly mapped connectors and resource boundaries.",detail:"Map the downstream systems and sensitive resources reachable from each workflow. Validate every connector and path; a conceptual diagram is not proof of integration coverage.",signals:["Data and application boundaries","API and infrastructure access","Tested path and connector coverage"],icon:Database}
+  {id:"resources",number:"03",eyebrow:"ENTERPRISE SYSTEMS",title:"Data, applications & infrastructure",description:"Approved actions reach business systems through explicitly mapped connectors and resource boundaries.",detail:"Map the downstream systems and sensitive resources reachable from each workflow. Validate every connector and path; a conceptual diagram is not proof of integration coverage.",signals:["Data and application boundaries","API and infrastructure access","Tested path and connector coverage"],icon:Database},
+  {id:"evidence",number:"04",eyebrow:"EVIDENCE & GOVERNANCE",title:"Traceable decisions and outcomes",description:"The execution path should leave a connected record of identity, policy, approval and resource outcome.",detail:"Evidence is cross-cutting: capture the request context, policy version, decision rationale, reviewer when applicable and downstream result. Retain only what is appropriate for the organisation's privacy and retention requirements.",signals:["Correlated request and decision identifiers","Policy version and decision rationale","Approval and downstream outcome"],icon:FileCheck2}
 ];
 
 function ArchitectureExplorer() {
@@ -359,11 +382,11 @@ function ArchitectureExplorer() {
                 <span className="flow-stage-top"><span className="flow-step">{stage.number} · {stage.eyebrow}</span><span className="flow-select-indicator">{active===stage.id?"SELECTED":"INSPECT LAYER"}</span></span>
                 {stage.id==="environment" && <div className="flow-logo-row"><LogoMark slug="openai" size={27}/><LogoMark slug="anthropic" size={27}/><LogoMark slug="google-gemini" size={27}/><LogoMark slug="meta" size={27}/><LogoMark slug="mistral" size={27}/></div>}
                 {stage.id==="control" && <div className="flow-cyber-title"><span className="brand-symbol"><i/><i/><i/><b/></span><b>CYBER</b></div>}
-                {stage.id==="control" ? <div className="flow-controls"><span>Identity</span><span>Policy</span><span>Inspection</span><span>Evidence</span></div> : stage.id==="resources" ? <div className="flow-resources"><span><Database size={16}/> Data</span><span><Building2 size={16}/> Applications</span><span><TerminalSquare size={16}/> APIs</span><span><Layers3 size={16}/> Infrastructure</span></div> : null}
-                <b>{stage.id==="environment"?"Agents · Models · Workflows · Tools":stage.id==="control"?"Context-aware control and decision record":"Business systems and sensitive resources"}</b>
-                <small>{stage.id==="environment"?"Multiple providers and deployment patterns":stage.id==="control"?"Deployment-specific evaluation and enforcement":"Explicitly mapped downstream paths"}</small>
+                {stage.id==="control" ? <div className="flow-controls"><span>Identity</span><span>Policy</span><span>Inspection</span><span>Evidence</span></div> : stage.id==="resources" ? <div className="flow-resources"><span><Database size={16}/> Data</span><span><Building2 size={16}/> Applications</span><span><TerminalSquare size={16}/> APIs</span><span><Layers3 size={16}/> Infrastructure</span></div> : stage.id==="evidence" ? <div className="flow-evidence"><span><FileCheck2 size={15}/> Decision record</span><span><Fingerprint size={15}/> Identity context</span><span><ClipboardList size={15}/> Policy version</span></div> : null}
+                <b>{stage.id==="environment"?"Agents · Models · Workflows · Tools":stage.id==="control"?"Context-aware control and decision record":stage.id==="resources"?"Business systems and sensitive resources":"Correlated evidence across the execution path"}</b>
+                <small>{stage.id==="environment"?"Multiple providers and deployment patterns":stage.id==="control"?"Deployment-specific evaluation and enforcement":stage.id==="resources"?"Explicitly mapped downstream paths":"Traceability, retention and review requirements"}</small>
               </button>
-              {index<2 && <div className="flow-down"><span/><ArrowRight size={16}/><span/></div>}
+              {index<architectureStages.length-1 && <div className="flow-down"><span/><ArrowRight size={16}/><span/></div>}
             </React.Fragment>;
           })}
         </div>
@@ -375,7 +398,7 @@ function ArchitectureExplorer() {
           <p className="inspector-description">{selected.description}</p>
           <p className="inspector-detail">{selected.detail}</p>
           <div className="inspector-signals"><b>KEY SIGNALS</b>{selected.signals.map(signal=><span key={signal}><CheckCircle2 size={14}/>{signal}</span>)}</div>
-          <div className="inspector-controls"><button type="button" onClick={()=>setActive(architectureStages[(architectureStages.findIndex(s=>s.id===active)+2)%3].id)}><ChevronRight className="inspector-previous" size={15}/> Previous layer</button><button type="button" onClick={()=>setActive(architectureStages[(architectureStages.findIndex(s=>s.id===active)+1)%3].id)}>Next layer <ArrowRight size={15}/></button></div>
+          <div className="inspector-controls"><button type="button" onClick={()=>setActive(architectureStages[(architectureStages.findIndex(s=>s.id===active)+architectureStages.length-1)%architectureStages.length].id)}><ChevronRight className="inspector-previous" size={15}/> Previous layer</button><button type="button" onClick={()=>setActive(architectureStages[(architectureStages.findIndex(s=>s.id===active)+1)%architectureStages.length].id)}>Next layer <ArrowRight size={15}/></button></div>
         </aside>
       </div>
       <p className="architecture-explorer-note">Conceptual architecture · deployment boundaries, integrations and enforcement points must be validated for each environment.</p>
@@ -487,7 +510,7 @@ function NotFoundPage() {
 function Shell() {
   const location=useLocation();
   useEffect(()=>{window.scrollTo({top:0,behavior:"auto"});},[location.pathname]);
-  return <><Header/><main><div className="route-stage" key={location.pathname}><Routes>
+  return <><a className="skip-link" href="#main-content">Skip to content</a><Header/><main id="main-content" tabIndex="-1"><div className="route-stage" key={location.pathname}><Routes>
     <Route path="/" element={<HomePage/>}/>
     <Route path="/platform" element={<PlatformPage/>}/>
     <Route path="/architecture" element={<ArchitecturePage/>}/>
