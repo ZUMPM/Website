@@ -90,51 +90,59 @@ function SectionHeading({ eyebrow, title, children, align = "left" }) {
 }
 
 function HeroDashboard() {
-  const [tab, setTab] = useState("activity");
-  const [expanded, setExpanded] = useState(false);
-  const content = {
-    activity: { label:"Runtime decision", sub:"A requested action is evaluated before execution.", event:"export.customer_records", resource:"customer-data", decision:"Approval required", status:"REVIEW", reason:"Sensitive data · elevated scope · human review required" },
-    policies: { label:"Policy evaluation", sub:"A request is checked against the active policy set.", event:"customer-data.export", resource:"DATA-EGRESS / v3", decision:"Policy condition matched", status:"MATCHED", reason:"Data classification · purpose · delegated authority" },
-    identity: { label:"Agent identity", sub:"The action is linked to a specific identity and authority.", event:"finance-assistant", resource:"delegated: finance-ops", decision:"Identity resolved", status:"VERIFIED", reason:"Principal · session · granted scopes · expiry" }
+  const [tab,setTab]=useState("activity");
+  const [expanded,setExpanded]=useState(false);
+  const [activeTrace,setActiveTrace]=useState(2);
+  const content={
+    activity:{label:"Runtime decision",sub:"A requested action is evaluated before execution.",event:"export.customer_records",resource:"customer-data",decision:"Approval required",status:"REVIEW",reason:"Sensitive data · elevated scope · human review required"},
+    policies:{label:"Policy evaluation",sub:"A request is checked against the active policy set.",event:"customer-data.export",resource:"DATA-EGRESS / v3",decision:"Policy condition matched",status:"MATCHED",reason:"Data classification · purpose · delegated authority"},
+    identity:{label:"Agent identity",sub:"The action is linked to a specific identity and authority.",event:"finance-assistant",resource:"delegated: finance-ops",decision:"Identity resolved",status:"VERIFIED",reason:"Principal · session · granted scopes · expiry"}
   }[tab];
-  const trace = {
+  const trace={
     activity:[["Request","Received"],["Policy","Matched"],["Review","Pending"]],
     policies:[["Context","Resolved"],["Rules","Evaluated"],["Decision","Recorded"]],
     identity:[["Principal","Resolved"],["Scopes","Checked"],["Session","Verified"]]
   }[tab];
+  const traceDetails={
+    activity:[
+      ["Request received","The workflow requested an export of customer records.","request_id · workflow · requested action"],
+      ["Policy matched","The sample policy identified sensitive data and elevated delegated scope.","data-egress / v3 · classification · scope"],
+      ["Human review pending","The illustrative policy pauses the action for an authorised reviewer.","review queue · reviewer identity · approval state"]
+    ],
+    policies:[
+      ["Context resolved","The evaluator assembled principal, resource and purpose attributes.","principal · resource · purpose"],
+      ["Rules evaluated","The request was compared with the sample data-egress conditions.","policy version · rule identifiers · match result"],
+      ["Decision recorded","The example outcome and decision rationale were preserved.","decision id · outcome · evaluation timestamp"]
+    ],
+    identity:[
+      ["Principal resolved","The workflow was associated with a named agent identity.","principal id · owner · issuer"],
+      ["Scopes checked","Delegated permissions were compared with the requested action.","granted scopes · requested scope · resource"],
+      ["Session verified","The example session context and expiry were evaluated.","session id · issued at · expiry"]
+    ]
+  }[tab];
+  const detail=traceDetails[activeTrace];
+  function changeTab(id){setTab(id);setActiveTrace(2);setExpanded(false);}
   return <div className="hero-dashboard">
     <div className="dash-top"><div className="dash-brand"><span className="dash-mark"><ShieldCheck size={17}/></span><span>Control workspace</span></div><div className="dash-top-meta"><span className="dash-status"><i/> Example environment</span><span className="dash-avatar">CY</span></div></div>
     <div className="dash-tabs" role="tablist" aria-label="Control workspace views">
-      {[["activity","Activity"],["policies","Policies"],["identity","Identity"]].map(([id,label])=><button key={id} type="button" role="tab" aria-selected={tab===id} className={tab===id?"selected":""} onClick={()=>{setTab(id);setExpanded(false);}}>{label}</button>)}
+      {[["activity","Activity"],["policies","Policies"],["identity","Identity"]].map(([id,label])=><button key={id} type="button" role="tab" aria-selected={tab===id} className={tab===id?"selected":""} onClick={()=>changeTab(id)}>{label}</button>)}
     </div>
     <div className="dash-body">
       <div className="dash-heading"><div><span className="dash-kicker">CONTROL PLANE / EXAMPLE VIEW</span><h3>{content.label}</h3><p>{content.sub}</p></div><span className="dash-event-id">EVT-2048</span></div>
-      <div className="dash-identity-row">
-        <LogoMark slug={tab==="identity"?"openai":"anthropic"} size={36}/>
-        <div><b>{tab==="identity"?"finance-assistant":"Research workflow"}</b><span>{tab==="identity"?"Agent identity · delegated access":"Model request · tool-enabled session"}</span></div>
-        <span className="dash-verified"><CheckCircle2 size={13}/> IDENTIFIED</span>
-      </div>
-      <div className="dash-path">
-        <div><small>{tab==="identity"?"PRINCIPAL":"REQUESTED ACTION"}</small><b>{content.event}</b></div><ArrowRight size={16}/><div><small>{tab==="identity"?"AUTHORITY":"RESOURCE"}</small><b>{content.resource}</b></div>
-      </div>
-      <div className="dash-decision">
-        <div className="decision-top"><span className="decision-icon"><ShieldCheck size={16}/></span><div><small>POLICY OUTCOME</small><b>{content.decision}</b></div><span className={"decision-tag decision-tag-"+tab}>{content.status}</span></div>
-        <p>{content.reason}</p>
-        <div className="decision-progress"><span/></div>
-      </div>
+      <div className="dash-identity-row"><LogoMark slug={tab==="identity"?"openai":"anthropic"} size={36}/><div><b>{tab==="identity"?"finance-assistant":"Research workflow"}</b><span>{tab==="identity"?"Agent identity · delegated access":"Model request · tool-enabled session"}</span></div><span className="dash-verified"><CheckCircle2 size={13}/> IDENTIFIED</span></div>
+      <div className="dash-path"><div><small>{tab==="identity"?"PRINCIPAL":"REQUESTED ACTION"}</small><b>{content.event}</b></div><ArrowRight size={16}/><div><small>{tab==="identity"?"AUTHORITY":"RESOURCE"}</small><b>{content.resource}</b></div></div>
+      <div className="dash-decision"><div className="decision-top"><span className="decision-icon"><ShieldCheck size={16}/></span><div><small>POLICY OUTCOME</small><b>{content.decision}</b></div><span className={"decision-tag decision-tag-"+tab}>{content.status}</span></div><p>{content.reason}</p><div className="decision-progress"><span/></div></div>
       <div className="dash-trace" aria-label={"Illustrative "+tab+" execution trace"}>
         <div className="dash-trace-head"><span>{tab==="activity"?"EXECUTION TRACE":tab==="policies"?"POLICY TRACE":"IDENTITY TRACE"}</span><span>{trace.length} EVENTS</span></div>
-        <div className="dash-trace-steps">
-          {trace.map(([label,status],index)=><div key={label} className={index===2?"trace-current":"trace-complete"}><i/><b>{label}</b><small>{status}</small></div>)}
-        </div>
+        <div className="dash-trace-steps">{trace.map(([label,status],index)=><button key={label} type="button" aria-pressed={activeTrace===index} className={(index===2?"trace-current ":"")+(activeTrace===index?"trace-selected":"")} onClick={()=>{setActiveTrace(index);setExpanded(false);}}><i/><b>{label}</b><small>{status}</small></button>)}</div>
+        <div className="dash-trace-inspector" aria-live="polite"><div><span>STEP 0{activeTrace+1} / {tab.toUpperCase()}</span><b>{detail[0]}</b></div><p>{detail[1]}</p><small>{detail[2]}</small></div>
       </div>
-      <button className="dash-detail-toggle" type="button" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?"Hide evidence details":"View evidence details"}{expanded?<Minus size={15}/>:<Plus size={15}/>}</button>
-      {expanded && <div className="dash-evidence"><div><small>POLICY</small><b>data-egress / v3</b></div><div><small>IDENTITY</small><b>finance-assistant / 8f2a…</b></div><div><small>TRACE</small><b>Decision record captured</b></div></div>}
+      <button className="dash-detail-toggle" type="button" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?"Hide evidence details":"Inspect decision evidence"}{expanded?<Minus size={15}/>:<Plus size={15}/>}</button>
+      {expanded&&<div className="dash-evidence"><div><small>POLICY VERSION</small><b>{tab==="policies"?"DATA-EGRESS / v3":"data-egress / v3"}</b></div><div><small>IDENTITY CONTEXT</small><b>{tab==="identity"?"finance-assistant / 8f2a…":"finance-assistant / 8f2a…"}</b></div><div><small>SELECTED TRACE</small><b>{detail[2]}</b></div></div>}
     </div>
     <div className="dash-footer"><span><i/> Illustrative interface</span><span>Identity · Policy · Evidence</span></div>
   </div>;
 }
-
 function Hero() {
   return <section className="hero container">
     <div className="hero-copy">
