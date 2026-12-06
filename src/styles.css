@@ -143,6 +143,11 @@ h1 em,h2 em{font-style:normal;color:#5c7958}
 .logo-tile:hover .logo-open{opacity:1}
 .directory-empty{padding:35px;text-align:center;color:#899489;font-size:12px}
 .directory-more{text-align:center;padding:20px 0 4px}
+.directory-more-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
+.directory-show-all{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 16px;border:1px solid #dbe5d8;border-radius:8px;background:#f3f7f1;color:#3f603f;font-size:11px;font-weight:700;transition:background .18s,border-color .18s,transform .18s}
+.directory-show-all:hover{background:#eaf1e7;border-color:#b8cbb2;transform:translateY(-1px)}
+.directory-show-all svg{flex:none}
+.directory-panel[ id="provider-directory" ]{scroll-margin-top:96px}
 .directory-disclaimer{border-top:1px solid #edf1ec;margin:18px 0 0;padding-top:14px;color:#8a958a;font-size:10px;line-height:1.6}
 .problem-section{padding-top:65px;padding-bottom:90px}
 .section-topline{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:15px;border-bottom:1px solid var(--line)}
