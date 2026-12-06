@@ -87,99 +87,44 @@ function SectionHeading({ eyebrow, title, children, align = "left" }) {
 }
 
 
-function ParticleField() {
-  const canvasRef = useRef(null);
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const host = canvas?.parentElement;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !host || !ctx) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const palette = ["#087f70", "#0b9d83", "#4aa996", "#72b9a5", "#1d6d66"];
-    let width = 0, height = 0, frame = 0, raf = 0, pointer = { x: -1000, y: -1000, active: false };
-    const dots = Array.from({ length: 190 }, (_, index) => {
-      const layer = index < 95 ? 0 : index < 162 ? 1 : index < 181 ? 2 : 3;
-      const depth = [0.16, 0.46, 0.82, 1.08][layer];
-      return {
-        x: Math.random(), y: Math.random(),
-        vx: (Math.random() - 0.5) * (0.000035 + depth * 0.00012),
-        vy: (Math.random() - 0.5) * (0.000035 + depth * 0.00012),
-        r: (0.55 + Math.random() * 1.15) * (0.45 + depth * 1.2),
-        alpha: (0.16 + Math.random() * 0.3) * (0.65 + depth * 0.55),
-        blur: layer === 0 ? 2.8 : layer === 1 ? 1.5 : layer === 3 ? 5 : 0.35,
-        color: Math.random() < 0.34 ? palette[Math.floor(Math.random() * palette.length)] : "#648b83",
-        phase: Math.random() * Math.PI * 2,
-        layer
-      };
-    });
-    const resize = () => {
-      const rect = host.getBoundingClientRect();
-      width = Math.max(1, rect.width);
-      height = Math.max(1, rect.height);
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.7);
-      canvas.width = Math.round(width * ratio);
-      canvas.height = Math.round(height * ratio);
-      canvas.style.width = width + "px";
-      canvas.style.height = height + "px";
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      draw(false);
-    };
-    const draw = (move = true) => {
-      ctx.clearRect(0, 0, width, height);
-      frame += move ? 0.012 : 0;
-      for (const dot of dots) {
-        if (move) {
-          dot.x += dot.vx;
-          dot.y += dot.vy + Math.sin(frame + dot.phase) * 0.000018;
-          if (dot.x < -0.02) dot.x = 1.02;
-          if (dot.x > 1.02) dot.x = -0.02;
-          if (dot.y < -0.02) dot.y = 1.02;
-          if (dot.y > 1.02) dot.y = -0.02;
-        }
-        let x = dot.x * width, y = dot.y * height;
-        if (pointer.active && !reduceMotion.matches) {
-          const dx = x - pointer.x, dy = y - pointer.y, distance = Math.hypot(dx, dy);
-          if (distance < 115 && distance > 0.1) {
-            const push = (1 - distance / 115) * (3 + dot.layer * 5);
-            x += dx / distance * push;
-            y += dy / distance * push;
-          }
-        }
-        const twinkle = 0.88 + Math.sin(frame * 0.7 + dot.phase) * 0.12;
-        ctx.globalAlpha = dot.alpha * twinkle;
-        ctx.fillStyle = dot.color;
-        ctx.shadowColor = dot.color;
-        ctx.shadowBlur = dot.blur;
-        ctx.beginPath();
-        ctx.arc(x, y, dot.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      ctx.shadowBlur = 0;
-    };
-    const tick = () => {
-      draw(true);
-      raf = window.requestAnimationFrame(tick);
-    };
-    const onPointer = (event) => {
-      const rect = canvas.getBoundingClientRect();
-      pointer = { x: event.clientX - rect.left, y: event.clientY - rect.top, active: true };
-    };
-    const leave = () => { pointer.active = false; };
-    const observer = new ResizeObserver(resize);
-    observer.observe(host);
-    host.addEventListener("pointermove", onPointer, { passive: true });
-    host.addEventListener("pointerleave", leave);
-    resize();
-    if (!reduceMotion.matches) raf = window.requestAnimationFrame(tick);
-    return () => {
-      window.cancelAnimationFrame(raf);
-      observer.disconnect();
-      host.removeEventListener("pointermove", onPointer);
-      host.removeEventListener("pointerleave", leave);
-    };
-  }, []);
-  return <canvas ref={canvasRef} className="hero-particle-canvas" aria-hidden="true"/>;
+function DotPattern({ children, className = "", color, fade = "none", gap = 22, glow = 6, glowColor, interactive = true, radius = 140, seed = 0, size = 2, speed = 1 }) {
+  const spot = useRef(null);
+  const total = Math.max(0, Math.min(Math.round(glow), 16));
+  const lights = Array.from({ length: total }, (_, key) => ({
+    key,
+    phase: ((0.04 + (key * (total + 1)) / (3 * total)) % 1).toFixed(4),
+    u: ((0.5 + (key + seed * 16 + 1) * 0.7548776662) % 1) * 100,
+    v: ((0.5 + (key + seed * 16 + 1) * 0.569840291) % 1) * 100
+  }));
+  const pointerMove = (event) => {
+    if (!interactive || event.pointerType === "touch" || !spot.current) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    spot.current.style.setProperty("--dot-pattern-x", (event.clientX - rect.left) + "px");
+    spot.current.style.setProperty("--dot-pattern-y", (event.clientY - rect.top) + "px");
+    spot.current.dataset.pointer = spot.current.dataset.pointer ? "move" : "enter";
+  };
+  const pointerLeave = () => spot.current?.removeAttribute("data-pointer");
+  return <div className={"dot-pattern-root " + className} data-fade={fade} onPointerMove={pointerMove} onPointerLeave={pointerLeave}>
+    <div className="dot-pattern-layer" aria-hidden="true" style={{
+      "--dot-pattern-color": color || "rgba(8,127,112,.25)",
+      "--dot-pattern-glow": glowColor || "rgba(0,168,137,.9)",
+      "--dot-pattern-gap": gap + "px",
+      "--dot-pattern-size": size + "px",
+      "--dot-pattern-radius": radius + "px",
+      "--dot-pattern-speed": speed
+    }}>
+      <div className="dot-pattern-dots"/>
+      <div className="dot-pattern-lit">
+        {lights.map(light => <div className="dot-pattern-light" key={light.key} style={{
+          "--dot-pattern-phase": light.phase,
+          "--dot-pattern-u": light.u + "%",
+          "--dot-pattern-v": light.v + "%"
+        }}/>)}
+        {interactive && <div className="dot-pattern-glow" ref={spot}/>}
+      </div>
+    </div>
+    <div className="dot-pattern-content">{children}</div>
+  </div>;
 }
 
 function HeroControlVisual() {
@@ -190,7 +135,7 @@ function HeroControlVisual() {
     {className:"node-evidence",label:"EVIDENCE",detail:"What can be proven?",icon:FileCheck2}
   ];
   return <div className="hero-control-visual" role="img" aria-label="Conceptual CYBER control layer connecting identity, policy, inspection and evidence between AI systems and enterprise resources">
-    <ParticleField/>
+
     <div className="hero-visual-top"><span>CYBER / CONTROL ARCHITECTURE</span><span>01 — 04</span></div>
     <div className="hero-visual-stage">
       <div className="hero-orbit hero-orbit-outer"/><div className="hero-orbit hero-orbit-inner"/>
@@ -203,7 +148,7 @@ function HeroControlVisual() {
   </div>;
 }
 function Hero() {
-  return <section className="hero container">
+  return <DotPattern className="hero-dot-background" fade="bottom" color="rgba(8,127,112,.24)" glowColor="rgba(0,168,137,.92)" gap={24} size={2} glow={8} radius={150}>\n  <section className="hero container">
     <div className="hero-copy">
       <Eyebrow right="ENTERPRISE AI SECURITY">THE CONTROL LAYER FOR AI</Eyebrow>
       <h1>AI can act.<br/><em>Your business owns the outcome.</em></h1>
@@ -213,7 +158,7 @@ function Hero() {
       <div className="hero-proof"><span><ShieldCheck size={15}/> Model-agnostic architecture</span><span><LockKeyhole size={15}/> Enterprise control</span></div>
     </div>
     <div className="hero-visual"><HeroControlVisual/></div>
-  </section>;
+  </section>\n  </DotPattern>;
 }
 
 const groups = [
