@@ -304,32 +304,46 @@ function PolicyPlayground() {
   const [action,setAction]=useState("read");
   const [resource,setResource]=useState("internal");
   const [authority,setAuthority]=useState("scoped");
-  const needsReview=action==="admin" || (resource==="restricted" && action!=="read") || (authority==="elevated" && action!=="read");
-  const decision=authority==="expired"?"deny":needsReview?"review":"allow";
-  const reason=decision==="deny"?"The delegated authority is expired. The request should not proceed until a valid identity and permission scope are established.":decision==="review"?"The request crosses an elevated-operation, sensitive-resource or expanded-authority boundary. Route it through the organisation's defined approval and verification process.":"The sample request falls within the illustrative scoped-access rules. A real deployment must still validate identity, resource policy and the execution path.";
+  const [enforceExpiry,setEnforceExpiry]=useState(true);
+  const [reviewSensitive,setReviewSensitive]=useState(true);
+  const [blockAdmin,setBlockAdmin]=useState(true);
+  const expired=authority==="expired";
+  const adminBlocked=action==="admin"&&blockAdmin;
+  const exportRestricted=action==="export"&&resource==="restricted";
+  const sensitiveWrite=resource==="restricted"&&action!=="read";
+  const elevatedWrite=authority==="elevated"&&action!=="read";
+  const requiresReview=sensitiveWrite||elevatedWrite||action==="admin"||expired;
+  const decision=expired&&enforceExpiry?"deny":adminBlocked?"deny":requiresReview&&reviewSensitive?"review":exportRestricted?"review":"allow";
+  const reason=decision==="deny"?(expired&&enforceExpiry?"The session is expired and the configured session rule blocks further action.": "Administrative actions are blocked by the current sample ruleset."):decision==="review"?(expired?"The session is expired. The request is paused for identity revalidation.":exportRestricted?"The request exports restricted data and requires an additional approval boundary.":"The request crosses a sensitive-resource, elevated-authority or administrative boundary. Route it through the defined review process."):"The request passes the currently enabled example rules. A real deployment must still validate identity, resource policy and execution-path coverage.";
   const decisionLabels={allow:"Within sample policy",review:"Human review required",deny:"Request blocked"};
-  const decisionDescriptions={allow:"The example rules permit the request to continue.",review:"The example rules pause the request for an additional control.",deny:"The example rules reject the request before execution."};
+  const decisionDescriptions={allow:"The current example rules permit the request to continue.",review:"The current example rules pause the request for an additional control.",deny:"The current example rules reject the request before execution."};
+  const matchedRules=[expired?"SESSION / EXPIRED":"SESSION / VALID",resource==="restricted"?"RESOURCE / RESTRICTED":"RESOURCE / "+resource.toUpperCase(),action==="admin"?"ACTION / ADMINISTRATIVE": "ACTION / "+action.toUpperCase(),authority==="elevated"?"AUTHORITY / ELEVATED":"AUTHORITY / "+authority.toUpperCase()];
   return <section className="container policy-playground-section">
     <div className="policy-playground">
-      <div className="policy-playground-intro"><Eyebrow>INTERACTIVE POLICY WALKTHROUGH</Eyebrow><h2>Change the request.<br/><em>See the decision change.</em></h2><p>Adjust a few sample attributes to explore how identity authority, action type and resource sensitivity can influence a runtime policy outcome.</p><span className="policy-demo-label">ILLUSTRATIVE RULESET · NOT A LIVE POLICY ENGINE</span></div>
+      <div className="policy-playground-intro"><Eyebrow>INTERACTIVE POLICY WALKTHROUGH</Eyebrow><h2>Shape the rules.<br/><em>Inspect the outcome.</em></h2><p>Change the request context and the sample policy configuration. The result updates immediately, including the reason and matched attributes.</p><span className="policy-demo-label">LOCAL DEMONSTRATION · NO LIVE ENFORCEMENT</span></div>
       <div className="policy-playground-main">
         <div className="policy-inputs">
           <label>REQUESTED ACTION<select value={action} onChange={e=>setAction(e.target.value)}><option value="read">Read records</option><option value="write">Modify records</option><option value="export">Export records</option><option value="admin">Administrative change</option></select></label>
           <label>RESOURCE SENSITIVITY<select value={resource} onChange={e=>setResource(e.target.value)}><option value="public">Public</option><option value="internal">Internal</option><option value="restricted">Restricted</option></select></label>
           <label>DELEGATED AUTHORITY<select value={authority} onChange={e=>setAuthority(e.target.value)}><option value="scoped">Valid · task-scoped</option><option value="elevated">Elevated permission</option><option value="expired">Expired session</option></select></label>
         </div>
+        <div className="policy-rule-editor"><div className="policy-rule-editor-head"><b>POLICY CONFIGURATION</b><span>EDITABLE SAMPLE RULES</span></div>
+          <label className="policy-rule-toggle"><input type="checkbox" checked={enforceExpiry} onChange={e=>setEnforceExpiry(e.target.checked)}/><span><b>Enforce session expiry</b><small>Block requests made with an expired delegated session.</small></span></label>
+          <label className="policy-rule-toggle"><input type="checkbox" checked={reviewSensitive} onChange={e=>setReviewSensitive(e.target.checked)}/><span><b>Require review for sensitive actions</b><small>Pause restricted writes, elevated actions and administrative requests.</small></span></label>
+          <label className="policy-rule-toggle"><input type="checkbox" checked={blockAdmin} onChange={e=>setBlockAdmin(e.target.checked)}/><span><b>Block administrative actions</b><small>Reject administrative changes in this example environment.</small></span></label>
+        </div>
         <div className={"policy-result policy-result-"+decision} aria-live="polite">
           <div className="policy-result-top"><span>POLICY OUTCOME</span><span>EXAMPLE / 01</span></div>
           <div className="policy-result-state"><span className="policy-result-icon">{decision==="allow"?<CheckCircle2 size={21}/>:decision==="review"?<Eye size={21}/>:<LockKeyhole size={21}/>}</span><div><b>{decisionLabels[decision]}</b><small>{decisionDescriptions[decision]}</small></div></div>
           <p>{reason}</p>
+          <div className="policy-matched-rules"><span>MATCHED CONTEXT</span><div>{matchedRules.map(rule=><i key={rule}>{rule}</i>)}</div></div>
           <div className="policy-result-trace"><span><i/> Identity context</span><span><i/> Action and resource</span><span><i/> Policy outcome</span></div>
         </div>
       </div>
-      <p className="policy-playground-foot">This simplified demonstration is not a security assessment or a representation of deployed CYBER enforcement. Production decisions require explicit policies, verified integrations and environment-specific testing.</p>
+      <p className="policy-playground-foot">This is a local, illustrative ruleset—not a live policy engine, security assessment or representation of deployed CYBER enforcement. Production decisions require verified identity, explicit policies, integration coverage and environment-specific testing.</p>
     </div>
   </section>;
 }
-
 function PlatformPage() {
   return <><PageMeta title="Platform" description="Explore CYBER's model-agnostic approach to AI identity, runtime policy, inspection and evidence."/>
     <PageIntro eyebrow="PLATFORM" title={<>Control that follows<br/><em>every AI action.</em></>} text="A coordinated approach to discovery, identity, policy, runtime inspection and evidence—designed for enterprise environments where AI can affect real systems."/>
