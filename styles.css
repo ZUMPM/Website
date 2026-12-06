@@ -631,7 +631,7 @@ h3{font-size:1.18rem;line-height:1.25;letter-spacing:-.045em}
 :root[data-theme="dark"]{color-scheme:dark;--paper:#0b100d;--surface:#111a14;--surface-soft:#152119;--surface-tint:#1b2a1e;--ink:#edf3e9;--ink-soft:#d5dfd0;--muted:#a4b19f;--quiet:#849380;--line:#2a392d;--line-strong:#3b4d3c;--header-bg:rgba(11,16,13,.94);--header-bg-solid:rgba(11,16,13,.98);--grid-line:rgba(190,220,170,.055);--card-wash:rgba(255,255,255,.035);--shadow-card:0 12px 32px rgba(0,0,0,.20);--shadow-lift:0 18px 44px rgba(0,0,0,.30)}
 html{color-scheme:light;scroll-behavior:auto}
 html[data-theme="dark"]{color-scheme:dark}
-body{background-color:var(--paper);color:var(--ink);background-image:linear-gradient(90deg,transparent calc(var(--gutter) - 1px),var(--line) var(--gutter),transparent calc(var(--gutter) + 1px)),linear-gradient(90deg,transparent calc(50% - var(--content)/2 - 1px),var(--line) calc(50% - var(--content)/2),transparent calc(50% - var(--content)/2 + 1px)),linear-gradient(90deg,transparent calc(50% + var(--content)/2 - 1px),var(--line) calc(50% + var(--content)/2),transparent calc(50% + var(--content)/2 + 1px)),linear-gradient(90deg,transparent calc(100% - var(--gutter) - 1px),var(--line) calc(100% - var(--gutter)),transparent calc(100% - var(--gutter) + 1px));background-attachment:fixed;transition:background-color .18s ease,color .18s ease}
+body{background-color:var(--paper);color:var(--ink);background-image:linear-gradient(90deg,transparent calc(50% - 620px - 1px),var(--line) calc(50% - 620px),transparent calc(50% - 620px + 1px)),linear-gradient(90deg,transparent calc(50% + 620px - 1px),var(--line) calc(50% + 620px),transparent calc(50% + 620px + 1px));background-attachment:fixed;transition:background-color .18s ease,color .18s ease}
 .site-header,.site-header.is-scrolled{background:var(--header-bg);border-color:var(--line)}
 .site-header.is-scrolled{background:var(--header-bg-solid)}
 .primary-nav a,.nav-login{color:var(--muted)}
@@ -654,11 +654,11 @@ h2{font-size:clamp(2rem,3.5vw,3.55rem);line-height:1.08;letter-spacing:-.065em}
 .closing-content h2{font-size:clamp(3rem,5.5vw,5.1rem)}
 /* Restore the clean inline arrow; remove the old divided side-tab treatment */
 .button{position:relative;isolation:isolate;overflow:hidden;min-height:48px;padding:0 19px;gap:18px;border-radius:4px}
-.button>span[aria-hidden=true]{width:auto;height:auto;margin:0;display:inline-block;border:0!important;background:transparent!important;font-size:15px;transition:transform .22s var(--ease)}
+.button>span[aria-hidden=true]{position:relative;z-index:1;width:auto;height:auto;margin:0;display:inline-block;border:0!important;background:transparent!important;font-size:15px;transition:transform .22s var(--ease)}
 .button-small{min-height:38px;padding-inline:15px;gap:12px}
 .button-small>span[aria-hidden=true]{width:auto;height:auto}
 .button:hover>span[aria-hidden=true]{transform:translate(3px,-1px)}
-.button:before{content:"";position:absolute;z-index:-1;inset:-1px;pointer-events:none;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.04) 35%,rgba(255,255,255,.34) 48%,rgba(255,255,255,.08) 58%,transparent 72%);transform:translateX(-130%);transition:transform .72s cubic-bezier(.2,.65,.2,1)}
+.button:before{content:"";position:absolute;z-index:0;inset:-1px;pointer-events:none;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.04) 35%,rgba(255,255,255,.34) 48%,rgba(255,255,255,.08) 58%,transparent 72%);transform:translateX(-130%);transition:transform .72s cubic-bezier(.2,.65,.2,1)}
 .button:hover:before,.button:focus-visible:before{transform:translateX(130%)}
 .button-dark:hover{background:#243426;border-color:#243426;box-shadow:0 9px 24px rgba(16,29,14,.14)}
 .button-lime:hover{background:#d5f88a;border-color:#c8ee7c;box-shadow:0 9px 24px rgba(122,157,61,.18)}
@@ -706,3 +706,5 @@ h2{font-size:clamp(2rem,3.5vw,3.55rem);line-height:1.08;letter-spacing:-.065em}
 :root[data-theme="dark"] .button-lime{color:#152011}
 @media(max-width:760px){.theme-toggle{width:32px;height:32px;position:relative;z-index:102;margin-left:0}.site-header>.theme-toggle{order:3}.menu-toggle{order:2;margin-left:auto}.primary-nav{order:4}}
 @media(prefers-reduced-motion:reduce){body{transition:none}.button:before{transition:none}.button,.theme-toggle{transition:none}}
+
+@media(max-width:1280px){body{background-image:linear-gradient(90deg,transparent calc(var(--gutter) - 1px),var(--line) var(--gutter),transparent calc(var(--gutter) + 1px)),linear-gradient(90deg,transparent calc(100% - var(--gutter) - 1px),var(--line) calc(100% - var(--gutter)),transparent calc(100% - var(--gutter) + 1px))}}
