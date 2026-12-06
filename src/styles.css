@@ -983,3 +983,13 @@ h1 em,h2 em,.hero h1 em{color:#008f79}
  .incident-track{scroll-behavior:auto}
  .incident-track .incident-card,.incident-track-controls button{transition:none}
 }
+
+
+/* CYBER hero particle field — layered teal pigment, quiet depth, reduced-motion safe */
+.hero-control-visual{isolation:isolate}
+.hero-particle-canvas{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;pointer-events:none;opacity:.82}
+.hero-control-visual:before{z-index:0;opacity:.17}
+.hero-visual-top,.hero-visual-stage,.hero-visual-bottom,.hero-visual-note{z-index:2}
+.hero-orbit-glow{background:radial-gradient(circle,rgba(158,218,202,.36),rgba(219,244,235,.12) 62%,transparent 72%)}
+.hero-core{background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.96) 0,rgba(248,252,249,.93) 66%,rgba(225,246,239,.9) 100%);backdrop-filter:blur(4px)}
+@media(prefers-reduced-motion:reduce){.hero-control-visual{animation:none}.hero-orbit-outer{animation:none}}
