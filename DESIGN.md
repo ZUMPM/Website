@@ -90,7 +90,7 @@ Use short, precise transitions (160–280ms) for controls and hover states. Use 
 
 ## Components
 
-- **Primary CTA:** 52px minimum height, compact 5px radius, deep-ink surface, subtle inset highlight and soft directional arrow capsule. Hover lifts by 2px; active returns to baseline.
+- **Primary CTA:** 52px minimum height, compact 5px radius, deep-ink surface, subtle inset highlight and soft directional arrow capsule. Hover uses a restrained shimmer sweep and slight inline-arrow movement; active returns to baseline.
 - **Secondary action:** editorial text link with a circular arrow affordance; hover increases the gap and moves the arrow slightly.
 - **Navigation:** translucent warm canvas, fine bottom rule, active underline, strong mobile sheet with full-width link targets.
 - **Eyebrow:** uppercase DM Mono, 7–8px, generous tracking, muted tone and short signal rule.
@@ -119,7 +119,7 @@ The stylesheet has been consolidated into one component system. These are the im
 - **Primary button:** solid forest-ink fill, 54px control height, 5px radius, strong readable label and one integrated trailing arrow area separated by a fine rule.
 - **Compact primary button:** same construction at 42px for the global header.
 - **Secondary action:** plain editorial link with a small outlined arrow circle. Do not style it like a second primary button.
-- Do not add pseudo-element arrows, duplicate arrow circles, shimmer sweeps or additional decorative button layers.
+- Keep one inline arrow treatment. Avoid side-tab arrows, duplicate arrow circles, persistent glow or large decorative button layers.
 
 ### Reading and content surfaces
 - Primary narrative copy is 14–17px with comfortable 1.7–1.85 line-height.
