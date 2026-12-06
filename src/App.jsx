@@ -510,7 +510,7 @@ function NotFoundPage() {
 function Shell() {
   const location=useLocation();
   useEffect(()=>{window.scrollTo({top:0,behavior:"auto"});},[location.pathname]);
-  return <><Header/><main><div className="route-stage" key={location.pathname}><Routes>
+  return <><a className="skip-link" href="#main-content">Skip to content</a><Header/><main id="main-content" tabIndex="-1"><div className="route-stage" key={location.pathname}><Routes>
     <Route path="/" element={<HomePage/>}/>
     <Route path="/platform" element={<PlatformPage/>}/>
     <Route path="/architecture" element={<ArchitecturePage/>}/>
