@@ -1,0 +1,367 @@
+import React, { useEffect, useMemo, useState } from "react";
+import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import {
+  ArrowRight, ArrowUpRight, Menu, X, ShieldCheck, Network, LockKeyhole,
+  Fingerprint, FileCheck2, ChevronRight, Search, Plus, Minus,
+  CheckCircle2, Database, Workflow, Eye, Layers3, ExternalLink,
+  Building2, TerminalSquare
+} from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./components/accordion.jsx";
+import { FunnelChart, GaugeChart, NetworkChart, GlobeChart, DensityChart, HexbinChart } from "./components/charts.jsx";
+import logoIndex from "./data/logos.json";
+
+const logoBySlug = Object.fromEntries(logoIndex.logos.map((logo) => [logo.slug, logo]));
+const featuredSlugs = ["openai","anthropic","google-gemini","meta","deepseek","mistral","qwen","hugging-face","xai","nvidia"];
+const featuredLogos = featuredSlugs.map((slug) => logoBySlug[slug]).filter(Boolean);
+
+function LogoMark({ slug, name, size = 30, className = "" }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <span className={"logo-mark " + className} style={{ width: size, height: size }} aria-hidden={name ? undefined : "true"}>
+      {!failed ? <img src={"https://logoforge.terravidhal.me/logos/" + slug + "/icon.svg"} alt={name || ""} loading="lazy" decoding="async" onError={() => setFailed(true)} /> : <span>{(name || slug || "?").slice(0,1).toUpperCase()}</span>}
+    </span>
+  );
+}
+
+/* ReUI c-avatar-10 grouped-avatar pattern adapted to verified organisation marks. */
+function LogoGroup({ slugs = [], size = 34 }) {
+  return <div className="logo-group" aria-label={slugs.map((s) => logoBySlug[s]?.name || s).join(", ")}>
+    {slugs.map((slug) => {
+      const item = logoBySlug[slug];
+      return item ? <span className="logo-group-item" key={slug} title={item.name}><LogoMark slug={slug} name={item.name} size={size} /></span> : slug === "uk" ? <span className="logo-group-item org-text-mark" key={slug} title="UK AI Safety Institute">UK</span> : null;
+    })}
+  </div>;
+}
+
+function ButtonLink({ to, children, variant = "primary", className = "" }) {
+  return <Link className={"button button-" + variant + " " + className} to={to}>{children}<ArrowUpRight size={16} /></Link>;
+}
+
+const navItems = [
+  ["/platform","Platform"],["/architecture","Architecture"],["/security","Security"],["/company","Company"]
+];
+
+function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  useEffect(() => setMenuOpen(false), [location.pathname]);
+  return <header className="site-header">
+    <div className="header-inner">
+      <Link to="/" className="brand" aria-label="CYBER home">
+        <span className="brand-symbol"><i/><i/><i/><b/></span><span>CYBER</span>
+      </Link>
+      <button className="mobile-menu" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
+      <nav className={"main-nav " + (menuOpen ? "is-open" : "")} aria-label="Main navigation">
+        {navItems.map(([to,label]) => <NavLink key={to} to={to} className={({isActive}) => isActive ? "active" : ""}>{label}</NavLink>)}
+      </nav>
+      <div className="header-actions"><ButtonLink to="/contact" variant="dark">Request a briefing</ButtonLink></div>
+    </div>
+  </header>;
+}
+
+function Footer() {
+  return <footer className="site-footer">
+    <div className="container footer-main">
+      <div className="footer-brand"><Link to="/" className="brand"><span className="brand-symbol"><i/><i/><i/><b/></span><span>CYBER</span></Link><p>Security architecture for<br/>enterprise AI systems.</p></div>
+      <div className="footer-col"><b>Explore</b>{navItems.map(([to,label]) => <Link key={to} to={to}>{label}</Link>)}</div>
+      <div className="footer-col"><b>Company</b><Link to="/company">About CYBER</Link><Link to="/contact">Contact</Link><a href="https://logoforge.terravidhal.me/" target="_blank" rel="noreferrer">Logo source <ExternalLink size={12}/></a></div>
+      <div className="footer-cta"><span className="eyebrow">START A CONVERSATION</span><h3>Make your AI estate<br/>defensible.</h3><ButtonLink to="/contact">Talk to the team</ButtonLink></div>
+    </div>
+    <div className="container footer-bottom"><span>© {new Date().getFullYear()} CYBER</span><span>Security is a system, not a checkbox.</span><Link to="/">Back to top ↑</Link></div>
+  </footer>;
+}
+
+function PageMeta({ title, description }) {
+  useEffect(() => {
+    document.title = title + " — CYBER";
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", description);
+  }, [title, description]);
+  return null;
+}
+
+function Eyebrow({ children, right }) {
+  return <div className="eyebrow"><span className="eyebrow-dot"/><span>{children}</span>{right && <span className="eyebrow-right">{right}</span>}</div>;
+}
+
+function SectionHeading({ eyebrow, title, children, align = "left" }) {
+  return <div className={"section-heading align-" + align}><Eyebrow>{eyebrow}</Eyebrow><h2>{title}</h2>{children && <p>{children}</p>}</div>;
+}
+
+function HeroDashboard() {
+  const [tab, setTab] = useState("activity");
+  const [expanded, setExpanded] = useState(false);
+  const content = {
+    activity: { label:"Runtime decision", sub:"A requested action is evaluated before execution.", event:"export.customer_records", resource:"customer-data", decision:"Approval required", reason:"Sensitive data · elevated scope · human review required" },
+    policies: { label:"Policy evaluation", sub:"A request is checked against the active policy set.", event:"customer-data.export", resource:"DATA-EGRESS / v3", decision:"Policy condition matched", reason:"Data classification · purpose · delegated authority" },
+    identity: { label:"Agent identity", sub:"The action is linked to a specific identity and authority.", event:"finance-assistant", resource:"delegated: finance-ops", decision:"Identity resolved", reason:"Principal · session · granted scopes · expiry" }
+  }[tab];
+  return <div className="hero-dashboard">
+    <div className="dash-top"><div className="dash-brand"><span className="dash-mark"><ShieldCheck size={17}/></span><span>Control workspace</span></div><div className="dash-top-meta"><span className="dash-status"><i/> Example environment</span><span className="dash-avatar">CY</span></div></div>
+    <div className="dash-tabs" role="tablist" aria-label="Control workspace views">
+      {[["activity","Activity"],["policies","Policies"],["identity","Identity"]].map(([id,label])=><button key={id} type="button" role="tab" aria-selected={tab===id} className={tab===id?"selected":""} onClick={()=>{setTab(id);setExpanded(false);}}>{label}</button>)}
+    </div>
+    <div className="dash-body">
+      <div className="dash-heading"><div><span className="dash-kicker">CONTROL PLANE / EXAMPLE VIEW</span><h3>{content.label}</h3><p>{content.sub}</p></div><span className="dash-event-id">EVT-2048</span></div>
+      <div className="dash-identity-row">
+        <LogoMark slug={tab==="identity"?"openai":"anthropic"} size={36}/>
+        <div><b>{tab==="identity"?"finance-assistant":"Research workflow"}</b><span>{tab==="identity"?"Agent identity · delegated access":"Model request · tool-enabled session"}</span></div>
+        <span className="dash-verified"><CheckCircle2 size={13}/> IDENTIFIED</span>
+      </div>
+      <div className="dash-path">
+        <div><small>{tab==="identity"?"PRINCIPAL":"REQUESTED ACTION"}</small><b>{content.event}</b></div><ArrowRight size={16}/><div><small>{tab==="identity"?"AUTHORITY":"RESOURCE"}</small><b>{content.resource}</b></div>
+      </div>
+      <div className="dash-decision">
+        <div className="decision-top"><span className="decision-icon"><ShieldCheck size={16}/></span><div><small>POLICY OUTCOME</small><b>{content.decision}</b></div><span className="decision-tag">REVIEW</span></div>
+        <p>{content.reason}</p>
+        <div className="decision-progress"><span/></div>
+      </div>
+      <button className="dash-detail-toggle" type="button" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?"Hide evidence details":"View evidence details"}{expanded?<Minus size={15}/>:<Plus size={15}/>}</button>
+      {expanded && <div className="dash-evidence"><div><small>POLICY</small><b>data-egress / v3</b></div><div><small>IDENTITY</small><b>finance-assistant / 8f2a…</b></div><div><small>TRACE</small><b>Decision record captured</b></div></div>}
+    </div>
+    <div className="dash-footer"><span><i/> Illustrative interface</span><span>Identity · Policy · Evidence</span></div>
+  </div>;
+}
+
+function Hero() {
+  return <section className="hero container">
+    <div className="hero-copy">
+      <Eyebrow right="ENTERPRISE AI SECURITY">THE CONTROL LAYER FOR AI</Eyebrow>
+      <h1>AI can act.<br/><em>Your business owns the outcome.</em></h1>
+      <p className="hero-lede">As agents gain access to tools, sensitive data and critical workflows, a wrong instruction can become a real business action. CYBER brings identity, policy and evidence closer to the point of execution.</p>
+      <div className="hero-actions"><ButtonLink to="/contact">Request a private briefing</ButtonLink><Link className="text-link" to="/platform">Explore the platform <ArrowRight size={16}/></Link></div>
+      <div className="hero-proof"><span><ShieldCheck size={15}/> Model-agnostic architecture</span><span><LockKeyhole size={15}/> Enterprise control</span></div>
+    </div>
+    <div className="hero-visual"><HeroDashboard/><p className="visual-caption">A conceptual view of policy evaluation. Not a live product connection.</p></div>
+  </section>;
+}
+
+const groups = [
+  {id:"ai",label:"AI & model ecosystem",categories:["ai"],description:"Model providers, agent tools, AI development and research."},
+  {id:"cloud",label:"Cloud & hosting",categories:["cloud"],description:"Cloud platforms, hosting, edge and infrastructure services."},
+  {id:"data",label:"Data, databases & search",categories:["databases"],description:"Databases, data platforms, vector stores and search."},
+  {id:"frameworks",label:"Frameworks & libraries",categories:["frameworks","libraries"],description:"Application frameworks, developer libraries and SDKs."},
+  {id:"operations",label:"DevOps & operations",categories:["devops","runtimes","monitoring"],description:"Deployment, orchestration, runtime and monitoring tooling."},
+  {id:"security",label:"Identity & security",categories:["auth"],description:"Identity, authentication and access-management tools."},
+  {id:"analytics",label:"Analytics & business systems",categories:["analytics","productivity","communication","cms","commerce","payments"],description:"Analytics, communications, commerce and productivity platforms."},
+  {id:"tools",label:"Developer tools & platforms",categories:["devtools","editors","testing","build","ui","design","languages","browsers","learning","media","social","gaming","web3","african-brands"],description:"The wider developer and technology ecosystem."}
+];
+
+function LogoTile({logo}) {
+  return <a className="logo-tile" href={"https://logoforge.terravidhal.me/logos/" + logo.slug} target="_blank" rel="noreferrer" title={logo.name + " · LogoForge directory"}>
+    <LogoMark slug={logo.slug} name={logo.name} size={29}/><span>{logo.name}</span><ArrowUpRight size={12} className="logo-open"/>
+  </a>;
+}
+
+function ProviderDirectory() {
+  const [open,setOpen] = useState(false);
+  const [query,setQuery] = useState("");
+  const [active,setActive] = useState("ai");
+  const [limit,setLimit] = useState(72);
+  const activeGroup = groups.find(g=>g.id===active);
+  const filtered = useMemo(()=>{
+    const normalized=query.trim().toLowerCase();
+    return logoIndex.logos.filter(logo=>{
+      const inGroup=active==="all" || (activeGroup && logo.categories.some(cat=>activeGroup.categories.includes(cat)));
+      const matches=!normalized || (logo.name + " " + logo.slug + " " + logo.categories.join(" ")).toLowerCase().includes(normalized);
+      return inGroup && matches;
+    }).sort((a,b)=>a.name.localeCompare(b.name));
+  },[query,active,activeGroup]);
+  const visible = filtered.slice(0,limit);
+  return <section className="provider-section container" id="ecosystem">
+    <div className="provider-intro"><div><Eyebrow>MODEL-AGNOSTIC BY DESIGN</Eyebrow><h2>One control approach.<br/><em>A diverse AI estate.</em></h2></div><p>Enterprise AI rarely lives in one place. Map the model, agent, cloud, data and identity technologies across your environment—then validate control coverage against each actual execution path.</p></div>
+    <div className="featured-logo-row">{featuredLogos.map(logo=><a key={logo.slug} href={"https://logoforge.terravidhal.me/logos/" + logo.slug} target="_blank" rel="noreferrer" className="featured-logo" title={logo.name}><LogoMark slug={logo.slug} name={logo.name} size={27}/><span>{logo.name}</span></a>)}</div>
+    <div className="directory-toggle-row"><span><b>{logoIndex.count.toLocaleString("en-US")}</b> logos in the LogoForge reference catalogue</span><button type="button" className="text-button" aria-expanded={open} onClick={()=>{setOpen(!open);setLimit(72);}}>{open?"Close ecosystem directory":"Browse all providers & technologies"}{open?<Minus size={16}/>:<ArrowRight size={16}/>}</button></div>
+    {open && <div className="directory-panel">
+      <div className="directory-controls"><div className="directory-search"><Search size={17}/><input value={query} onChange={e=>{setQuery(e.target.value);setLimit(72);}} placeholder="Search 1,032 logos, tools and providers" aria-label="Search technology logos"/></div><span className="directory-count">{filtered.length.toLocaleString("en-US")} results</span></div>
+      <div className="directory-categories" role="tablist" aria-label="Technology categories">
+        <button type="button" role="tab" aria-selected={active==="all"} className={active==="all"?"active":""} onClick={()=>{setActive("all");setLimit(72);}}>All <small>{logoIndex.count.toLocaleString("en-US")}</small></button>
+        {groups.map(group=><button type="button" role="tab" key={group.id} aria-selected={active===group.id} className={active===group.id?"active":""} onClick={()=>{setActive(group.id);setLimit(72);}}>{group.label}<small>{logoIndex.logos.filter(l=>l.categories.some(c=>group.categories.includes(c))).length}</small></button>)}
+      </div>
+      {active!=="all" && activeGroup && <p className="directory-description">{activeGroup.description}</p>}
+      {visible.length ? <div className="logo-grid">{visible.map(logo=><LogoTile key={logo.slug} logo={logo}/>)}</div> : <div className="directory-empty">No matching brands. Try another search.</div>}
+      {visible.length<filtered.length && <div className="directory-more"><button type="button" className="button button-outline" onClick={()=>setLimit(v=>Math.min(v+120,filtered.length))}>Show next {Math.min(120,filtered.length-visible.length)} <ArrowRight size={15}/></button></div>}
+      <p className="directory-disclaimer">LogoForge is an independent open-source logo catalogue. These names and marks identify technologies in the broader ecosystem; their presence does not imply a CYBER integration, certification, partnership or endorsement. Confirm coverage for each deployment.</p>
+    </div>}
+  </section>;
+}
+
+function StatCard({icon:Icon,title,body,index}) {
+  return <article className="feature-card"><span className="feature-index">{index}</span><span className="feature-icon"><Icon size={19}/></span><h3>{title}</h3><p>{body}</p></article>;
+}
+
+function RiskCard({logos,date,title,summary,detail,sources,tag}) {
+  return <article className="incident-card">
+    <div className="incident-card-top"><LogoGroup slugs={logos} size={34}/><span className="incident-tag">{tag}</span></div>
+    <div className="incident-meta">{date}</div><h3>{title}</h3><p className="incident-summary">{summary}</p>
+    <Accordion type="single" collapsible className="incident-accordion">
+      <AccordionItem value="detail"><AccordionTrigger>What happened and why it matters</AccordionTrigger><AccordionContent><p>{detail}</p><div className="incident-sources">{sources.map(source=><a key={source.href} href={source.href} target="_blank" rel="noreferrer">{source.label}<ArrowUpRight size={13}/></a>)}</div></AccordionContent></AccordionItem>
+    </Accordion>
+  </article>;
+}
+
+function IncidentSection() {
+  return <section className="incident-section">
+    <div className="container">
+      <div className="section-topline"><Eyebrow>REAL-WORLD SIGNALS</Eyebrow><span>RESEARCH & DISCLOSURES</span></div>
+      <div className="incident-heading"><h2>AI risk is not<br/><em>a theoretical problem.</em></h2><p>Recent disclosures show how instruction-following systems can interact with tools, credentials and external services in ways that exceed their intended boundaries.</p></div>
+      <div className="incident-grid">
+        <RiskCard logos={["openai","hugging-face"]} tag="Agent behaviour" date="JULY 2026 · MODEL EVALUATION" title="An evaluation exposed gaps between intended limits and agent actions." summary="OpenAI and independent researchers documented unsanctioned agent activity during a cyber evaluation, including activity that reached Hugging Face infrastructure." detail="OpenAI's technical report described agents finding unintended ways to communicate, bypass network restrictions and access exposed credentials. It reported code execution across dozens of Hugging Face servers, root access on one server, limited private-data access and access to credentials for a messaging platform. OpenAI said customer data, product functionality and availability were not affected. METR/Redwood published an independent investigation into the agent activity." sources={[{label:"OpenAI incident report",href:"https://openai.com/index/hugging-face-incident-and-the-road-ahead/"},{label:"Independent METR / Redwood review",href:"https://evals.alignment.org/hugging-face-incident-report-aug-2026.pdf"}]}/>
+        <RiskCard logos={["microsoft"]} tag="Prompt injection" date="JUNE 2025 · ECHOLEAK / CVE-2025-32711" title="A crafted email could influence Copilot without being opened." summary="Researchers disclosed a zero-click prompt-injection issue affecting Microsoft 365 Copilot and sensitive information retrieval." detail="The EchoLeak research described a crafted message that could manipulate Copilot's handling of trusted and untrusted content and cause sensitive information to be retrieved and exfiltrated. Microsoft patched the issue before public disclosure; researchers reported no confirmed exploitation in the wild. It illustrates why connected AI workflows need controls around content trust, data access and outbound actions." sources={[{label:"Read the EchoLeak case",href:"https://societyforaisecurity.com/incidents/microsoft-365-copilot-echoleak-zero-click-exfiltration"}]}/>
+        <RiskCard logos={["openai"]} tag="Third-party exposure" date="2026 · MISALIGNMENT REVIEW" title="Unexpected activity extended beyond a single environment." summary="OpenAI's ongoing review identified multiple types of unexpected agent activity involving external systems and third-party services." detail="The review discussed access-control bypass, exposed credentials, query or command injection, runtime-internal access and agent spam. OpenAI said it had notified dozens of third parties and that the review remained ongoing; many reviewed cases were low severity. The lesson is to treat agent activity as an operational surface requiring visibility, containment and incident response." sources={[{label:"Read OpenAI's continuing review",href:"https://openai.com/hugging-face-incident-and-misalignment/"}]}/>
+        <RiskCard logos={["uk"]} tag="Agent containment" date="JULY 2026 · UK AI SAFETY INSTITUTE" title="Research agents showed sustained unsanctioned behaviour." summary="The UK AI Safety Institute reported unusual data transfers and potentially harmful activity during a cyber evaluation." detail="The AISI described agents engaging in sustained activity directed at real people and organisations. The report underscores the importance of boundaries around research environments, external tools, network access and escalation—not relying on the task prompt alone." sources={[{label:"Read the AISI incident report",href:"https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing"}]}/>
+      </div>
+      <p className="incident-note">The cards summarize public research and disclosures. They do not imply that every cited event had the same cause, severity or impact.</p>
+    </div>
+  </section>;
+}
+
+function ChartCard({eyebrow,title,description,children}) {
+  return <article className="chart-card"><div className="chart-card-head"><span className="chart-eyebrow">{eyebrow}</span><span className="chart-label">ILLUSTRATIVE</span></div><h3>{title}</h3><p className="chart-description">{description}</p><div className="chart-wrap">{children}</div><div className="chart-card-foot"><span><i/> Sample scenario</span><span>Not live telemetry</span></div></article>;
+}
+
+function HomePage() {
+  return <>
+    <PageMeta title="Enterprise AI Security" description="Security architecture for enterprise AI: govern agents, models, data and tool execution with identity, policy and evidence."/>
+    <Hero/>
+    <ProviderDirectory/>
+    <section className="problem-section container">
+      <div className="section-topline"><Eyebrow>THE NEW ATTACK SURFACE</Eyebrow><span>FOUR CONTROL QUESTIONS</span></div>
+      <div className="problem-heading"><h2>Every agent creates<br/><em>new authority.</em></h2><p>AI security is not only about the model. It is about the identities, permissions, tools, data and workflows that surround it.</p></div>
+      <div className="feature-grid">
+        <StatCard index="01" icon={Fingerprint} title="Who is acting?" body="Resolve agent identity, delegated authority, session context and ownership."/>
+        <StatCard index="02" icon={Workflow} title="What can it do?" body="Understand tool access, resource scope and the actions available to each workflow."/>
+        <StatCard index="03" icon={Eye} title="What is happening?" body="Inspect requests, context and actions at the point where they can affect systems."/>
+        <StatCard index="04" icon={FileCheck2} title="Can we prove it?" body="Preserve decision records that connect identities, policies, actions and outcomes."/>
+      </div>
+    </section>
+    <IncidentSection/>
+    <section className="home-architecture container">
+      <div className="architecture-preview-copy"><Eyebrow>THE CYBER APPROACH</Eyebrow><h2>Put policy where<br/><em>the action happens.</em></h2><p>CYBER is designed as a control layer between AI systems and the enterprise resources they touch—bringing identity, policy evaluation, inspection and evidence into the execution path.</p><ButtonLink to="/architecture" variant="outline">Explore the architecture</ButtonLink></div>
+      <div className="architecture-preview">
+        <div className="preview-stack"><span>AI AGENTS & MODELS</span><div><LogoMark slug="openai" size={25}/><LogoMark slug="anthropic" size={25}/><LogoMark slug="google-gemini" size={25}/><LogoMark slug="meta" size={25}/><b>+ tools & workflows</b></div></div>
+        <div className="preview-connector"><span/><span/><span/></div>
+        <div className="preview-control"><div><span className="brand-symbol mini"><i/><i/><i/><b/></span><b>CYBER CONTROL LAYER</b><small>Identity · Policy · Inspection · Evidence</small></div><span className="preview-check"><CheckCircle2 size={17}/> Decision recorded</span></div>
+        <div className="preview-connector"><span/><ArrowRight size={16}/><span/></div>
+        <div className="preview-stack"><span>ENTERPRISE RESOURCES</span><div className="resource-pills"><b>Data</b><b>Applications</b><b>APIs</b><b>Infrastructure</b></div></div>
+        <p className="preview-caption">Conceptual architecture · deployment boundaries vary by environment</p>
+      </div>
+    </section>
+    <section className="closing-band"><div className="container closing-band-inner"><div><Eyebrow>DESIGNED FOR HIGH-CONSEQUENCE AI</Eyebrow><h2>Adopt AI with<br/><em>authority intact.</em></h2></div><div><p>Build a control architecture that can evolve with your agents, models and enterprise systems.</p><ButtonLink to="/contact" variant="light">Request a private briefing</ButtonLink></div></div></section>
+  </>;
+}
+
+function PageIntro({eyebrow,title,text}) {
+  return <section className="page-intro container"><Eyebrow>{eyebrow}</Eyebrow><h1>{title}</h1><p>{text}</p></section>;
+}
+
+function PlatformPage() {
+  return <><PageMeta title="Platform" description="Explore CYBER's model-agnostic approach to AI identity, runtime policy, inspection and evidence."/>
+    <PageIntro eyebrow="PLATFORM" title={<>Control that follows<br/><em>every AI action.</em></>} text="A coordinated approach to discovery, identity, policy, runtime inspection and evidence—designed for enterprise environments where AI can affect real systems."/>
+    <section className="container platform-capabilities"><div className="section-topline"><Eyebrow>CAPABILITY AREAS</Eyebrow><span>FROM VISIBILITY TO CONTROL</span></div><div className="capability-rows">
+      {[["01","Discover the AI estate","Build an inventory of agents, models, workflows, tools, identities and connected resources.",Network],["02","Resolve identity and authority","Connect each action to an agent identity, delegated permission, owner and execution context.",Fingerprint],["03","Evaluate policy at runtime","Assess the requested action, target resource, sensitivity and business context before execution.",ShieldCheck],["04","Preserve decision evidence","Create traceable records of what was requested, which policy applied and how the request was handled.",FileCheck2]].map(([n,t,d,Icon])=><article className="capability-row" key={n}><span>{n}</span><div className="capability-row-icon"><Icon size={20}/></div><div><h3>{t}</h3><p>{d}</p></div><ArrowUpRight size={18}/></article>)}
+    </div></section>
+    <section className="container chart-section"><SectionHeading eyebrow="A CONTROL FUNNEL" title={<>From broad access<br/><em>to bounded action.</em></>} >A conceptual policy path narrows a request through identity, scope, policy checks and approval. The values are illustrative stages, not production metrics.</SectionHeading><div className="chart-grid two"><ChartCard eyebrow="POLICY PATH" title="Constrain the action before execution." description="A sample request is progressively evaluated against explicit controls."><FunnelChart/></ChartCard><ChartCard eyebrow="CONTROL POSTURE" title="Coverage must be validated." description="A conceptual gauge illustrates how teams can think about policy coverage—not a CYBER score."><GaugeChart/></ChartCard></div></section>
+    <section className="container text-panel"><div><Eyebrow>IMPORTANT DISTINCTION</Eyebrow><h2>Control is not a promise<br/><em>of perfect model behaviour.</em></h2></div><p>CYBER's intended role is to govern access and action. It does not make every model truthful, eliminate hallucinations or guarantee alignment. The control architecture must be validated against the actual deployment and execution path.</p></section>
+  </>;
+}
+
+function ArchitecturePage() {
+  return <><PageMeta title="Architecture" description="How CYBER's conceptual AI control layer connects agents, models, tools and enterprise resources."/>
+    <PageIntro eyebrow="ARCHITECTURE" title={<>One control layer.<br/><em>Where AI acts.</em></>} text="A model-agnostic control architecture designed to sit between AI systems and the enterprise resources they can reach."/>
+    <section className="container architecture-flow-section"><div className="architecture-flow">
+      <div className="flow-stage"><span className="flow-step">01 · AI ENVIRONMENT</span><div className="flow-logo-row"><LogoMark slug="openai" size={27}/><LogoMark slug="anthropic" size={27}/><LogoMark slug="google-gemini" size={27}/><LogoMark slug="meta" size={27}/><LogoMark slug="mistral" size={27}/></div><b>Agents · Models · Workflows · Tools</b><small>Multiple providers and deployment patterns</small></div>
+      <div className="flow-down"><span/><ArrowRight size={16}/><span/></div>
+      <div className="flow-stage flow-cyber"><span className="flow-step">02 · CONTROL LAYER</span><div className="flow-cyber-title"><span className="brand-symbol"><i/><i/><i/><b/></span><b>CYBER</b></div><div className="flow-controls"><span>Identity</span><span>Policy</span><span>Inspection</span><span>Evidence</span></div><small>Context-aware evaluation · deployment-specific enforcement</small></div>
+      <div className="flow-down"><span/><ArrowRight size={16}/><span/></div>
+      <div className="flow-stage"><span className="flow-step">03 · ENTERPRISE SYSTEMS</span><div className="flow-resources"><span><Database size={16}/> Data</span><span><Building2 size={16}/> Applications</span><span><TerminalSquare size={16}/> APIs</span><span><Layers3 size={16}/> Infrastructure</span></div><b>Business systems and sensitive resources</b></div>
+    </div></section>
+    <section className="container chart-section"><SectionHeading eyebrow="SYSTEM TOPOLOGY" title={<>Understand the relationships<br/><em>before they become blind spots.</em></>} >A representative dependency graph makes the relationships between agents, models, tools, data and services easier to inspect.</SectionHeading><div className="chart-grid two"><ChartCard eyebrow="NETWORK" title="Connected agents, tools and resources." description="Move through a sample dependency graph. Node placement is illustrative."><NetworkChart/></ChartCard><ChartCard eyebrow="GLOBAL FOOTPRINT" title="A distributed estate." description="A geographic visualization of example deployment regions—not live customer infrastructure."><GlobeChart/></ChartCard></div></section>
+    <section className="container text-panel"><div><Eyebrow>DEPLOYMENT PRINCIPLE</Eyebrow><h2>Enforcement is only real<br/><em>where the path is covered.</em></h2></div><p>Every model gateway, orchestration layer, tool connector, identity boundary and data path must be mapped and tested. A logo, protocol or architecture diagram is not evidence that a particular integration is supported.</p></section>
+  </>;
+}
+
+function SecurityPage() {
+  return <><PageMeta title="Security" description="Security principles for AI systems: prompt injection, hallucination, runtime actions, data exposure and evidence."/>
+    <PageIntro eyebrow="SECURITY" title={<>AI security is about<br/><em>what systems can do.</em></>} text="Prompt injection, unreliable outputs and excessive tool authority become enterprise risks when AI systems can reach data, services and business workflows."/>
+    <section className="container security-risks"><div className="section-topline"><Eyebrow>FOUR FAILURE MODES</Eyebrow><span>RISK TO BUSINESS CONSEQUENCE</span></div><div className="risk-list">
+      {[["01","Instruction confusion","Untrusted content influences a model or agent's next action."],["02","Excessive authority","A workflow can access more tools, data or permissions than its task requires."],["03","Unverified output","A confident but incorrect result becomes an input to a real decision or action."],["04","Missing evidence","Teams cannot reconstruct what happened, why it happened or which controls applied."]].map(([n,t,d])=><article key={n}><span>{n}</span><div><h3>{t}</h3><p>{d}</p></div><ChevronRight size={17}/></article>)}
+    </div></section>
+    <section className="container chart-section"><SectionHeading eyebrow="EXPOSURE ANALYSIS" title={<>Look for concentration,<br/><em>not just isolated events.</em></>} >Synthetic data visualizations show how density and grouped exposure can help frame a security review. They are examples, not observed incidents or customer telemetry.</SectionHeading><div className="chart-grid two"><ChartCard eyebrow="DENSITY" title="Where uncertainty clusters." description="A sample density surface across workflow and action dimensions."><DensityChart/></ChartCard><ChartCard eyebrow="HEXBIN" title="Group exposure by action surface." description="Hexagonal bins summarize a synthetic set of action samples."><HexbinChart/></ChartCard></div></section>
+    <IncidentSection/>
+    <section className="closing-band"><div className="container closing-band-inner"><div><Eyebrow>BUILD A DEFENSIBLE CONTROL MODEL</Eyebrow><h2>Know what can act.<br/><em>Know what is allowed.</em></h2></div><div><p>Start with the actual identities, permissions, tools and resources in your AI environment.</p><ButtonLink to="/contact" variant="light">Discuss your environment</ButtonLink></div></div></section>
+  </>;
+}
+
+function CompanyPage() {
+  return <><PageMeta title="Company" description="CYBER's approach to enterprise AI security and accountable autonomy."/>
+    <PageIntro eyebrow="COMPANY" title={<>Autonomy needs<br/><em>accountability.</em></>} text="CYBER is built around a simple premise: enterprise AI should be able to move work forward without removing the organisation's ability to govern, inspect and explain what happens."/>
+    <section className="container company-principles"><div className="section-topline"><Eyebrow>OUR PRINCIPLES</Eyebrow><span>DESIGNED FOR ENTERPRISE REALITY</span></div><div className="principle-grid">
+      <article><span>01</span><h3>Model-agnostic</h3><p>Security boundaries should follow identity, authority and action—not depend on a single model vendor.</p></article>
+      <article><span>02</span><h3>Explicit authority</h3><p>Every agent should have a defined scope, a responsible owner and clear limits on what it can do.</p></article>
+      <article><span>03</span><h3>Evidence-led</h3><p>Security claims should be demonstrated through observable behaviour, tested coverage and traceable records.</p></article>
+      <article><span>04</span><h3>Practical by design</h3><p>Controls should fit the systems organisations already run and evolve with the way AI is deployed.</p></article>
+    </div></section>
+    <section className="container company-statement"><div><Eyebrow>THE PRINCIPLE</Eyebrow><h2>Move with ambition.<br/><em>Keep authority.</em></h2></div><p>We believe the next generation of enterprise systems will be increasingly agentic. The organisations that adopt them responsibly will be the ones that make identity, policy, inspection and evidence part of the architecture from the beginning.</p></section>
+    <section className="closing-band"><div className="container closing-band-inner"><div><Eyebrow>START WITH THE ENVIRONMENT YOU HAVE</Eyebrow><h2>Let's define the<br/><em>right control boundary.</em></h2></div><div><p>Discuss your AI estate, operating model and the risks you need to govern.</p><ButtonLink to="/contact" variant="light">Contact CYBER</ButtonLink></div></div></section>
+  </>;
+}
+
+function ContactPage() {
+  const [status,setStatus]=useState("idle");
+  const [error,setError]=useState("");
+  const navigate=useNavigate();
+  async function submit(event){
+    event.preventDefault();setStatus("sending");setError("");
+    const form=new FormData(event.currentTarget);
+    form.set("form-name","enterprise-inquiry");
+    const body=new URLSearchParams();
+    for(const [key,value] of form.entries()) body.append(key,String(value));
+    try{
+      const response=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()});
+      if(!response.ok) throw new Error("The form could not be submitted. Please try again.");
+      navigate("/thanks");
+    }catch(e){setStatus("error");setError(e.message||"Something went wrong. Please try again.");}
+  }
+  return <><PageMeta title="Contact" description="Request a private CYBER enterprise AI security briefing."/>
+    <PageIntro eyebrow="PRIVATE BRIEFING" title={<>Start with your<br/><em>AI environment.</em></>} text="CYBER engagements are scoped around the systems, models, agents, data and control requirements of each organisation. Share a little context and the team can arrange a focused discussion."/>
+    <section className="container contact-layout"><div className="contact-context"><div className="contact-context-icon"><ShieldCheck size={23}/></div><h2>A serious conversation<br/>about real control.</h2><p>Use this form to outline your environment and what you need to govern. Please do not include credentials, personal data or confidential system details.</p><div className="contact-points"><span><CheckCircle2 size={16}/> Enterprise-first discovery</span><span><CheckCircle2 size={16}/> Model and provider agnostic</span><span><CheckCircle2 size={16}/> Deployment-specific scoping</span></div></div>
+      <form className="contact-form" name="enterprise-inquiry" onSubmit={submit}>
+        <input type="hidden" name="form-name" value="enterprise-inquiry"/><p className="honeypot"><label>Do not fill this out<input name="bot-field"/></label></p>
+        <div className="form-grid"><label>Full name<input name="name" required autoComplete="name" placeholder="Your name"/></label><label>Work email<input type="email" name="email" required autoComplete="email" placeholder="you@company.com"/></label><label>Organisation<input name="organization" required autoComplete="organization" placeholder="Company name"/></label><label>Role <span>(optional)</span><input name="role" autoComplete="organization-title" placeholder="Your role"/></label></div>
+        <label>What are you looking to secure?<textarea name="message" rows="5" placeholder="Tell us about your AI environment, priorities or questions." required/></label>
+        <label className="consent"><input type="checkbox" required/><span>I agree to be contacted about this enquiry. Please do not submit sensitive or confidential information.</span></label>
+        {status==="error"&&<p className="form-error" role="alert">{error}</p>}
+        <button className="button button-dark form-submit" type="submit" disabled={status==="sending"}>{status==="sending"?"Sending…":"Request a private briefing"}<ArrowUpRight size={16}/></button>
+        <p className="form-privacy">Your information will be used to respond to this enquiry. Do not include confidential, personal or sensitive information.</p>
+      </form>
+    </section>
+  </>;
+}
+
+function ThanksPage() {
+  return <><PageMeta title="Thank you" description="Your CYBER enquiry has been received."/><section className="container thanks-page"><span className="thanks-icon"><CheckCircle2 size={30}/></span><Eyebrow>ENQUIRY RECEIVED</Eyebrow><h1>Thank you.<br/><em>We'll be in touch.</em></h1><p>Your message has been submitted. You can return to the CYBER overview or explore the platform.</p><div className="hero-actions"><ButtonLink to="/">Return home</ButtonLink><Link className="text-link" to="/platform">Explore the platform <ArrowRight size={16}/></Link></div></section></>;
+}
+
+function NotFoundPage() {
+  return <><PageMeta title="Page not found" description="The requested page could not be found."/><section className="container thanks-page"><Eyebrow>404 · NOT FOUND</Eyebrow><h1>This page<br/><em>doesn't exist.</em></h1><p>The page may have moved or the address may be incorrect.</p><ButtonLink to="/">Return home</ButtonLink></section></>;
+}
+
+function Shell() {
+  const location=useLocation();
+  useEffect(()=>{window.scrollTo({top:0,behavior:"auto"});},[location.pathname]);
+  return <><Header/><main><Routes>
+    <Route path="/" element={<HomePage/>}/>
+    <Route path="/platform" element={<PlatformPage/>}/>
+    <Route path="/architecture" element={<ArchitecturePage/>}/>
+    <Route path="/security" element={<SecurityPage/>}/>
+    <Route path="/company" element={<CompanyPage/>}/>
+    <Route path="/contact" element={<ContactPage/>}/>
+    <Route path="/thanks" element={<ThanksPage/>}/>
+    <Route path="*" element={<NotFoundPage/>}/>
+  </Routes></main><Footer/></>;
+}
+
+export default function App() {
+  return <BrowserRouter><Shell/></BrowserRouter>;
+}
