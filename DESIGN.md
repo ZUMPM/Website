@@ -161,3 +161,12 @@ The homepage opening is the primary product explanation and should be treated as
 - Dark mode is a full surface and typography treatment, not a global inversion: content surfaces, diagrams, policy panels, controls, borders, and muted text each use intentional contrast.
 - The 404 page respects the same saved/system appearance preference.
 - Keep the control small, keyboard-operable, visible at mobile widths, and consistent in placement. Do not add a second theme control elsewhere.
+
+## Editorial grid and interaction refinement
+
+- Use a centered content rail with precise vertical alignment lines and quiet full-width horizontal section rules. The lines should frame the content and make the page feel like one composed system, not a stack of unrelated modules.
+- Preserve the existing CYBER palette and product-led visuals; borrow only the reference's structural discipline, whitespace, linework and compact scale.
+- Keep display typography confident but controlled. Headline sizing must respond to available width and avoid forcing excess vertical height, especially on mobile.
+- Buttons use a clean inline arrow at the end of the label—not a segmented side-tab arrow. Hover feedback is a restrained, short shimmer plus a slight arrow movement; avoid persistent glow or large lift effects.
+- The theme system and grid must not cause layout shifts or vertical jumps when toggled. Theme changes affect color and surface tokens only; honor reduced-motion preferences.
+- Maintain one authored CSS source for core layout and one clearly marked appearance layer. Remove abandoned override tails when consolidating rather than continuing to append patches.
