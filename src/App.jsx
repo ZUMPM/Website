@@ -360,12 +360,38 @@ function ArchitecturePage() {
   </>;
 }
 
+const threatScenarios = [
+  {id:"injection",number:"01",title:"Instruction confusion",summary:"Untrusted content influences an agent's next action.",path:["External content enters context","Agent interprets hostile instructions","A tool call is proposed"],boundary:"Treat retrieved content and tool output as untrusted input. Keep policy decisions outside the model's own instruction hierarchy.",controls:["Bind tool access to a verified task and identity","Inspect proposed actions and destinations","Require approval for sensitive or irreversible operations"],evidence:["Source and context references","Requested tool and arguments","Policy decision and approval record"]},
+  {id:"authority",number:"02",title:"Excessive authority",summary:"A workflow can reach more resources than its task requires.",path:["Agent receives delegated access","Workflow requests broader permissions","Sensitive resource becomes reachable"],boundary:"Constrain authority at the resource boundary, not only in the prompt. Scope permissions to a specific principal, task and duration.",controls:["Use least-privilege delegated scopes","Separate read, write and administrative actions","Expire and revoke access when the task ends"],evidence:["Principal and owner","Granted scopes and expiry","Resource-level allow or deny outcome"]},
+  {id:"output",number:"03",title:"Unverified output",summary:"An incorrect result is treated as a trusted input to a decision.",path:["Model produces an answer or recommendation","Downstream system accepts the result","Business process acts on unverified content"],boundary:"A policy engine cannot make model output truthful. Validate outputs with authoritative systems and keep consequential decisions reviewable.",controls:["Validate structured output against trusted sources","Apply deterministic business rules downstream","Gate high-impact decisions with human review"],evidence:["Input and output references","Validation result and rule version","Reviewer and final action"]},
+  {id:"evidence",number:"04",title:"Missing evidence",summary:"Teams cannot reconstruct what happened or which controls applied.",path:["Action crosses several services","Context and decisions are fragmented","Investigation lacks a reliable record"],boundary:"Evidence must connect identity, request, policy version, resource and outcome across the execution path.",controls:["Propagate correlation identifiers","Record policy versions and decision reasons","Test trace completeness across integrations"],evidence:["End-to-end correlation ID","Policy version and decision rationale","Action outcome and timestamps"]}
+];
+
+function ThreatExplorer() {
+  const [active,setActive]=useState("injection");
+  const selected=threatScenarios.find(s=>s.id===active) || threatScenarios[0];
+  return <div className="threat-explorer">
+    <div className="threat-explorer-head"><div><Eyebrow>INTERACTIVE RISK REVIEW</Eyebrow><h2>Follow a failure mode<br/><em>to its control boundary.</em></h2><p>Choose a scenario to inspect a representative action path, control opportunities and evidence requirements.</p></div><span className="threat-model-label">ILLUSTRATIVE SCENARIOS</span></div>
+    <div className="threat-explorer-layout">
+      <div className="threat-scenario-list" role="tablist" aria-label="Security risk scenarios">
+        {threatScenarios.map(s=><button type="button" role="tab" aria-selected={active===s.id} className={active===s.id?"is-active":""} key={s.id} onClick={()=>setActive(s.id)}><span>{s.number}</span><div><b>{s.title}</b><small>{s.summary}</small></div><ChevronRight size={16}/></button>)}
+      </div>
+      <section className="threat-detail" role="tabpanel" aria-live="polite">
+        <div className="threat-detail-top"><span>SCENARIO / {selected.number}</span><span>CONTROL REVIEW</span></div>
+        <h3>{selected.title}</h3><p className="threat-detail-summary">{selected.summary}</p>
+        <div className="threat-path"><b>REPRESENTATIVE ACTION PATH</b><ol>{selected.path.map((step,index)=><li key={step}><span>{String(index+1).padStart(2,"0")}</span>{step}</li>)}</ol></div>
+        <div className="threat-boundary"><span>CONTROL BOUNDARY</span><p>{selected.boundary}</p></div>
+        <div className="threat-detail-columns"><div><b>CONTROL OPPORTUNITIES</b>{selected.controls.map(item=><span key={item}><ShieldCheck size={14}/>{item}</span>)}</div><div><b>EVIDENCE TO PRESERVE</b>{selected.evidence.map(item=><span key={item}><FileCheck2 size={14}/>{item}</span>)}</div></div>
+      </section>
+    </div>
+    <p className="threat-explorer-foot">These are illustrative threat scenarios and control-design prompts, not claims about detected events or a guarantee of prevention.</p>
+  </div>;
+}
+
 function SecurityPage() {
   return <><PageMeta title="Security" description="Security principles for AI systems: prompt injection, hallucination, runtime actions, data exposure and evidence."/>
     <PageIntro eyebrow="SECURITY" title={<>AI security is about<br/><em>what systems can do.</em></>} text="Prompt injection, unreliable outputs and excessive tool authority become enterprise risks when AI systems can reach data, services and business workflows."/>
-    <section className="container security-risks"><div className="section-topline"><Eyebrow>FOUR FAILURE MODES</Eyebrow><span>RISK TO BUSINESS CONSEQUENCE</span></div><div className="risk-list">
-      {[["01","Instruction confusion","Untrusted content influences a model or agent's next action."],["02","Excessive authority","A workflow can access more tools, data or permissions than its task requires."],["03","Unverified output","A confident but incorrect result becomes an input to a real decision or action."],["04","Missing evidence","Teams cannot reconstruct what happened, why it happened or which controls applied."]].map(([n,t,d])=><article key={n}><span>{n}</span><div><h3>{t}</h3><p>{d}</p></div><ChevronRight size={17}/></article>)}
-    </div></section>
+    <section className="container security-risks"><ThreatExplorer/></section>
     <section className="container chart-section"><SectionHeading eyebrow="EXPOSURE ANALYSIS" title={<>Look for concentration,<br/><em>not just isolated events.</em></>} >Synthetic data visualizations show how density and grouped exposure can help frame a security review. They are examples, not observed incidents or customer telemetry.</SectionHeading><div className="chart-grid two"><ChartCard eyebrow="DENSITY" title="Where uncertainty clusters." description="A sample density surface across workflow and action dimensions."><DensityChart/></ChartCard><ChartCard eyebrow="HEXBIN" title="Group exposure by action surface." description="Hexagonal bins summarize a synthetic set of action samples."><HexbinChart/></ChartCard></div></section>
     <IncidentSection/>
     <section className="closing-band"><div className="container closing-band-inner"><div><Eyebrow>BUILD A DEFENSIBLE CONTROL MODEL</Eyebrow><h2>Know what can act.<br/><em>Know what is allowed.</em></h2></div><div><p>Start with the actual identities, permissions, tools and resources in your AI environment.</p><ButtonLink to="/contact" variant="light">Discuss your environment</ButtonLink></div></div></section>
