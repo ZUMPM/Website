@@ -199,3 +199,22 @@ The December 2026 composition pass applies these decisions to the existing homep
 - CTA controls are a protected design element: do not change button shape, integrated arrow, hover shimmer, or interaction treatment as collateral to spacing edits. Only change them when the user explicitly asks.
 
 The current source-level audit checks CSS braces, JavaScript parsing, repeated IDs, local hash targets, and common page structure. Browser-rendered visual review remains a separate required quality gate; source checks cannot prove visual perfection.
+
+
+## Premium composition overhaul — December 2026
+
+The redesign pass consolidates the visual direction around a wider but controlled 1240px editorial rail, more deliberate page gutters, a calmer warm-neutral canvas, compact high-contrast typography, fine framing borders, and a consistent six-pixel component radius. Major layouts now have stronger title-to-explanation relationships and less loose, vertically stretched composition.
+
+### Homepage opening
+- The hero uses a measured two-column balance with copy constrained to a readable measure and a larger, more spacious product decision visualization.
+- The concept UI has more inset padding at the overall frame, content rail, identity, action/resource row, decision block, and evidence summary. The visual remains explicitly labeled a concept model.
+- The background grid and green ambient tone are restrained to frame the product rather than compete with it.
+
+### Shared layout
+- Page introductions, editorial copy groups, feature blocks, capability rows, diagrams, contact panels, and policy explorer share consistent borders, surface contrast, padding, and readable type.
+- Section spacing scales fluidly with viewport width; text-led components favor intrinsic height and responsive reflow over rigid dimensions.
+- Architecture nodes and policy modules use defined internal spacing and distinct surface levels so labels and descriptions remain visually grouped.
+- The existing CTA construction, height, integrated arrow separator, hover shimmer, and hierarchy are preserved unchanged.
+
+### Verification boundary
+This pass is a source implementation update. It does not claim a complete browser screenshot audit or pixel-level visual acceptance until all pages are rendered at the requested desktop, tablet, and mobile widths in both themes. Browser-based comparison remains a release gate, not something CSS inspection alone can certify.
