@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import {
-  ArrowRight, ArrowUpRight, Menu, X, ShieldCheck, Network, LockKeyhole,
+  ArrowRight, ArrowUpRight, ArrowDown, ArrowUp, Menu, X, ShieldCheck, Network, LockKeyhole,
   Fingerprint, FileCheck2, ChevronRight, Search, Plus, Minus,
   CheckCircle2, Database, Workflow, Eye, Layers3, ExternalLink,
   Building2, TerminalSquare
@@ -26,7 +26,7 @@ function LogoGroup({ slugs = [], size = 34 }) {
   return <div className="logo-group" aria-label={slugs.map((s) => logoBySlug[s]?.name || s).join(", ")}>
     {slugs.map((slug) => {
       const item = logoBySlug[slug];
-      return item ? <span className="logo-group-item" key={slug} title={item.name}><LogoMark slug={slug} name={item.name} size={size} /></span> : slug === "uk" ? <span className="logo-group-item org-text-mark" key={slug} title="UK AI Safety Institute">UK</span> : null;
+      return item ? <span className="logo-group-item" key={slug} title={item.name}><LogoMark slug={slug} name={item.name} size={size} /></span> : <span className="logo-group-item org-text-mark" key={slug} title={slug.replaceAll("-", " ")}>{slug.split("-").map(part=>part[0]).join("").slice(0,2).toUpperCase()}</span>;
     })}
   </div>;
 }
@@ -206,7 +206,7 @@ const incidentReports = [
 ];
 
 function IncidentCard({report,index}) {
- const organisations=report.logos.map(slug=>logoBySlug[slug]?.name||(slug==="uk"?"UK AI Safety Institute":slug)).filter(Boolean);
+ const organisations=report.logos.map(slug=>logoBySlug[slug]?.name||(slug==="uk"?"UK AI Safety Institute":slug.split("-").map(part=>part[0].toUpperCase()+part.slice(1)).join(" "))).filter(Boolean);
  return <article className="incident-card" style={{"--incident-order":index}}>
   <div className="incident-card-top"><div className="incident-organisations"><LogoGroup slugs={report.logos} size={30}/><span>{organisations.join(" + ")}</span></div><span className="incident-date">{report.date}</span></div>
   <div className="incident-meta"><span className="incident-tag">{report.category}</span><span className="incident-source-count">{report.extraSources?.length ? report.extraSources.length+1 : 1} SOURCES</span></div>
