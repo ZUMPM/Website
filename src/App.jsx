@@ -116,6 +116,14 @@ function HeroDashboard() {
         <p>{content.reason}</p>
         <div className="decision-progress"><span/></div>
       </div>
+      <div className="dash-trace" aria-label="Illustrative execution trace">
+        <div className="dash-trace-head"><span>EXECUTION TRACE</span><span>3 EVENTS</span></div>
+        <div className="dash-trace-steps">
+          <div className="trace-complete"><i/><b>Request</b><small>Received</small></div>
+          <div className="trace-complete"><i/><b>Policy</b><small>Matched</small></div>
+          <div className="trace-current"><i/><b>Review</b><small>Pending</small></div>
+        </div>
+      </div>
       <button className="dash-detail-toggle" type="button" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?"Hide evidence details":"View evidence details"}{expanded?<Minus size={15}/>:<Plus size={15}/>}</button>
       {expanded && <div className="dash-evidence"><div><small>POLICY</small><b>data-egress / v3</b></div><div><small>IDENTITY</small><b>finance-assistant / 8f2a…</b></div><div><small>TRACE</small><b>Decision record captured</b></div></div>}
     </div>
