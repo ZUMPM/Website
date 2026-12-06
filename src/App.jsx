@@ -295,8 +295,9 @@ function PolicyPlayground() {
   const [action,setAction]=useState("read");
   const [resource,setResource]=useState("internal");
   const [authority,setAuthority]=useState("scoped");
-  const decision=authority==="expired"?"deny":(resource==="restricted" && action!=="read") || action==="admin"?"review":"allow";
-  const reason=decision==="deny"?"The delegated authority is expired. The request should not proceed until a valid identity and permission scope are established.":decision==="review"?"The requested action crosses a sensitive resource or elevated operation boundary. Route it through the organisation's defined approval and verification process.":"The sample request falls within the illustrative scoped-access rules. A real deployment must still validate identity, resource policy and the execution path.";
+  const needsReview=action==="admin" || (resource==="restricted" && action!=="read") || (authority==="elevated" && action!=="read");
+  const decision=authority==="expired"?"deny":needsReview?"review":"allow";
+  const reason=decision==="deny"?"The delegated authority is expired. The request should not proceed until a valid identity and permission scope are established.":decision==="review"?"The request crosses an elevated-operation, sensitive-resource or expanded-authority boundary. Route it through the organisation's defined approval and verification process.":"The sample request falls within the illustrative scoped-access rules. A real deployment must still validate identity, resource policy and the execution path.";
   const decisionLabels={allow:"Within sample policy",review:"Human review required",deny:"Request blocked"};
   const decisionDescriptions={allow:"The example rules permit the request to continue.",review:"The example rules pause the request for an additional control.",deny:"The example rules reject the request before execution."};
   return <section className="container policy-playground-section">
