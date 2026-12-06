@@ -210,7 +210,7 @@ function RiskCard({logos,date,title,summary,detail,sources,tag,index}) {
     <div className="incident-card-bottom">
       <span className="incident-source-count">{sources.length} {sources.length===1?"SOURCE":"SOURCES"}</span>
       <Accordion type="single" collapsible className="incident-accordion">
-        <AccordionItem value="detail"><AccordionTrigger>Explore the incident <ChevronRight size={14}/></AccordionTrigger><AccordionContent><p>{detail}</p><div className="incident-sources">{sources.map(source=><a key={source.href} href={source.href} target="_blank" rel="noreferrer">{source.label}<ArrowUpRight size={13}/></a>)}</div></AccordionContent></AccordionItem>
+        <AccordionItem value="detail"><AccordionTrigger>Explore the incident</AccordionTrigger><AccordionContent><p>{detail}</p><div className="incident-sources">{sources.map(source=><a key={source.href} href={source.href} target="_blank" rel="noreferrer">{source.label}<ArrowUpRight size={13}/></a>)}</div></AccordionContent></AccordionItem>
       </Accordion>
     </div>
   </article>;
