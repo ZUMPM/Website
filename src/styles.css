@@ -409,6 +409,9 @@ h1 em,h2 em{font-style:normal;color:#5c7958}
 .flow-resources{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:15px 0}
 .flow-resources span{display:flex;align-items:center;gap:7px;border:1px solid #e7ece6;border-radius:6px;padding:9px 11px;color:#657367;font-size:10px}
 .flow-resources svg{color:#789071}
+.flow-evidence{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:15px 0}
+.flow-evidence span{display:flex;align-items:center;gap:6px;padding:8px 9px;border:1px solid #e3ebe0;border-radius:6px;background:#fff;color:#61745f;font-size:9px}
+.flow-evidence svg{color:#789071}
 .security-risks{padding-top:55px;padding-bottom:30px}
 .threat-explorer{padding:27px;border:1px solid #e2e9e0;border-radius:15px;background:linear-gradient(145deg,#fafcf9,#f4f7f2);box-shadow:0 14px 38px rgba(31,49,33,.04)}
 .threat-explorer-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:23px}
