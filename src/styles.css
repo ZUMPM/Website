@@ -31,6 +31,7 @@ img{max-width:100%}
 .main-nav a:hover,.main-nav a.active{color:var(--ink)}
 .main-nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;border-radius:2px;background:#668463}
 .header-actions{display:flex;align-items:center}
+.mobile-nav-cta{display:none}
 .mobile-menu{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;width:42px;height:42px;align-items:center;justify-content:center;color:var(--ink)}
 .mobile-menu svg{width:19px}
 .button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:0 18px;border:1px solid transparent;border-radius:8px;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.01em;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
@@ -364,6 +365,7 @@ h1 em,h2 em{font-style:normal;color:#5c7958}
   .main-nav.is-open{display:flex;animation:reveal .18s ease both}
   .main-nav a{padding:12px 0}
   .main-nav a.active:after{display:none}
+  .main-nav .mobile-nav-cta{display:inline-flex;align-self:flex-start;margin-top:9px;min-height:42px;padding-inline:15px}
   .mobile-menu{display:flex}
   .header-actions{display:none}
   .hero{grid-template-columns:1fr;gap:32px;padding-top:55px;padding-bottom:58px;min-height:0}
