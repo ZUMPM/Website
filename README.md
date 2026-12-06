@@ -1,37 +1,55 @@
 # CYBER — Enterprise AI Security
 
-A bespoke, responsive, multi-page brand and product website for CYBER, an enterprise AI security infrastructure concept.
+CYBER is positioned as a bespoke enterprise AI security engagement. The website explains a model-agnostic control approach around AI identity, authority, runtime policy, inspection and evidence.
+
+## Stack
+
+- React 19 + Vite
+- TanStack Charts 1.5 for interactive funnel, gauge, network, globe, density and hexbin visualizations
+- Radix Accordion primitives using the ReUI/shadcn composition pattern
+- LogoForge's published 1,032-entry logo catalogue and SVG endpoints
+- Netlify Forms for enterprise enquiries
 
 ## Pages
-- `index.html` — brand overview and core positioning
-- `platform.html` — platform capabilities and product concept
-- `architecture.html` — control-plane architecture and decision flow
-- `security.html` — security principles, governance and trust posture
-- `company.html` — mission, principles and company narrative
-- `contact.html` — enterprise inquiry path
-- `404.html` — branded not-found page
 
-## Supporting files
-- `styles.css` — shared design system, responsive layouts and page-specific components
-- `script.js` — mobile navigation, sticky header state, policy scenario explorer, and persistent light/dark appearance preference
-- `favicon.svg` — original CYBER mark
-- `robots.txt` and `sitemap.xml` — crawler guidance for the current Netlify production URL
-- `DESIGN.md` — brand tokens, visual principles and component guidance
+The application is a responsive single-page React site with routes for:
+- / — positioning, product workspace preview, ecosystem directory, risk signals and architecture overview
+- /platform — capability model, funnel and gauge
+- /architecture — control architecture, network graph and globe
+- /security — failure modes, density and hexbin views, incident disclosures
+- /company — principles and positioning
+- /contact — private enterprise briefing form
+- /thanks — enquiry confirmation
 
 ## Run locally
-This is a dependency-free static site. Open `index.html` in a browser, or serve the directory:
-```bash
-python3 -m http.server 8000
-```
-Then visit http://localhost:8000.
 
-## Before launch
-1. Configure Netlify Forms notifications, access controls and retention before accepting live inquiries.
+Requires Node.js 20 or later.
+
+    npm install
+    npm run dev
+
+Create a production build:
+
+    npm run build
+    npm run preview
+
+## Netlify
+
+netlify.toml configures npm run build and publishes dist. The public _redirects file supports client-side routes. The static Netlify Forms declaration is retained in index.html; the React form posts to the same form name.
+
+Before accepting live enquiries:
+1. Configure Netlify Forms notifications, access controls and retention.
 2. Publish an approved privacy notice and legal disclosures for the operating entity and jurisdictions served.
-3. Confirm product capabilities, integrations and enforcement language against the actual implementation.
-4. Confirm the canonical domain and update `robots.txt`, `sitemap.xml` and canonical tags if a custom domain is introduced.
-5. Configure production monitoring and any approved analytics with appropriate consent and privacy controls.
-6. Run browser-rendered visual, responsive, accessibility and form-submission tests on target devices.
+3. Confirm all product capabilities, integrations and enforcement language against the actual implementation.
+4. Confirm the canonical domain and update the canonical URL, Open Graph URL, robots.txt and sitemap.xml if a custom domain is introduced.
+5. Run production browser QA, responsive/accessibility checks and a real form submission test.
+
+## Design and source references
+
+See DESIGN.md, COMPONENTS.md and THIRD_PARTY_NOTICES.md.
+
+The site labels product UI and chart datasets as illustrative. LogoForge entries are a technology reference catalogue, not proof of CYBER integrations, partnerships, certifications or endorsements. The actual integration and enforcement coverage must be validated per deployment.
 
 ## Trust and content discipline
-The site intentionally avoids fabricated customer logos, certifications, uptime figures, performance claims and adoption statistics. Product UI and architecture diagrams are illustrative concepts, not connected live systems. Claims should be upgraded only when supported by verified product behaviour and evidence.
+
+The site avoids fabricated customers, certifications, performance statistics and absolute guarantees. CYBER is not represented as a truth engine or a guarantee against hallucination or misalignment. Its positioning is about governing identity, access, actions and evidence, subject to verified product capabilities.
