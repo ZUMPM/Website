@@ -359,7 +359,8 @@ function PlatformPage() {
 const architectureStages = [
   {id:"environment",number:"01",eyebrow:"AI ENVIRONMENT",title:"Agents, models & workflows",description:"Requests originate across model providers, agent frameworks, orchestrators and tool-enabled workflows.",detail:"Establish the complete execution context: the requesting agent, model, user, session, tool chain and intended task. Provider diversity should not create gaps in visibility.",signals:["Agent and model identity","Session and request context","Tool and workflow inventory"],icon:Network},
   {id:"control",number:"02",eyebrow:"CYBER CONTROL LAYER",title:"Identity, policy & evidence",description:"A control boundary evaluates who is acting, what they are asking to do and which rules apply.",detail:"Resolve delegated authority, inspect the requested action and target resource, evaluate policy and preserve the decision record. Enforcement depends on integration at the actual execution boundary.",signals:["Principal and delegated scope","Context-aware policy decision","Inspection and decision evidence"],icon:ShieldCheck},
-  {id:"resources",number:"03",eyebrow:"ENTERPRISE SYSTEMS",title:"Data, applications & infrastructure",description:"Approved actions reach business systems through explicitly mapped connectors and resource boundaries.",detail:"Map the downstream systems and sensitive resources reachable from each workflow. Validate every connector and path; a conceptual diagram is not proof of integration coverage.",signals:["Data and application boundaries","API and infrastructure access","Tested path and connector coverage"],icon:Database}
+  {id:"resources",number:"03",eyebrow:"ENTERPRISE SYSTEMS",title:"Data, applications & infrastructure",description:"Approved actions reach business systems through explicitly mapped connectors and resource boundaries.",detail:"Map the downstream systems and sensitive resources reachable from each workflow. Validate every connector and path; a conceptual diagram is not proof of integration coverage.",signals:["Data and application boundaries","API and infrastructure access","Tested path and connector coverage"],icon:Database},
+  {id:"evidence",number:"04",eyebrow:"EVIDENCE & GOVERNANCE",title:"Traceable decisions and outcomes",description:"The execution path should leave a connected record of identity, policy, approval and resource outcome.",detail:"Evidence is cross-cutting: capture the request context, policy version, decision rationale, reviewer when applicable and downstream result. Retain only what is appropriate for the organisation's privacy and retention requirements.",signals:["Correlated request and decision identifiers","Policy version and decision rationale","Approval and downstream outcome"],icon:FileCheck2}
 ];
 
 function ArchitectureExplorer() {
@@ -382,10 +383,10 @@ function ArchitectureExplorer() {
                 {stage.id==="environment" && <div className="flow-logo-row"><LogoMark slug="openai" size={27}/><LogoMark slug="anthropic" size={27}/><LogoMark slug="google-gemini" size={27}/><LogoMark slug="meta" size={27}/><LogoMark slug="mistral" size={27}/></div>}
                 {stage.id==="control" && <div className="flow-cyber-title"><span className="brand-symbol"><i/><i/><i/><b/></span><b>CYBER</b></div>}
                 {stage.id==="control" ? <div className="flow-controls"><span>Identity</span><span>Policy</span><span>Inspection</span><span>Evidence</span></div> : stage.id==="resources" ? <div className="flow-resources"><span><Database size={16}/> Data</span><span><Building2 size={16}/> Applications</span><span><TerminalSquare size={16}/> APIs</span><span><Layers3 size={16}/> Infrastructure</span></div> : null}
-                <b>{stage.id==="environment"?"Agents · Models · Workflows · Tools":stage.id==="control"?"Context-aware control and decision record":"Business systems and sensitive resources"}</b>
-                <small>{stage.id==="environment"?"Multiple providers and deployment patterns":stage.id==="control"?"Deployment-specific evaluation and enforcement":"Explicitly mapped downstream paths"}</small>
+                <b>{stage.id==="environment"?"Agents · Models · Workflows · Tools":stage.id==="control"?"Context-aware control and decision record":stage.id==="resources"?"Business systems and sensitive resources":"Correlated evidence across the execution path"}</b>
+                <small>{stage.id==="environment"?"Multiple providers and deployment patterns":stage.id==="control"?"Deployment-specific evaluation and enforcement":stage.id==="resources"?"Explicitly mapped downstream paths":"Traceability, retention and review requirements"}</small>
               </button>
-              {index<2 && <div className="flow-down"><span/><ArrowRight size={16}/><span/></div>}
+              {index<architectureStages.length-1 && <div className="flow-down"><span/><ArrowRight size={16}/><span/></div>}
             </React.Fragment>;
           })}
         </div>
@@ -397,7 +398,7 @@ function ArchitectureExplorer() {
           <p className="inspector-description">{selected.description}</p>
           <p className="inspector-detail">{selected.detail}</p>
           <div className="inspector-signals"><b>KEY SIGNALS</b>{selected.signals.map(signal=><span key={signal}><CheckCircle2 size={14}/>{signal}</span>)}</div>
-          <div className="inspector-controls"><button type="button" onClick={()=>setActive(architectureStages[(architectureStages.findIndex(s=>s.id===active)+2)%3].id)}><ChevronRight className="inspector-previous" size={15}/> Previous layer</button><button type="button" onClick={()=>setActive(architectureStages[(architectureStages.findIndex(s=>s.id===active)+1)%3].id)}>Next layer <ArrowRight size={15}/></button></div>
+          <div className="inspector-controls"><button type="button" onClick={()=>setActive(architectureStages[(architectureStages.findIndex(s=>s.id===active)+architectureStages.length-1)%architectureStages.length].id)}><ChevronRight className="inspector-previous" size={15}/> Previous layer</button><button type="button" onClick={()=>setActive(architectureStages[(architectureStages.findIndex(s=>s.id===active)+1)%architectureStages.length].id)}>Next layer <ArrowRight size={15}/></button></div>
         </aside>
       </div>
       <p className="architecture-explorer-note">Conceptual architecture · deployment boundaries, integrations and enforcement points must be validated for each environment.</p>
