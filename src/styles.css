@@ -943,3 +943,53 @@ h1 em,h2 em,.hero h1 em{color:#008f79}
  .incident-card{padding:14px}
  .incident-heading{gap:15px}
 }
+
+
+/* Incident library: horizontal swipe rail and editorial cards */
+.incident-section{background:#f7fafb;padding:72px 0 76px}
+.incident-library-toolbar{margin-bottom:15px}
+.incident-track-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+.incident-track-heading>span{font:8px var(--mono);letter-spacing:.13em;color:#8a9da3}
+.incident-track-controls{display:flex;gap:6px}
+.incident-track-controls button{width:32px;height:32px;display:grid;place-items:center;border:1px solid #d8e5e8;border-radius:50%;background:#fff;color:#087d70;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.incident-track-controls button:hover{background:#eaf7f3;border-color:#9ed6c9;transform:translateY(-1px)}
+.incident-arrow-back{transform:rotate(180deg)}
+.incident-track{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:3px 2px 17px;scroll-snap-type:x mandatory;scroll-padding:2px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#b9d9d2 transparent}
+.incident-track::-webkit-scrollbar{height:5px}
+.incident-track::-webkit-scrollbar-track{background:transparent}
+.incident-track::-webkit-scrollbar-thumb{background:#c2ddd7;border-radius:10px}
+.incident-track .incident-card{flex:0 0 clamp(290px,31vw,365px);width:clamp(290px,31vw,365px);min-height:244px;display:flex;flex-direction:column;scroll-snap-align:start;padding:17px 18px 15px;border:1px solid #e0eaed;border-radius:12px;background:#fff;box-shadow:0 5px 18px rgba(18,49,59,.035);transition:transform .2s,border-color .2s,box-shadow .2s}
+.incident-track .incident-card:hover{transform:translateY(-3px);border-color:#b7dcd4;box-shadow:0 14px 30px rgba(18,72,69,.075)}
+.incident-track .incident-card:before{height:2px}
+.incident-track .incident-card-top{margin-bottom:13px}
+.incident-track .incident-organisations>span{max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.incident-track .incident-meta{margin-bottom:9px}
+.incident-highlight{align-self:flex-start;display:inline-flex;align-items:center;max-width:100%;margin:0 0 10px;padding:5px 8px;border:1px solid #ccebe3;border-radius:5px;background:#eff9f6;color:#087d70;font:700 9px var(--mono);letter-spacing:.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.incident-track .incident-card h3{font-size:16px;line-height:1.32;letter-spacing:-.035em;margin:0 0 7px;color:#1b303a}
+.incident-track .incident-summary{font-size:11px;line-height:1.65;color:#6b7d85;margin:0 0 15px}
+.incident-track .incident-card-actions{margin-top:auto;padding-top:12px}
+.incident-track .incident-card-actions>span{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:8px var(--sans);letter-spacing:0;color:#93a2a8;text-align:right}
+.incident-track .incident-open-button{min-height:32px;padding:0 12px;border-radius:6px;font-size:10px}
+.incident-pagination{margin-top:15px}
+@media(max-width:700px){
+ .incident-section{padding:52px 0 56px}
+ .incident-track .incident-card{flex-basis:min(84vw,340px);width:min(84vw,340px);min-height:252px}
+ .incident-library-controls{grid-template-columns:minmax(0,1fr) auto}
+ .incident-filter select{max-width:128px}
+ .incident-track{gap:10px;padding-bottom:13px}
+ .incident-track-controls button{width:36px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+ .incident-track{scroll-behavior:auto}
+ .incident-track .incident-card,.incident-track-controls button{transition:none}
+}
+
+
+/* CYBER hero particle field — layered teal pigment, quiet depth, reduced-motion safe */
+.hero-control-visual{isolation:isolate}
+.hero-particle-canvas{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;pointer-events:none;opacity:.82}
+.hero-control-visual:before{z-index:0;opacity:.17}
+.hero-visual-top,.hero-visual-stage,.hero-visual-bottom,.hero-visual-note{z-index:2}
+.hero-orbit-glow{background:radial-gradient(circle,rgba(158,218,202,.36),rgba(219,244,235,.12) 62%,transparent 72%)}
+.hero-core{background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.96) 0,rgba(248,252,249,.93) 66%,rgba(225,246,239,.9) 100%);backdrop-filter:blur(4px)}
+@media(prefers-reduced-motion:reduce){.hero-control-visual{animation:none}.hero-orbit-outer{animation:none}}

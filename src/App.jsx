@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import {
   ArrowRight, ArrowUpRight, ArrowDown, ArrowUp, Menu, X, ShieldCheck, Network, LockKeyhole,
@@ -86,6 +86,102 @@ function SectionHeading({ eyebrow, title, children, align = "left" }) {
   return <div className={"section-heading align-" + align}><Eyebrow>{eyebrow}</Eyebrow><h2>{title}</h2>{children && <p>{children}</p>}</div>;
 }
 
+
+function ParticleField() {
+  const canvasRef = useRef(null);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const host = canvas?.parentElement;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !host || !ctx) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const palette = ["#087f70", "#0b9d83", "#4aa996", "#72b9a5", "#1d6d66"];
+    let width = 0, height = 0, frame = 0, raf = 0, pointer = { x: -1000, y: -1000, active: false };
+    const dots = Array.from({ length: 190 }, (_, index) => {
+      const layer = index < 95 ? 0 : index < 162 ? 1 : index < 181 ? 2 : 3;
+      const depth = [0.16, 0.46, 0.82, 1.08][layer];
+      return {
+        x: Math.random(), y: Math.random(),
+        vx: (Math.random() - 0.5) * (0.000035 + depth * 0.00012),
+        vy: (Math.random() - 0.5) * (0.000035 + depth * 0.00012),
+        r: (0.55 + Math.random() * 1.15) * (0.45 + depth * 1.2),
+        alpha: (0.16 + Math.random() * 0.3) * (0.65 + depth * 0.55),
+        blur: layer === 0 ? 2.8 : layer === 1 ? 1.5 : layer === 3 ? 5 : 0.35,
+        color: Math.random() < 0.34 ? palette[Math.floor(Math.random() * palette.length)] : "#648b83",
+        phase: Math.random() * Math.PI * 2,
+        layer
+      };
+    });
+    const resize = () => {
+      const rect = host.getBoundingClientRect();
+      width = Math.max(1, rect.width);
+      height = Math.max(1, rect.height);
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.7);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      draw(false);
+    };
+    const draw = (move = true) => {
+      ctx.clearRect(0, 0, width, height);
+      frame += move ? 0.012 : 0;
+      for (const dot of dots) {
+        if (move) {
+          dot.x += dot.vx;
+          dot.y += dot.vy + Math.sin(frame + dot.phase) * 0.000018;
+          if (dot.x < -0.02) dot.x = 1.02;
+          if (dot.x > 1.02) dot.x = -0.02;
+          if (dot.y < -0.02) dot.y = 1.02;
+          if (dot.y > 1.02) dot.y = -0.02;
+        }
+        let x = dot.x * width, y = dot.y * height;
+        if (pointer.active && !reduceMotion.matches) {
+          const dx = x - pointer.x, dy = y - pointer.y, distance = Math.hypot(dx, dy);
+          if (distance < 115 && distance > 0.1) {
+            const push = (1 - distance / 115) * (3 + dot.layer * 5);
+            x += dx / distance * push;
+            y += dy / distance * push;
+          }
+        }
+        const twinkle = 0.88 + Math.sin(frame * 0.7 + dot.phase) * 0.12;
+        ctx.globalAlpha = dot.alpha * twinkle;
+        ctx.fillStyle = dot.color;
+        ctx.shadowColor = dot.color;
+        ctx.shadowBlur = dot.blur;
+        ctx.beginPath();
+        ctx.arc(x, y, dot.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+    };
+    const tick = () => {
+      draw(true);
+      raf = window.requestAnimationFrame(tick);
+    };
+    const onPointer = (event) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer = { x: event.clientX - rect.left, y: event.clientY - rect.top, active: true };
+    };
+    const leave = () => { pointer.active = false; };
+    const observer = new ResizeObserver(resize);
+    observer.observe(host);
+    host.addEventListener("pointermove", onPointer, { passive: true });
+    host.addEventListener("pointerleave", leave);
+    resize();
+    if (!reduceMotion.matches) raf = window.requestAnimationFrame(tick);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      observer.disconnect();
+      host.removeEventListener("pointermove", onPointer);
+      host.removeEventListener("pointerleave", leave);
+    };
+  }, []);
+  return <canvas ref={canvasRef} className="hero-particle-canvas" aria-hidden="true"/>;
+}
+
 function HeroControlVisual() {
   const nodes=[
     {className:"node-identity",label:"IDENTITY",detail:"Who is acting?",icon:Fingerprint},
@@ -94,6 +190,7 @@ function HeroControlVisual() {
     {className:"node-evidence",label:"EVIDENCE",detail:"What can be proven?",icon:FileCheck2}
   ];
   return <div className="hero-control-visual" role="img" aria-label="Conceptual CYBER control layer connecting identity, policy, inspection and evidence between AI systems and enterprise resources">
+    <ParticleField/>
     <div className="hero-visual-top"><span>CYBER / CONTROL ARCHITECTURE</span><span>01 — 04</span></div>
     <div className="hero-visual-stage">
       <div className="hero-orbit hero-orbit-outer"/><div className="hero-orbit hero-orbit-inner"/>
@@ -207,34 +304,51 @@ const incidentReports = [
  {id:"checkpoint",date:"NOV 2026",category:"Enterprise infrastructure",logos:["check-point"],title:"A campaign compromised Check Point management servers at 22 organisations",summary:"GreyNoise tracked an intrusion campaign with access to security management systems across finance, energy, government, transport and other sectors.",detail:"GreyNoise reported at least 22 affected organisations and observed attempts at internal reconnaissance, privilege escalation and lateral movement. It assessed that the activity may have been AI-assisted, while explicitly noting the attribution and automation assessment were not definitive.",sourceLabel:"GreyNoise threat research",href:"https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign"},
  {id:"digicert",date:"NOV 2026",category:"Cloud & data exposure",logos:["digicert"],title:"DigiCert breach exposed archived customer records and identity documents",summary:"An internet-exposed internal system reportedly allowed external account creation and access to a portion of archived customer data.",detail:"Reported exposed information included names, business contact details and, in some cases, identity documents. The scope was described as limited to a portion of archived data.",sourceLabel:"BleepingComputer reporting",href:"https://www.bleepingcomputer.com/news/security/digicert-data-breach-exposes-customer-information-identity-documents/"},
  {id:"entra",date:"NOV 2026",category:"Identity & access",logos:["microsoft"],title:"An exploited Entra Connect Health flaw exposed tenant metadata",summary:"Attackers accessed tenant contact and configuration information, including administrator email addresses, through a Microsoft service flaw.",detail:"CERT-EU reported Microsoft said the access was read-only and that it had not identified unauthorised configuration changes. The exposed metadata could still support targeted phishing and social engineering.",sourceLabel:"Aviatrix threat research",href:"https://aviatrix.ai/threat-research-center/microsoft-entra-connect-health-flaw-exploited-to-steal-tenant-data/"},
- {id:"refrigeration",date:"NOV 2026",category:"Critical infrastructure",logos:["europe"],title:"Cyberattacks disrupted refrigeration systems across more than 115 stores",summary:"Remote tampering with supermarket refrigeration controls caused spoilage and urgent intervention across several European countries.",detail:"CERT-EU reported that attacks affected more than 115 stores across France, Belgium, the Netherlands, Sweden, Luxembourg, Ireland and Estonia, as well as blood-storage facilities. The incident illustrates the operational consequences of remotely accessible industrial control systems.",sourceLabel:"The Guardian reporting",href:"https://www.theguardian.com/world/2026/nov/02/supermarket-freezers-across-europe-hit-by-second-suspected-cyber-attack"}
+ {id:"refrigeration",date:"NOV 2026",category:"Critical infrastructure",logos:["europe"],title:"Cyberattacks disrupted refrigeration systems across more than 115 stores",summary:"Remote tampering with supermarket refrigeration controls caused spoilage and urgent intervention across several European countries.",detail:"CERT-EU reported that attacks affected more than 115 stores across France, Belgium, the Netherlands, Sweden, Luxembourg, Ireland and Estonia, as well as blood-storage facilities. The incident illustrates the operational consequences of remotely accessible industrial control systems.",sourceLabel:"The Guardian reporting",href:"https://www.theguardian.com/world/2026/nov/02/supermarket-freezers-across-europe-hit-by-second-suspected-cyber-attack"},
+ {id:"storm3168",date:"SEP 2026",category:"AI-enabled cloud destruction",logos:["microsoft"],title:"An AI-orchestrated attack wiped Azure storage and cloud services",summary:"After stealing cloud workload identities, attackers deleted most targeted storage accounts and removed connected services in a seven-minute destructive sequence.",detail:"Microsoft linked the activity to Storm-3168 / JADEPUFFER. More than 100 storage-account deletion attempts were made; most targeted accounts were successfully deleted. The same identity also removed a Key Vault, Function App and App Service plan. Resource locks blocked some deletion attempts.",sourceLabel:"Microsoft Security Research",href:"https://www.microsoft.com/en-us/security/blog/2026/09/25/storm-3168-agentic-driven-cloud-attacks-using-compromised-service-principals/"},
+ {id:"gtg20006",date:"SEP 2026",category:"AI-enabled espionage",logos:["anthropic"],title:"AI-assisted espionage targeted governments and military drone suppliers",summary:"A Russian-linked operation automated phishing, malware updates and data theft—and kept rebuilding tools whenever security products detected them.",detail:"Anthropic reported more than 20 organisations in the actor's planning, reconnaissance or live operations. Targets included Ukrainian and European government, defence and diplomatic organisations. The actor stole mailboxes from drone-component manufacturers and a proprietary drone-vision software development kit. Attribution is described by Anthropic as consistent with public reporting linking the actor to Midnight Blizzard.",sourceLabel:"Anthropic Threat Intelligence",href:"https://www.anthropic.com/threat-intelligence-report-september-2026"},
+ {id:"gtg50014",date:"SEP 2026",category:"AI-enabled extortion",logos:["anthropic"],title:"AI agents helped criminals breach multiple companies in hours",summary:"Anthropic described criminal crews using AI agents to scan, exploit and steal data from multiple victims in parallel—turning specialist intrusion work into a repeatable service.",detail:"Anthropic reported clusters of financially motivated activity linked to suspected ShinyHunters affiliates. Agents searched exposed systems and repositories for credentials, exploited vulnerable services, and moved quickly to customer databases. The report says some breaches were completed in two to three hours and dozens of victims could be handled in parallel; it does not mean every target was successfully breached.",sourceLabel:"Anthropic Threat Intelligence",href:"https://www.anthropic.com/threat-intelligence-report-september-2026"},
+ {id:"teampcp",date:"SEP 2026",category:"AI software supply chain",logos:["google"],title:"A developer malware campaign poisoned AI coding tools and CI pipelines",summary:"Attackers hid malicious instructions inside developer workspaces, stole build-system tokens and used trusted publishing credentials to push compromised packages.",detail:"Google Threat Intelligence attributed a series of PyPI, npm and Docker Hub supply-chain compromises to UNC6780 / TeamPCP. Its DUSTMAKER malware targeted AI assistant configuration folders, hijacked workspace startup behaviour and extracted GitHub Actions OIDC tokens. Google said the stolen credentials could be used to publish packages with valid signing attestations.",sourceLabel:"Google Threat Intelligence Group",href:"https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"},
+ {id:"six-hour-harvest",date:"SEP 2026",category:"AI-enabled credential theft",logos:["google"],title:"A cloud foothold became a mass credential-harvesting campaign in under six hours",summary:"After compromising one cloud resource, attackers used AI-enabled workflows to plan, build and launch a large credential-theft operation before defenders had much time to react.",detail:"Google Threat Intelligence reported observing this sequence in Q2 2026. The report describes the campaign as agent-enabled and completed in under six hours; it does not publish a confirmed victim count for this specific operation.",sourceLabel:"Google Threat Intelligence Group",href:"https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"},
+ {id:"first-ai-espionage",date:"NOV 2025",category:"AI-enabled espionage",logos:["anthropic"],title:"The first publicly reported AI-orchestrated cyber-espionage campaign",summary:"A suspected state-backed group used an AI model to perform much of a complex intrusion operation, with humans directing targets and reviewing results.",detail:"Anthropic said it detected and disrupted the campaign in September 2025. The report described AI being used to carry out substantial portions of reconnaissance, exploitation and related cyber operations. This was a vendor-reported case and the public disclosure does not identify every victim.",sourceLabel:"Anthropic Threat Intelligence",href:"https://www.anthropic.com/news/disrupting-AI-espionage"},
+ {id:"agentic-frameworks",date:"OCT 2026",category:"AI-enabled intrusion",logos:["google"],title:"Google observed offensive AI agents conducting live intrusions",summary:"Multiple threat actors used agent frameworks to explore attack paths, troubleshoot failures and automate stages of real intrusions—not just generate phishing text.",detail:"Google Threat Intelligence and Mandiant reported observing ARTEX, PentAGI, CAIRN and related frameworks in incident-response engagements. Activities included reconnaissance, exploitation, lateral movement and preparation for data theft. The report stresses that attackers still exploited familiar weaknesses; automation changed the speed and scale.",sourceLabel:"Google Threat Intelligence Group",href:"https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"}
+
 ];
 
+
+const incidentHighlights = {
+ xcpe:"1.3M devices",binance:"$6.3B stolen",storm3168:"Cloud wipeout",refrigeration:"115+ stores",snowball:"Sensitive records",cairn:"10 confirmed targets",artex:"Agent-led intrusion",teampcp:"Build pipeline hijack",gtg20006:"Drone secrets",gtg50014:"Hours to breach",optimizely:"178 organisations",quantum:"Drone fleet grounded","swiss-ai":"Critical infrastructure",checkpoint:"22 organisations",echoleak:"Zero-click",huggingface:"Sandbox escape","first-ai-espionage":"AI-run espionage","six-hour-harvest":"Under 6 hours","agentic-frameworks":"Live intrusions","armory-castle":"vCenter zero-day",digicert:"ID documents",entra:"Tenant data",apify:"Customer accounts"
+};
+const incidentPriority = {
+ xcpe:100,binance:99,storm3168:98,refrigeration:97,snowball:96,cairn:95,artex:94,teampcp:93,gtg20006:92,gtg50014:91,optimizely:90,quantum:89,checkpoint:88,"armory-castle":87,apify:86,digicert:85,entra:84,"six-hour-harvest":83,"agentic-frameworks":82,"first-ai-espionage":81,"swiss-ai":80,echoleak:79,huggingface:78,workos:77,aisi:76
+};
 function IncidentCard({report,index}) {
  const organisations=report.logos.map(slug=>logoBySlug[slug]?.name||(slug==="uk"?"UK AI Safety Institute":slug.split("-").map(part=>part[0].toUpperCase()+part.slice(1)).join(" "))).filter(Boolean);
  return <article className="incident-card" style={{"--incident-order":index}}>
   <div className="incident-card-top"><div className="incident-organisations"><LogoGroup slugs={report.logos} size={30}/><span>{organisations.join(" + ")}</span></div><span className="incident-date">{report.date}</span></div>
-  <div className="incident-meta"><span className="incident-tag">{report.category}</span><span className="incident-source-count">{report.extraSources?.length ? report.extraSources.length+1 : 1} SOURCES</span></div>
+  <div className="incident-meta"><span className="incident-tag">{report.category}</span><span className="incident-source-count">{report.extraSources?.length ? report.extraSources.length+1 : 1} SOURCE{report.extraSources?.length ? "S" : ""}</span></div>
+  <div className="incident-highlight">{incidentHighlights[report.id] || "Documented impact"}</div>
   <h3>{report.title}</h3><p className="incident-summary">{report.summary}</p>
-  <details className="incident-more"><summary>Why it matters <ChevronRight size={14}/></summary><p>{report.detail}</p>{report.extraSources?.length>0&&<div className="incident-related-sources">{report.extraSources.map(([label,href])=><a key={href} href={href} target="_blank" rel="noreferrer">{label}<ArrowUpRight size={12}/></a>)}</div>}</details>
-  <div className="incident-card-actions"><a className="incident-open-button" href={report.href} target="_blank" rel="noreferrer">Read report <ArrowUpRight size={15}/></a><span>INDEPENDENT COVERAGE</span></div>
+  <div className="incident-card-actions"><a className="incident-open-button" href={report.href} target="_blank" rel="noreferrer">Open report <ArrowUpRight size={15}/></a><span>{report.sourceLabel}</span></div>
  </article>;
 }
 
 function IncidentSection() {
  const [category,setCategory]=useState("All reports");
  const [query,setQuery]=useState("");
- const [limit,setLimit]=useState(6);
+ const [limit,setLimit]=useState(8);
+ const trackRef=useRef(null);
  const categories=["All reports",...Array.from(new Set(incidentReports.map(report=>report.category)))];
- const filtered=useMemo(()=>incidentReports.filter(report=>(category==="All reports"||report.category===category)&&(!query.trim()||(report.title+" "+report.summary+" "+report.detail+" "+report.category).toLowerCase().includes(query.trim().toLowerCase()))),[category,query]);
+ const filtered=useMemo(()=>incidentReports.filter(report=>(category==="All reports"||report.category===category)&&(!query.trim()||(report.title+" "+report.summary+" "+report.detail+" "+report.category+" "+(incidentHighlights[report.id]||"")).toLowerCase().includes(query.trim().toLowerCase()))).sort((a,b)=>(incidentPriority[b.id]||0)-(incidentPriority[a.id]||0)),[category,query]);
  const visible=filtered.slice(0,limit);
+ const scrollTrack=(direction)=>trackRef.current?.scrollBy({left:direction*390,behavior:"smooth"});
  return <section className="incident-section" id="incident-reports"><div className="container">
   <div className="section-topline"><Eyebrow>REAL-WORLD SIGNALS</Eyebrow><span>RESEARCH & DISCLOSURES · UPDATED DEC 2026</span></div>
-  <div className="incident-heading"><h2>Incidents worth<br/><em>paying attention to.</em></h2><p>A curated, source-linked record of consequential AI attacks, security failures, vulnerabilities and supply-chain incidents—not speculative headlines.</p></div>
-  <div className="incident-library-toolbar"><div className="incident-library-count"><strong>{filtered.length}</strong><span>reports in this view</span><i>·</i><span>{incidentReports.length} tracked</span></div><div className="incident-library-controls"><label className="incident-search"><Search size={15}/><input value={query} onChange={event=>{setQuery(event.target.value);setLimit(6);}} placeholder="Search incidents" aria-label="Search incident reports"/></label><label className="incident-filter"><span>FILTER</span><select value={category} onChange={event=>{setCategory(event.target.value);setLimit(6);}} aria-label="Filter incident reports by category">{categories.map(item=><option key={item}>{item}</option>)}</select><ChevronRight size={14}/></label></div></div>
-  {visible.length>0?<div className="incident-grid">{visible.map((report,index)=><IncidentCard key={report.id} report={report} index={index}/>)}</div>:<div className="incident-empty">No reports match that search. Try a different term or category.</div>}
-  <div className="incident-pagination">{visible.length<filtered.length?<button type="button" className="incident-load-more" onClick={()=>setLimit(value=>Math.min(value+6,filtered.length))}>Load 6 more reports <ArrowDown size={15}/><small>{filtered.length-visible.length} remaining</small></button>:filtered.length>6?<button type="button" className="incident-load-more" onClick={()=>setLimit(6)}>Show fewer reports <ArrowUp size={15}/></button>:null}<span>Showing {visible.length} of {filtered.length}</span></div>
-  <p className="incident-note">Reports link to independent research, vendor disclosures or public advisories. AI involvement varies by case: some are observed malicious use, some controlled evaluations, and others conventional incidents included for their enterprise impact. Claims and attribution are qualified in the linked source.</p>
+  <div className="incident-heading"><h2>Incidents worth<br/><em>paying attention to.</em></h2><p>A source-linked record of serious AI attacks, security failures and real-world disruption. Ranked by impact—not hype.</p></div>
+  <div className="incident-library-toolbar"><div className="incident-library-count"><strong>{filtered.length}</strong><span>matching reports</span><i>·</i><span>{incidentReports.length} tracked</span></div><div className="incident-library-controls"><label className="incident-search"><Search size={15}/><input value={query} onChange={event=>{setQuery(event.target.value);setLimit(8);if(trackRef.current)trackRef.current.scrollTo({left:0,behavior:"smooth"});}} placeholder="Search incidents" aria-label="Search incident reports"/></label><label className="incident-filter"><span>FILTER</span><select value={category} onChange={event=>{setCategory(event.target.value);setLimit(8);if(trackRef.current)trackRef.current.scrollTo({left:0,behavior:"smooth"});}} aria-label="Filter incident reports by category">{categories.map(item=><option key={item}>{item}</option>)}</select><ChevronRight size={14}/></label></div></div>
+  {visible.length>0?<><div className="incident-track-heading"><span>SCROLL TO EXPLORE</span><div className="incident-track-controls"><button type="button" onClick={()=>scrollTrack(-1)} aria-label="Scroll reports left"><ArrowRight className="incident-arrow-back" size={16}/></button><button type="button" onClick={()=>scrollTrack(1)} aria-label="Scroll reports right"><ArrowRight size={16}/></button></div></div><div className="incident-track" ref={trackRef} role="region" aria-label="Swipe through incident reports" tabIndex="0">{visible.map((report,index)=><IncidentCard key={report.id} report={report} index={index}/>)}</div></>:<div className="incident-empty">No reports match that search. Try a different term or category.</div>}
+  <div className="incident-pagination">{visible.length<filtered.length?<button type="button" className="incident-load-more" onClick={()=>setLimit(value=>Math.min(value+8,filtered.length))}>Load more <ArrowDown size={15}/><small>{filtered.length-visible.length} remaining</small></button>:filtered.length>8?<button type="button" className="incident-load-more" onClick={()=>{setLimit(8);if(trackRef.current)trackRef.current.scrollTo({left:0,behavior:"smooth"});}}>Show fewer <ArrowUp size={15}/></button>:null}<span>Showing {visible.length} of {filtered.length}</span></div>
+  <p className="incident-note">Each card links to its underlying research or disclosure. AI involvement ranges from direct agent execution to AI-assisted operations; conventional incidents are included where the real-world impact is significant. Controlled evaluations, confirmed compromises and reported claims are distinguished in the source.</p>
  </div></section>;
 }
 
