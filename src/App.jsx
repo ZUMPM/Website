@@ -299,8 +299,8 @@ function IncidentHeatmap({reports}) {
  const gridStart=new Date(Date.UTC(startDate.getUTCFullYear(),startDate.getUTCMonth(),startDate.getUTCDate()-startDate.getUTCDay()));
  const gridEnd=new Date(Date.UTC(endDate.getUTCFullYear(),endDate.getUTCMonth(),endDate.getUTCDate()+(6-endDate.getUTCDay())));
  const days=[];for(let cursor=new Date(gridStart);cursor<=gridEnd;cursor.setUTCDate(cursor.getUTCDate()+1)){const date=new Date(cursor),key=date.toISOString().slice(0,10),inRange=date>=startDate&&date<=endDate;days.push({date,key,inRange,count:inRange?(counts[key]||0):0});}
- const weekCount=days.length/7,monthLabels=[];let previousMonth=-1;
- for(let week=0;week<weekCount;week++){const first=days.slice(week*7,week*7+7).find(day=>day.inRange);if(first&&first.date.getUTCMonth()!==previousMonth){monthLabels.push({week,label:first.date.toLocaleDateString("en-US",{month:"short",year:"2-digit",timeZone:"UTC"})});previousMonth=first.date.getUTCMonth();}}
+ const weekCount=days.length/7,monthLabels=[];let previousMonth=-1,lastLabelWeek=-99;
+ for(let week=0;week<weekCount;week++){const first=days.slice(week*7,week*7+7).find(day=>day.inRange);if(first&&first.date.getUTCMonth()!==previousMonth){const month=first.date.toLocaleDateString("en-US",{month:"short",timeZone:"UTC"});if(week-lastLabelWeek>=8||month==="Jan"){monthLabels.push({week,label:month==="Jan"?month+" "+String(first.date.getUTCFullYear()).slice(-2):month});lastLabelWeek=week;}previousMonth=first.date.getUTCMonth();}}
  const formatDate=value=>new Date(value+"T00:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
  const hoveredReports=hoveredDate?datedReports.filter(report=>incidentPublishedDates[report.id]===hoveredDate).sort((a,b)=>a.title.localeCompare(b.title)):[];
  const showDay=(event,key)=>{if(!key){setHoveredDate(null);setPopupPosition(null);return;}const rect=event.currentTarget.getBoundingClientRect();setPopupPosition({left:Math.max(170,Math.min(window.innerWidth-170,rect.left+rect.width/2)),top:Math.max(12,Math.min(window.innerHeight-12,rect.top+rect.height/2))});setHoveredDate(key);};
