@@ -350,12 +350,41 @@ h1 em,h2 em{font-style:normal;color:#5c7958}
 .flow-resources span{display:flex;align-items:center;gap:7px;border:1px solid #e7ece6;border-radius:6px;padding:9px 11px;color:#657367;font-size:10px}
 .flow-resources svg{color:#789071}
 .security-risks{padding-top:55px;padding-bottom:30px}
-.risk-list{margin-top:15px;border-top:1px solid var(--line)}
-.risk-list article{display:grid;grid-template-columns:55px minmax(0,1fr) 24px;gap:18px;align-items:center;padding:21px 0;border-bottom:1px solid var(--line)}
-.risk-list article>span{font:10px var(--mono);color:#9ba69b}
-.risk-list h3{font-size:17px;margin:0 0 5px}
-.risk-list p{font-size:12px;color:#788478;margin:0;line-height:1.6}
-.risk-list svg{color:#9aa59a}
+.threat-explorer{padding:27px;border:1px solid #e2e9e0;border-radius:15px;background:linear-gradient(145deg,#fafcf9,#f4f7f2);box-shadow:0 14px 38px rgba(31,49,33,.04)}
+.threat-explorer-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:23px}
+.threat-explorer-head h2{font-size:clamp(28px,3.5vw,39px);line-height:1.13;letter-spacing:-.055em;margin:15px 0 8px}
+.threat-explorer-head h2 em{font-style:normal;color:#71896c}
+.threat-explorer-head p{max-width:500px;margin:0;color:#758175;font-size:11px;line-height:1.7}
+.threat-model-label{flex:none;padding:7px 9px;border:1px solid #e0e8dc;border-radius:5px;background:#fff;color:#879486;font:8px var(--mono);letter-spacing:.08em}
+.threat-explorer-layout{display:grid;grid-template-columns:minmax(230px,.68fr) minmax(0,1.32fr);gap:15px;align-items:stretch}
+.threat-scenario-list{display:flex;flex-direction:column;gap:6px}
+.threat-scenario-list button{display:grid;grid-template-columns:26px minmax(0,1fr) 16px;align-items:start;gap:9px;width:100%;padding:13px 11px;border:1px solid #e7ede5;border-radius:8px;background:#fff;text-align:left;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.threat-scenario-list button:hover{border-color:#c5d4c0;transform:translateX(2px)}
+.threat-scenario-list button.is-active{border-color:#a8bda1;background:#f0f5ee;box-shadow:inset 2px 0 #7e9976}
+.threat-scenario-list button>span{font:9px var(--mono);color:#98a498;padding-top:2px}
+.threat-scenario-list button>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.threat-scenario-list button b{font-size:11px;color:#364638}
+.threat-scenario-list button small{font-size:9px;line-height:1.5;color:#879287}
+.threat-scenario-list button>svg{margin-top:2px;color:#a0aaa0}
+.threat-detail{min-width:0;padding:19px;border:1px solid #e2e9e0;border-radius:10px;background:#fff;animation:inspector-in .22s ease both}
+.threat-detail-top{display:flex;justify-content:space-between;gap:10px;color:#9aa59a;font:8px var(--mono);letter-spacing:.08em}
+.threat-detail h3{font-size:22px;letter-spacing:-.04em;margin:13px 0 5px}
+.threat-detail-summary{margin:0;color:#778377;font-size:10px;line-height:1.6}
+.threat-path{margin-top:17px;padding:13px;border-radius:8px;background:#f6f8f5}
+.threat-path>b,.threat-detail-columns>div>b{display:block;color:#899689;font:8px var(--mono);letter-spacing:.09em}
+.threat-path ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0;padding:0}
+.threat-path li{display:flex;align-items:flex-start;gap:7px;color:#5f6e60;font-size:9px;line-height:1.5}
+.threat-path li span{flex:none;color:#8ca183;font:9px var(--mono)}
+.threat-boundary{padding:14px 0;border-bottom:1px solid #edf1ec}
+.threat-boundary>span{color:#82927f;font:8px var(--mono);letter-spacing:.09em}
+.threat-boundary p{margin:6px 0 0;color:#637163;font-size:10px;line-height:1.7}
+.threat-detail-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:14px}
+.threat-detail-columns>div{display:flex;flex-direction:column;gap:9px}
+.threat-detail-columns>div>b{margin-bottom:2px}
+.threat-detail-columns>div>span{display:flex;align-items:flex-start;gap:7px;color:#657365;font-size:9px;line-height:1.5}
+.threat-detail-columns svg{flex:none;color:#81977a}
+.threat-explorer-foot{margin:14px 0 0;color:#9aa49a;font:8px var(--mono);line-height:1.6}
+
 .company-principles{padding-top:55px;padding-bottom:50px}
 .principle-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 45px;border-top:1px solid var(--line);margin-top:15px}
 .principle-grid article{padding:24px 0;border-bottom:1px solid var(--line)}
@@ -438,6 +467,11 @@ h1 em,h2 em{font-style:normal;color:#5c7958}
   .home-architecture{grid-template-columns:1fr;gap:30px;padding-top:65px;padding-bottom:70px}
   .closing-band-inner>div:last-child{max-width:480px}
   .chart-grid{grid-template-columns:1fr}
+  .threat-explorer{padding:16px}
+  .threat-explorer-head{align-items:flex-start;flex-direction:column;gap:12px}
+  .threat-explorer-layout{grid-template-columns:1fr}
+  .threat-detail-columns{grid-template-columns:1fr}
+  .threat-path ol{grid-template-columns:1fr}
   .contact-layout{grid-template-columns:1fr;gap:25px}
   .contact-context{max-width:none}
   .footer-main{grid-template-columns:1fr 1fr;gap:30px}
