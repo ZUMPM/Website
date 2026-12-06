@@ -5,8 +5,6 @@ CYBER is positioned as a bespoke enterprise AI security engagement. The website 
 ## Stack
 
 - React 19 + Vite
-- TanStack Charts 1.5 for interactive funnel, gauge, network, globe, density and hexbin visualizations
-- Radix Accordion primitives using the ReUI/shadcn composition pattern
 - LogoForge's published 1,032-entry logo catalogue and SVG endpoints
 - Netlify Forms for enterprise enquiries
 
@@ -14,7 +12,7 @@ CYBER is positioned as a bespoke enterprise AI security engagement. The website 
 
 The application is a responsive single-page React site with routes for:
 - / — positioning, ecosystem directory, real-world risk research and conceptual architecture
-- /platform — capability model, funnel and gauge
+- /platform — editorial capability overview and conceptual control visual
 - /architecture — static conceptual architecture and control principles
 - /security — ARTEX case study, independent threat research, failure modes and incident disclosures
 - /company — principles and positioning
@@ -48,7 +46,7 @@ Before accepting live enquiries:
 
 See DESIGN.md, COMPONENTS.md and THIRD_PARTY_NOTICES.md.
 
-The site labels product UI and chart datasets as illustrative. LogoForge entries are a technology reference catalogue, not proof of CYBER integrations, partnerships, certifications or endorsements. The actual integration and enforcement coverage must be validated per deployment.
+The site uses conceptual visuals and editorial research rather than simulated software interfaces or product demos. LogoForge entries are a technology reference catalogue, not proof of CYBER integrations, partnerships, certifications or endorsements. The actual integration and enforcement coverage must be validated per deployment.
 
 ## Trust and content discipline
 
