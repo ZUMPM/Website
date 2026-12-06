@@ -4,7 +4,7 @@ import {
   ArrowRight, ArrowUpRight, Menu, X, ShieldCheck, Network, LockKeyhole,
   Fingerprint, FileCheck2, ChevronRight, Search, Plus, Minus,
   CheckCircle2, Database, Workflow, Eye, Layers3, ExternalLink,
-  Building2, TerminalSquare
+  Building2, TerminalSquare, ClipboardList
 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./components/accordion.jsx";
 import { FunnelChart, GaugeChart, NetworkChart, GlobeChart, DensityChart, HexbinChart } from "./components/charts.jsx";
@@ -313,7 +313,7 @@ function PolicyPlayground() {
   const sensitiveWrite=resource==="restricted"&&action!=="read";
   const elevatedWrite=authority==="elevated"&&action!=="read";
   const requiresReview=sensitiveWrite||elevatedWrite||action==="admin"||expired;
-  const decision=expired&&enforceExpiry?"deny":adminBlocked?"deny":requiresReview&&reviewSensitive?"review":exportRestricted?"review":"allow";
+  const decision=expired?(enforceExpiry?"deny":"review"):action==="admin"?(blockAdmin?"deny":"review"):exportRestricted?"review":requiresReview&&reviewSensitive?"review":"allow";
   const reason=decision==="deny"?(expired&&enforceExpiry?"The session is expired and the configured session rule blocks further action.": "Administrative actions are blocked by the current sample ruleset."):decision==="review"?(expired?"The session is expired. The request is paused for identity revalidation.":exportRestricted?"The request exports restricted data and requires an additional approval boundary.":"The request crosses a sensitive-resource, elevated-authority or administrative boundary. Route it through the defined review process."):"The request passes the currently enabled example rules. A real deployment must still validate identity, resource policy and execution-path coverage.";
   const decisionLabels={allow:"Within sample policy",review:"Human review required",deny:"Request blocked"};
   const decisionDescriptions={allow:"The current example rules permit the request to continue.",review:"The current example rules pause the request for an additional control.",deny:"The current example rules reject the request before execution."};
