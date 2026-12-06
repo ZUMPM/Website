@@ -151,12 +151,32 @@ h1 em,h2 em{font-style:normal;color:#5c7958}
 .directory-categories small{font:9px var(--mono);color:#8a9689}
 .directory-description{margin:8px 0 14px;color:#7b877c;font-size:11px}
 .logo-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:13px}
-.logo-tile{min-width:0;min-height:52px;display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid #edf1ec;border-radius:8px;text-decoration:none;color:#364338;background:#fff;transition:border-color .18s,background .18s,transform .18s}
+.logo-tile{min-width:0;min-height:52px;display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid #edf1ec;border-radius:8px;text-align:left;color:#364338;background:#fff;cursor:pointer;transition:border-color .18s,background .18s,transform .18s,box-shadow .18s}
 .logo-tile:hover{border-color:#b9cbb5;background:#f8faf7;transform:translateY(-1px)}
-.logo-tile .logo-mark{width:26px!important;height:26px!important}
+.logo-tile.is-selected{border-color:#91a98b;background:#f0f5ee;box-shadow:0 0 0 2px rgba(125,153,116,.1)}
+.logo-tile:focus-visible,.provider-inspector button:focus-visible,.provider-inspector a:focus-visible{outline:2px solid #789672;outline-offset:3px}
+.logo-tile .logo-mark{width:26px!important;height:26px!important;flex:none}
 .logo-tile>span:nth-child(2){font-size:10px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .logo-open{margin-left:auto;flex:none;color:#a2ada1;opacity:0;transition:opacity .15s}
-.logo-tile:hover .logo-open{opacity:1}
+.logo-tile:hover .logo-open,.logo-tile.is-selected .logo-open{opacity:1}
+.provider-inspector{margin-top:14px;padding:18px 20px;border:1px solid #dce7d8;border-radius:11px;background:linear-gradient(135deg,#f8fbf7,#fff);box-shadow:0 9px 26px rgba(34,53,35,.045);animation:reveal .2s ease both}
+.provider-inspector-main{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.provider-inspector-brand{display:flex;align-items:center;gap:13px;min-width:0}
+.provider-inspector-brand .logo-mark{border:1px solid #e5ece3;border-radius:11px;background:#fff}
+.provider-inspector-kicker,.provider-inspector-slug{display:block;color:#8a9789;font:8px var(--mono);letter-spacing:.09em}
+.provider-inspector-brand h3{font-size:19px;letter-spacing:-.035em;margin:4px 0}
+.provider-inspector-slug{font-size:8px;letter-spacing:.02em;text-transform:lowercase}
+.provider-inspector-close{display:grid;place-items:center;width:31px;height:31px;border:1px solid #e5ebe3;border-radius:7px;background:#fff;color:#718071;cursor:pointer}
+.provider-inspector-description{max-width:740px;color:#758175;font-size:10px;line-height:1.7;margin:15px 0}
+.provider-inspector-meta{display:flex;align-items:flex-start;gap:38px;flex-wrap:wrap;padding:13px 0;border-top:1px solid #e9efe7;border-bottom:1px solid #e9efe7}
+.provider-inspector-meta>div{display:flex;flex-direction:column;gap:8px}
+.provider-inspector-meta>div>span{font:8px var(--mono);letter-spacing:.09em;color:#9aa59a}
+.provider-inspector-meta b{font-size:10px;color:#5e6e5e}
+.provider-inspector-tags{display:flex;flex-wrap:wrap;gap:6px}
+.provider-inspector-tags span{padding:5px 8px;border:1px solid #e3ebe0;border-radius:5px;background:#fff;color:#61745e;font-size:9px;text-transform:capitalize}
+.provider-inspector-actions{display:flex;align-items:center;gap:17px;flex-wrap:wrap;padding-top:13px}
+.provider-inspector-actions a{display:inline-flex;align-items:center;gap:6px;color:#52704f;font-size:10px;font-weight:700;text-decoration:none}
+.provider-inspector-actions a:hover{text-decoration:underline}
 .directory-empty{padding:35px;text-align:center;color:#899489;font-size:12px}
 .directory-more{text-align:center;padding:20px 0 4px}
 .directory-more-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
