@@ -17,6 +17,9 @@ a{color:inherit}
 button{cursor:pointer}
 img{max-width:100%}
 .container{width:min(1180px,calc(100% - 56px));margin-inline:auto}
+@keyframes route-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.route-stage{animation:route-enter .28s ease both}
+@media(prefers-reduced-motion:reduce){.route-stage{animation:none}}
 .site-header{height:78px;position:sticky;top:0;z-index:100;background:rgba(251,252,250,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(227,233,226,.88)}
 .header-inner{width:min(1280px,calc(100% - 56px));height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:28px}
 .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.16em;font-size:16px}
@@ -382,6 +385,7 @@ h1 em,h2 em{font-style:normal;color:#5c7958}
 .footer-bottom{display:flex;justify-content:space-between;gap:18px;align-items:center;border-top:1px solid #e0e7df;padding-top:15px;padding-bottom:18px;color:#929d92;font:9px var(--mono)}
 .footer-bottom a{text-decoration:none;color:#647264}
 .footer-bottom a:hover{color:#314b35}
+@media(prefers-reduced-motion:reduce){.incident-card{animation:none;transition:none}.incident-card:hover{transform:none}.flow-stage-button,.reui-accordion-trigger{transition:none}.architecture-inspector{animation:none}}
 @media(max-width:1050px){
   .hero{grid-template-columns:1fr 1fr;gap:35px}
   .hero h1{font-size:clamp(42px,5.3vw,58px)}
