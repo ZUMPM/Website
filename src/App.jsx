@@ -291,12 +291,42 @@ function PageIntro({eyebrow,title,text}) {
   return <section className="page-intro container"><Eyebrow>{eyebrow}</Eyebrow><h1>{title}</h1><p>{text}</p></section>;
 }
 
+function PolicyPlayground() {
+  const [action,setAction]=useState("read");
+  const [resource,setResource]=useState("internal");
+  const [authority,setAuthority]=useState("scoped");
+  const decision=authority==="expired"?"deny":(resource==="restricted" && action!=="read") || action==="admin"?"review":"allow";
+  const reason=decision==="deny"?"The delegated authority is expired. The request should not proceed until a valid identity and permission scope are established.":decision==="review"?"The requested action crosses a sensitive resource or elevated operation boundary. Route it through the organisation's defined approval and verification process.":"The sample request falls within the illustrative scoped-access rules. A real deployment must still validate identity, resource policy and the execution path.";
+  const decisionLabels={allow:"Within sample policy",review:"Human review required",deny:"Request blocked"};
+  const decisionDescriptions={allow:"The example rules permit the request to continue.",review:"The example rules pause the request for an additional control.",deny:"The example rules reject the request before execution."};
+  return <section className="container policy-playground-section">
+    <div className="policy-playground">
+      <div className="policy-playground-intro"><Eyebrow>INTERACTIVE POLICY WALKTHROUGH</Eyebrow><h2>Change the request.<br/><em>See the decision change.</em></h2><p>Adjust a few sample attributes to explore how identity authority, action type and resource sensitivity can influence a runtime policy outcome.</p><span className="policy-demo-label">ILLUSTRATIVE RULESET · NOT A LIVE POLICY ENGINE</span></div>
+      <div className="policy-playground-main">
+        <div className="policy-inputs">
+          <label>REQUESTED ACTION<select value={action} onChange={e=>setAction(e.target.value)}><option value="read">Read records</option><option value="write">Modify records</option><option value="export">Export records</option><option value="admin">Administrative change</option></select></label>
+          <label>RESOURCE SENSITIVITY<select value={resource} onChange={e=>setResource(e.target.value)}><option value="public">Public</option><option value="internal">Internal</option><option value="restricted">Restricted</option></select></label>
+          <label>DELEGATED AUTHORITY<select value={authority} onChange={e=>setAuthority(e.target.value)}><option value="scoped">Valid · task-scoped</option><option value="elevated">Elevated permission</option><option value="expired">Expired session</option></select></label>
+        </div>
+        <div className={"policy-result policy-result-"+decision} aria-live="polite">
+          <div className="policy-result-top"><span>POLICY OUTCOME</span><span>EXAMPLE / 01</span></div>
+          <div className="policy-result-state"><span className="policy-result-icon">{decision==="allow"?<CheckCircle2 size={21}/>:decision==="review"?<Eye size={21}/>:<LockKeyhole size={21}/>}</span><div><b>{decisionLabels[decision]}</b><small>{decisionDescriptions[decision]}</small></div></div>
+          <p>{reason}</p>
+          <div className="policy-result-trace"><span><i/> Identity context</span><span><i/> Action and resource</span><span><i/> Policy outcome</span></div>
+        </div>
+      </div>
+      <p className="policy-playground-foot">This simplified demonstration is not a security assessment or a representation of deployed CYBER enforcement. Production decisions require explicit policies, verified integrations and environment-specific testing.</p>
+    </div>
+  </section>;
+}
+
 function PlatformPage() {
   return <><PageMeta title="Platform" description="Explore CYBER's model-agnostic approach to AI identity, runtime policy, inspection and evidence."/>
     <PageIntro eyebrow="PLATFORM" title={<>Control that follows<br/><em>every AI action.</em></>} text="A coordinated approach to discovery, identity, policy, runtime inspection and evidence—designed for enterprise environments where AI can affect real systems."/>
     <section className="container platform-capabilities"><div className="section-topline"><Eyebrow>CAPABILITY AREAS</Eyebrow><span>FROM VISIBILITY TO CONTROL</span></div><div className="capability-rows">
       {[["01","Discover the AI estate","Build an inventory of agents, models, workflows, tools, identities and connected resources.",Network],["02","Resolve identity and authority","Connect each action to an agent identity, delegated permission, owner and execution context.",Fingerprint],["03","Evaluate policy at runtime","Assess the requested action, target resource, sensitivity and business context before execution.",ShieldCheck],["04","Preserve decision evidence","Create traceable records of what was requested, which policy applied and how the request was handled.",FileCheck2]].map(([n,t,d,Icon])=><article className="capability-row" key={n}><span>{n}</span><div className="capability-row-icon"><Icon size={20}/></div><div><h3>{t}</h3><p>{d}</p></div><ArrowUpRight size={18}/></article>)}
     </div></section>
+    <PolicyPlayground/>
     <section className="container chart-section"><SectionHeading eyebrow="A CONTROL FUNNEL" title={<>From broad access<br/><em>to bounded action.</em></>} >A conceptual policy path narrows a request through identity, scope, policy checks and approval. The values are illustrative stages, not production metrics.</SectionHeading><div className="chart-grid two"><ChartCard eyebrow="POLICY PATH" title="Constrain the action before execution." description="A sample request is progressively evaluated against explicit controls."><FunnelChart/></ChartCard><ChartCard eyebrow="CONTROL POSTURE" title="Coverage must be validated." description="A conceptual gauge illustrates how teams can think about policy coverage—not a CYBER score."><GaugeChart/></ChartCard></div></section>
     <section className="container text-panel"><div><Eyebrow>IMPORTANT DISTINCTION</Eyebrow><h2>Control is not a promise<br/><em>of perfect model behaviour.</em></h2></div><p>CYBER's intended role is to govern access and action. It does not make every model truthful, eliminate hallucinations or guarantee alignment. The control architecture must be validated against the actual deployment and execution path.</p></section>
   </>;
