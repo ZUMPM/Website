@@ -295,6 +295,19 @@ h1 em,h2 em{font-style:normal;color:#5c7958}
 .policy-demo-label{display:inline-flex;padding:7px 8px;border:1px solid #e1e9df;border-radius:5px;background:#fff;color:#899589;font:7px var(--mono);letter-spacing:.06em}
 .policy-playground-main{display:flex;flex-direction:column;gap:13px;min-width:0}
 .policy-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.policy-rule-editor{padding:13px 14px;border:1px solid #e5ece2;border-radius:9px;background:rgba(255,255,255,.8)}
+.policy-rule-editor-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.policy-rule-editor-head b{color:#718071;font:8px var(--mono);letter-spacing:.08em}
+.policy-rule-editor-head>span{color:#a0aaa0;font:7px var(--mono);letter-spacing:.06em}
+.policy-rule-toggle{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid #eff2ed;cursor:pointer}
+.policy-rule-toggle input{width:14px;height:14px;flex:none;margin:1px 0 0;accent-color:#708b69}
+.policy-rule-toggle>span{display:flex;flex-direction:column;gap:3px}
+.policy-rule-toggle b{font-size:10px;color:#536453}
+.policy-rule-toggle small{font-size:9px;line-height:1.45;color:#929d91}
+.policy-matched-rules{padding-top:11px;margin-top:10px;border-top:1px solid #edf1ec}
+.policy-matched-rules>span{display:block;margin-bottom:7px;color:#99a399;font:8px var(--mono);letter-spacing:.08em}
+.policy-matched-rules>div{display:flex;gap:5px;flex-wrap:wrap}
+.policy-matched-rules i{padding:5px 6px;border:1px solid #e6ede3;border-radius:4px;background:#f9fbf8;color:#748373;font:7px var(--mono);font-style:normal}
 .policy-inputs label{display:flex;flex-direction:column;gap:8px;min-width:0;color:#829082;font:8px var(--mono);letter-spacing:.07em}
 .policy-inputs select{width:100%;min-width:0;height:42px;padding:0 9px;border:1px solid #dfe7dc;border-radius:7px;background:#fff;color:#4d5d4e;font:10px Manrope,sans-serif;outline:none}
 .policy-inputs select:focus{border-color:#8ca583;box-shadow:0 0 0 3px #edf3eb}
