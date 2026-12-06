@@ -295,22 +295,54 @@ function IncidentHeatmap({reports}) {
  const counts=useMemo(()=>datedReports.reduce((map,report)=>{const key=incidentPublishedDates[report.id];map[key]=(map[key]||0)+1;return map;},{}),[datedReports]);
  if(!datedReports.length)return null;
  const dates=datedReports.map(report=>new Date(incidentPublishedDates[report.id]+"T00:00:00Z"));
- const startDate=new Date(Math.min(...dates.map(date=>date.getTime()))),endDate=new Date(Math.max(...dates.map(date=>date.getTime())));
- const gridStart=new Date(Date.UTC(startDate.getUTCFullYear(),startDate.getUTCMonth(),startDate.getUTCDate()-startDate.getUTCDay()));
- const gridEnd=new Date(Date.UTC(endDate.getUTCFullYear(),endDate.getUTCMonth(),endDate.getUTCDate()+(6-endDate.getUTCDay())));
- const days=[];for(let cursor=new Date(gridStart);cursor<=gridEnd;cursor.setUTCDate(cursor.getUTCDate()+1)){const date=new Date(cursor),key=date.toISOString().slice(0,10),inRange=date>=startDate&&date<=endDate;days.push({date,key,inRange,count:inRange?(counts[key]||0):0});}
- const weekCount=days.length/7,monthLabels=[];let previousMonth=-1,lastLabelWeek=-99;
- for(let week=0;week<weekCount;week++){const first=days.slice(week*7,week*7+7).find(day=>day.inRange);if(first&&first.date.getUTCMonth()!==previousMonth){const month=first.date.toLocaleDateString("en-US",{month:"short",timeZone:"UTC"});if(week-lastLabelWeek>=8||month==="Jan"){monthLabels.push({week,label:month==="Jan"?month+" "+String(first.date.getUTCFullYear()).slice(-2):month});lastLabelWeek=week;}previousMonth=first.date.getUTCMonth();}}
+ const firstYear=Math.min(...dates.map(date=>date.getUTCFullYear()));
+ const lastYear=Math.max(...dates.map(date=>date.getUTCFullYear()));
  const formatDate=value=>new Date(value+"T00:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
- const hoveredReports=hoveredDate?datedReports.filter(report=>incidentPublishedDates[report.id]===hoveredDate).sort((a,b)=>a.title.localeCompare(b.title)):[];
- const showDay=(event,key)=>{if(!key){setHoveredDate(null);setPopupPosition(null);return;}const rect=event.currentTarget.getBoundingClientRect(),above=rect.top>205;setPopupPosition({left:Math.max(190,Math.min(window.innerWidth-190,rect.left+rect.width/2)),top:above?rect.top-8:rect.bottom+8,above});setHoveredDate(key);};
+ const showDay=(event,key)=>{
+  if(!key)return;
+  const cell=event.currentTarget.getBoundingClientRect();
+  const section=event.currentTarget.closest(".incident-heatmap");
+  const bounds=section.getBoundingClientRect();
+  const above=cell.top-bounds.top>175;
+  setPopupPosition({left:Math.max(175,Math.min(bounds.width-175,cell.left-bounds.left+cell.width/2)),top:above?cell.top-bounds.top-7:cell.bottom-bounds.top+7,above});
+  setHoveredDate(key);
+ };
+ const hoveredReports=hoveredDate?datedReports.filter(report=>incidentPublishedDates[report.id]===hoveredDate):[];
  return <section className="incident-heatmap" aria-label="Daily incident activity" onMouseLeave={()=>{setHoveredDate(null);setPopupPosition(null);}}>
-  <div className="incident-heatmap-months" style={{gridTemplateColumns:`repeat(${weekCount},minmax(0,1fr))`}}>{monthLabels.map(month=><span key={month.week} style={{gridColumn:`${month.week+1} / span 1`}}>{month.label}</span>)}</div>
-  <div className="incident-heatmap-grid" style={{gridTemplateColumns:`repeat(${weekCount},minmax(0,1fr))`}}>{days.map((day,index)=>{const level=day.count===0?0:day.count===1?1:day.count===2?2:day.count===3?3:4;const label=day.inRange?`${formatDate(day.key)} · ${day.count} ${day.count===1?"incident":"incidents"}`:"Outside date range";return <button key={day.key} type="button" className={`incident-heatmap-cell level-${level}`} style={{gridColumn:Math.floor(index/7)+1,gridRow:day.date.getUTCDay()+1}} disabled={!day.inRange||day.count===0} aria-label={label} title={label} onMouseEnter={event=>showDay(event,day.key)} onFocus={event=>showDay(event,day.key)} onBlur={()=>{setHoveredDate(null);setPopupPosition(null);}}/>;})}</div>
-  <p className="incident-heatmap-caption">Daily AI and cyber incident reports · Hover a square for details</p>
+  {Array.from({length:lastYear-firstYear+1},(_,yearIndex)=>{
+   const year=firstYear+yearIndex;
+   const jan1=new Date(Date.UTC(year,0,1));
+   const gridStart=new Date(Date.UTC(year,0,1-jan1.getUTCDay()));
+   const dec31=new Date(Date.UTC(year,11,31));
+   const weekCount=Math.ceil((dec31-gridStart+86400000)/(7*86400000));
+   const days=Array.from({length:weekCount*7},(_,index)=>{
+    const date=new Date(gridStart);date.setUTCDate(gridStart.getUTCDate()+index);
+    const key=date.toISOString().slice(0,10),inYear=date.getUTCFullYear()===year;
+    return {date,key,inYear,count:inYear?(counts[key]||0):0};
+   });
+   const months=[];let previous=-1;
+   for(let week=0;week<weekCount;week++){
+    const first=days.slice(week*7,week*7+7).find(day=>day.inYear);
+    if(first&&first.date.getUTCMonth()!==previous){months.push({week,label:first.date.toLocaleDateString("en-US",{month:"short",timeZone:"UTC"})});previous=first.date.getUTCMonth();}
+   }
+   return <div className="incident-heatmap-year" key={year}>
+    <div className="incident-heatmap-year-label">{year}</div>
+    <div className="incident-heatmap-months" style={{gridTemplateColumns:`repeat(${weekCount},minmax(0,1fr))`}}>{months.map(month=><span key={month.week} style={{gridColumn:`${month.week+1} / span 1`}}>{month.label}</span>)}</div>
+    <div className="incident-heatmap-grid" style={{gridTemplateColumns:`repeat(${weekCount},minmax(0,1fr))`}}>{days.map((day,index)=>{
+     const level=day.count===0?0:day.count===1?1:day.count===2?2:day.count===3?3:4;
+     const label=day.inYear?`${formatDate(day.key)} · ${day.count} ${day.count===1?"incident":"incidents"}`:"";
+     return <button key={day.key} type="button" className={`incident-heatmap-cell level-${level}`} style={{gridColumn:Math.floor(index/7)+1,gridRow:day.date.getUTCDay()+1}} disabled={!day.inYear||day.count===0} aria-label={label||"Outside year"} title={label} onMouseEnter={event=>day.count&&showDay(event,day.key)} onFocus={event=>day.count&&showDay(event,day.key)} onBlur={()=>{setHoveredDate(null);setPopupPosition(null);}}/>;
+    })}</div>
+   </div>;
+  })}
+  <p className="incident-heatmap-caption">Daily AI and cyber incident reports · Hover a highlighted square for details</p>
   {hoveredDate&&popupPosition&&<div className={`incident-heatmap-popup ${popupPosition.above?"is-above":"is-below"}`} aria-live="polite" style={{left:popupPosition.left,top:popupPosition.top}}>
    <div className="incident-heatmap-popup-head"><div><strong>{formatDate(hoveredDate)}</strong><span>{hoveredReports.length} {hoveredReports.length===1?"incident":"incidents"}</span></div></div>
-   <ul>{hoveredReports.map(report=><li key={report.id}><div className="incident-heatmap-popup-brand"><LogoGroup slugs={report.logos} size={22}/><span>{report.logos.map(slug=>logoBySlug[slug]?.name||(slug==="uk"?"UK AI Safety Institute":slug==="cert-ua"?"CERT-UA":slug.replaceAll("-"," "))).join(" + ")}</span></div><div className="incident-heatmap-popup-tags"><span>{report.category}</span><b>{incidentHighlights[report.id]||"Documented impact"}</b></div><a href={report.href} target="_blank" rel="noreferrer"><span>{report.title}</span><ArrowUpRight size={12}/></a></li>)}</ul>
+   <ul>{hoveredReports.map(report=><li key={report.id}>
+    <div className="incident-heatmap-popup-brand"><LogoGroup slugs={report.logos} size={22}/><span>{report.logos.map(slug=>logoBySlug[slug]?.name||(slug==="uk"?"UK AI Safety Institute":slug==="cert-ua"?"CERT-UA":slug.split("-").map(part=>part[0].toUpperCase()+part.slice(1)).join(" "))).join(" + ")}</span></div>
+    <div className="incident-heatmap-popup-tags"><span>{report.category}</span><b>{incidentHighlights[report.id]||"Documented impact"}</b></div>
+    <a href={report.href} target="_blank" rel="noreferrer"><span>{report.title}</span><ArrowUpRight size={12}/></a>
+   </li>)}</ul>
   </div>}
  </section>;
 }
