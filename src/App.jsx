@@ -317,7 +317,7 @@ const incidentReports = [
 
 
 const incidentHighlights = {
- xcpe:"1.3M devices",binance:"$6.3B stolen",storm3168:"Cloud wipeout",refrigeration:"115+ stores",snowball:"Sensitive records",cairn:"10 confirmed targets",artex:"Agent-led intrusion",teampcp:"Build pipeline hijack",gtg20006:"Drone secrets",gtg50014:"Hours to breach",optimizely:"178 organisations",quantum:"Drone fleet grounded",swiss-ai:"Critical infrastructure",checkpoint:"22 organisations",echoleak:"Zero-click",huggingface:"Sandbox escape","first-ai-espionage":"AI-run espionage","six-hour-harvest":"Under 6 hours","agentic-frameworks":"Live intrusions","armory-castle":"vCenter zero-day",digicert:"ID documents",entra:"Tenant data",apify:"Customer accounts"
+ xcpe:"1.3M devices",binance:"$6.3B stolen",storm3168:"Cloud wipeout",refrigeration:"115+ stores",snowball:"Sensitive records",cairn:"10 confirmed targets",artex:"Agent-led intrusion",teampcp:"Build pipeline hijack",gtg20006:"Drone secrets",gtg50014:"Hours to breach",optimizely:"178 organisations",quantum:"Drone fleet grounded","swiss-ai":"Critical infrastructure",checkpoint:"22 organisations",echoleak:"Zero-click",huggingface:"Sandbox escape","first-ai-espionage":"AI-run espionage","six-hour-harvest":"Under 6 hours","agentic-frameworks":"Live intrusions","armory-castle":"vCenter zero-day",digicert:"ID documents",entra:"Tenant data",apify:"Customer accounts"
 };
 const incidentPriority = {
  xcpe:100,binance:99,storm3168:98,refrigeration:97,snowball:96,cairn:95,artex:94,teampcp:93,gtg20006:92,gtg50014:91,optimizely:90,quantum:89,checkpoint:88,"armory-castle":87,apify:86,digicert:85,entra:84,"six-hour-harvest":83,"agentic-frameworks":82,"first-ai-espionage":81,"swiss-ai":80,echoleak:79,huggingface:78,workos:77,aisi:76
