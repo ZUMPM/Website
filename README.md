@@ -13,10 +13,10 @@ CYBER is positioned as a bespoke enterprise AI security engagement. The website 
 ## Pages
 
 The application is a responsive single-page React site with routes for:
-- / — positioning, product workspace preview, ecosystem directory, risk signals and architecture overview
+- / — positioning, ecosystem directory, real-world risk research and conceptual architecture
 - /platform — capability model, funnel and gauge
-- /architecture — control architecture, network graph and globe
-- /security — failure modes, density and hexbin views, incident disclosures
+- /architecture — static conceptual architecture and control principles
+- /security — ARTEX case study, independent threat research, failure modes and incident disclosures
 - /company — principles and positioning
 - /contact — private enterprise briefing form
 - /thanks — enquiry confirmation
@@ -52,4 +52,4 @@ The site labels product UI and chart datasets as illustrative. LogoForge entries
 
 ## Trust and content discipline
 
-The site avoids fabricated customers, certifications, performance statistics and absolute guarantees. CYBER is not represented as a truth engine or a guarantee against hallucination or misalignment. Its positioning is about governing identity, access, actions and evidence, subject to verified product capabilities.
+The site avoids fabricated customers, certifications, performance statistics, software demos and absolute guarantees. Visuals communicate the security model and threat landscape; they are not presented as live product interfaces. CYBER is not represented as a truth engine or a guarantee against hallucination or misalignment. Its positioning is about governing identity, access, actions and evidence, subject to verified product capabilities.
